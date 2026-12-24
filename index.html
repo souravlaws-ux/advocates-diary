@@ -158,7 +158,7 @@
       <input type="hidden" id="editId" />
       <div class="grid-4">
         <div>
-          <label>মামলা নং *</label>
+          <label>মামলা নং</label>
           <input type="text" id="caseNo" placeholder="যেমন: দেওয়ানী ২৫২১/২৬" />
         </div>
         <div>
@@ -173,7 +173,7 @@
           </select>
         </div>
         <div>
-          <label>আদালতের নাম (গাজীপুর) * <a href="javascript:void(0)" onclick="addCustomCourt()" style="float:right; font-size:11.5px; color:#0f766e; text-decoration:underline;">+ নতুন আদালত যোগ</a></label>
+          <label>আদালতের নাম (গাজীপুর) <a href="javascript:void(0)" onclick="addCustomCourt()" style="float:right; font-size:11.5px; color:#0f766e; text-decoration:underline;">+ নতুন আদালত যোগ</a></label>
           <select id="courtName"></select>
         </div>
         <div>
@@ -188,11 +188,11 @@
 
       <div class="grid-3" style="margin-top:10px;">
         <div>
-          <label>বাদী / ফরিয়াদীর নাম *</label>
+          <label>বাদী / ফরিয়াদীর নাম</label>
           <input type="text" id="plaintiff" placeholder="বাদীর নাম" />
         </div>
         <div>
-          <label>বিবাদী / আসামীর নাম *</label>
+          <label>বিবাদী / আসামীর নাম</label>
           <input type="text" id="defendant" placeholder="বিবাদীর নাম" />
         </div>
         <div>
@@ -219,7 +219,7 @@
           <input type="date" id="prevDate" />
         </div>
         <div>
-          <label>পরবর্তী তারিখ *</label>
+          <label>পরবর্তী তারিখ</label>
           <input type="date" id="nextDate" />
         </div>
       </div>
@@ -436,10 +436,7 @@
       const defendant = document.getElementById('defendant').value.trim();
       const nextDate = document.getElementById('nextDate').value;
 
-      if (!caseNo || !plaintiff || !defendant || !nextDate) {
-        alert('অনুগ্রহ করে মামলা নং, বাদী, বিবাদী এবং পরবর্তী তারিখ পূরণ করুন।');
-        return;
-      }
+      // কোনো ঘরই বাধ্যতামূলক নয়; ফাঁকা থাকলে পরে এডিট করে নেওয়া যাবে
 
       const item = {
         id: document.getElementById('editId').value || Date.now().toString(),
@@ -566,12 +563,12 @@
         <tr>
           <td>${i + 1}</td>
           <td>
-            <strong>${c.caseNo}</strong>
+            <strong>${c.caseNo || 'নম্বর নেই / প্রক্রিয়াধীন'}</strong>
             ${c.caseType ? `<br><small style="color:#0f766e; font-weight:600;">${c.caseType}</small>` : ''}
             <br><small style="color:#475569;">${c.courtName}</small>
             <br><span class="badge ${statusClass}">${status}</span>
           </td>
-          <td>${c.plaintiff}<br><strong>বনাম</strong><br>${c.defendant}</td>
+          <td>${c.plaintiff || '—'}<br><strong>বনাম</strong><br>${c.defendant || '—'}</td>
           <td>
             <span class="badge ${c.mySide === 'বাদী পক্ষ' ? 'badge-badi' : 'badge-bibadi'}">${c.mySide}</span>
             ${c.clientName ? `<br><small><strong>ক্লায়েন্ট:</strong> ${c.clientName}</small>` : ''}
