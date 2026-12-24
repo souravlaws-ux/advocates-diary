@@ -173,7 +173,7 @@
           </select>
         </div>
         <div>
-          <label>আদালতের নাম (গাজীপুর) *</label>
+          <label>আদালতের নাম (গাজীপুর) * <a href="javascript:void(0)" onclick="addCustomCourt()" style="float:right; font-size:11.5px; color:#0f766e; text-decoration:underline;">+ নতুন আদালত যোগ</a></label>
           <select id="courtName"></select>
         </div>
         <div>
@@ -373,21 +373,52 @@
       "সিনিয়র জুডিসিয়াল ম্যাজিস্ট্রেট আদালত-৩, গাজীপুর",
       "চিফ মেট্রোপলিটন ম্যাজিস্ট্রেট (CMM) আদালত, গাজীপুর",
       "মহানগর দায়রা জজ আদালত, গাজীপুর",
-      "শ্রম আদালত / অন্যান্য ট্রাইব্যুনাল, গাজীপুর"
+      "শ্রম আদালত / অন্যান্য ট্রাইব্যুনাল, গাজীপুর",
+      "অতিরিক্ত জেলা ম্যাজিস্ট্রেট (ADM) আদালত, গাজীপুর",
+      "নির্বাহী ম্যাজিস্ট্রেট আদালত, গাজীপুর",
+      "রাজস্ব আদালত (জেলা প্রশাসক / কালেক্টরেট), গাজীপুর",
+      "অতিরিক্ত জেলা প্রশাসক (রাজস্ব) আদালত, গাজীপুর",
+      "সহকারী কমিশনার (ভূমি) / এসি (ল্যান্ড) আদালত, গাজীপুর"
     ];
 
     const STORAGE_KEY = 'gazipur_advocates_diary_v1';
+    const CUSTOM_COURTS_KEY = 'gazipur_custom_courts_v1';
     let cases = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let customCourts = JSON.parse(localStorage.getItem(CUSTOM_COURTS_KEY) || '[]');
 
-    function populateCourts() {
+    function getAllCourts() {
+      return [...GAZIPUR_COURTS, ...customCourts];
+    }
+
+    function populateCourts(selectedCourt = '') {
       const courtSel = document.getElementById('courtName');
       const importSel = document.getElementById('importCourt');
       const filterSel = document.getElementById('filterCourt');
-      GAZIPUR_COURTS.forEach(c => {
+      const prevFilter = filterSel.value;
+
+      courtSel.innerHTML = '';
+      importSel.innerHTML = '';
+      filterSel.innerHTML = '<option value="">সকল আদালত</option>';
+
+      getAllCourts().forEach(c => {
         courtSel.add(new Option(c, c));
         importSel.add(new Option(c, c));
         filterSel.add(new Option(c, c));
       });
+
+      if (selectedCourt) courtSel.value = selectedCourt;
+      if (prevFilter) filterSel.value = prevFilter;
+    }
+
+    function addCustomCourt() {
+      const name = prompt('নতুন আদালতের পুরো নাম লিখুন (যেমন: নির্বাহী ম্যাজিস্ট্রেট আদালত, কালিয়াকৈর):');
+      if (!name || !name.trim()) return;
+      const clean = name.trim();
+      if (!getAllCourts().includes(clean)) {
+        customCourts.push(clean);
+        localStorage.setItem(CUSTOM_COURTS_KEY, JSON.stringify(customCourts));
+      }
+      populateCourts(clean);
     }
 
     function switchTab(tab, btn) {
