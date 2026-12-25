@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>অ্যাডভোকেটস ডায়েরি - গাজীপুর আদালত (v12)</title>
+  <title>অ্যাডভোকেটস ডায়েরি - গাজীপুর আদালত (v13)</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#1e3a8a" />
   <link rel="icon" type="image/png" href="logo.png" />
@@ -242,8 +242,11 @@
       <input type="hidden" id="editId" />
       <div class="grid-4">
         <div>
-          <label>মামলার ধরন</label>
+          <label>মামলার ধরন <a href="javascript:void(0)" onclick="addCustomCaseType()" style="float:right; font-size:11.5px; color:#0f766e; text-decoration:underline;">+ নতুন ধরন যোগ</a></label>
           <select id="caseType" onchange="updateCaseNoPreview()">
+            <option value="দায়রা">দায়রা (Sessions)</option>
+            <option value="বিশেষ ট্রাইব্যুনাল">বিশেষ ট্রাইব্যুনাল</option>
+            <option value="নারী ও শিশু">নারী ও শিশু</option>
             <option value="সি.আর">সি.আর (CR)</option>
             <option value="জি.আর">জি.আর (GR)</option>
             <option value="পিটিশন">পিটিশন</option>
@@ -710,6 +713,8 @@
 
     const STORAGE_KEY = 'gazipur_advocates_diary_v1';
     const CUSTOM_COURTS_KEY = 'gazipur_custom_courts_v1';
+    const CUSTOM_TYPES_KEY = 'gazipur_custom_types_v1';
+    let customTypes = JSON.parse(localStorage.getItem(CUSTOM_TYPES_KEY) || '[]');
     let cases = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     let customCourts = JSON.parse(localStorage.getItem(CUSTOM_COURTS_KEY) || '[]');
     let activeView = 'list'; // 'list' (running/stay) or 'disposed'
@@ -749,6 +754,33 @@
       populateCourts(clean);
     }
 
+    function populateCustomCaseTypes(selectedType = '') {
+      const sel = document.getElementById('caseType');
+      customTypes.forEach(t => {
+        if (!Array.from(sel.options).some(o => o.value === t)) {
+          sel.add(new Option(t, t));
+        }
+      });
+      if (selectedType) sel.value = selectedType;
+    }
+
+    function addCustomCaseType() {
+      const name = prompt('নতুন মামলার ধরন লিখুন (যেমন: দায়রা জজ, দ্রুত বিচার, স্পেশাল ট্রাইব্যুনাল):');
+      if (!name || !name.trim()) return;
+      const clean = name.trim();
+      if (!customTypes.includes(clean)) {
+        customTypes.push(clean);
+        localStorage.setItem(CUSTOM_TYPES_KEY, JSON.stringify(customTypes));
+      }
+      populateCustomCaseTypes(clean);
+      updateCaseNoPreview();
+    }
+
+    function bnToEnDigits(str) {
+      const bn = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+      return (str || '').replace(/[০-৯]/g, d => bn.indexOf(d));
+    }
+
     // Auto-format case number based on caseType & policeStation
     function formatFullCaseNo(rawNo, caseType, policeStation) {
       const clean = (rawNo || '').trim();
@@ -760,6 +792,9 @@
         return `${policeStation}র মামলা নং- ${clean}`;
       }
       const prefixMap = {
+        'দায়রা': 'দায়রা মামলা নং-',
+        'বিশেষ ট্রাইব্যুনাল': 'বিশেষ ট্রাইব্যুনাল নং-',
+        'নারী ও শিশু': 'নারী ও শিশু মামলা নং-',
         'সি.আর': 'সি.আর মামলা নং-',
         'জি.আর': 'জি.আর মামলা নং-',
         'পিটিশন': 'পিটিশন মামলা নং-',
@@ -1505,6 +1540,7 @@
     }
 
     checkLock();
+    populateCustomCaseTypes();
     populateCourts();
     renderCases();
     initFirebase();
