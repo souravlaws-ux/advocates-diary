@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>অ্যাডভোকেটস ডায়েরি - গাজীপুর আদালত</title>
+  <title>অ্যাডভোকেটস ডায়েরি - গাজীপুর আদালত (v12)</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#1e3a8a" />
   <link rel="icon" type="image/png" href="logo.png" />
@@ -32,15 +32,15 @@
       box-shadow: 0 2px 8px rgba(0,0,0,0.18);
       border-bottom: 3px solid var(--gold);
     }
-    header .wrap { max-width: 1220px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    header .wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .brand-box { display: flex; align-items: center; gap: 12px; }
     .header-logo {
-      width: 52px; height: 52px; border-radius: 10px; background: #fff; padding: 2px;
+      width: 50px; height: 50px; border-radius: 10px; background: #fff; padding: 2px;
       object-fit: contain; box-shadow: 0 2px 6px rgba(0,0,0,0.25);
     }
-    header h1 { margin: 0; font-size: 21px; font-weight: 700; }
-    header p { margin: 2px 0 0; font-size: 12.5px; opacity: 0.92; }
-    .container { max-width: 1220px; margin: 16px auto; padding: 0 12px 48px; }
+    header h1 { margin: 0; font-size: 20px; font-weight: 700; }
+    header p { margin: 2px 0 0; font-size: 12px; opacity: 0.92; }
+    .container { max-width: 1240px; margin: 16px auto; padding: 0 12px 48px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
@@ -51,7 +51,7 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 10px;
       padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(15,23,42,0.06);
     }
-    .card h2 { margin: 0 0 12px; font-size: 18px; color: var(--primary-dark); border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+    .card h2 { margin: 0 0 12px; font-size: 17px; color: var(--primary-dark); border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
     label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #334155; }
     input, select, textarea {
       width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 7px;
@@ -60,7 +60,7 @@
     input:focus, select:focus, textarea:focus { outline: 2px solid #93c5fd; border-color: var(--primary); }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     button {
-      border: none; border-radius: 7px; padding: 9px 14px; font-size: 14px; font-weight: 600;
+      border: none; border-radius: 7px; padding: 9px 14px; font-size: 13.5px; font-weight: 600;
       cursor: pointer; transition: 0.15s ease;
     }
     .btn-primary { background: var(--primary); color: #fff; }
@@ -70,6 +70,14 @@
     .btn-outline { background: #fff; color: var(--primary-dark); border: 1px solid var(--primary); }
     .btn-outline:hover { background: #eff6ff; }
     .btn-danger { background: var(--danger); color: #fff; }
+    .btn-amber { background: #b45309; color: #fff; }
+    .btn-amber:hover { background: #92400e; }
+    .btn-green { background: #15803d; color: #fff; }
+    .btn-green:hover { background: #166534; }
+    .btn-purple { background: #6d28d9; color: #fff; }
+    .btn-purple:hover { background: #5b21b6; }
+    .btn-slate { background: #334155; color: #fff; }
+    .btn-slate:hover { background: #1e293b; }
     .btn-sm { padding: 4px 8px; font-size: 12px; }
     .phone-link {
       display: inline-block; margin-top: 3px; padding: 2px 7px; border-radius: 6px;
@@ -81,12 +89,12 @@
     .tab-btn.active { background: var(--primary); color: #fff; }
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
     @media (max-width: 780px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-    .stat-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px 12px; text-align: center; }
+    .stat-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 10px 12px; text-align: center; cursor: pointer; }
     .stat-box.warn { background: #fef2f2; border-color: #fecaca; }
-    .stat-box.money { background: #f0fdf4; border-color: #bbf7d0; }
+    .stat-box.done { background: #f8fafc; border-color: #cbd5e1; }
     .stat-box .num { font-size: 21px; font-weight: 700; color: var(--primary-dark); }
     .stat-box.warn .num { color: #b91c1c; }
-    .stat-box.money .num { color: #166534; }
+    .stat-box.done .num { color: #334155; }
     .stat-box .lbl { font-size: 12px; color: var(--muted); }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -99,8 +107,20 @@
     .badge-running { background: #dbeafe; color: #1e40af; }
     .badge-disposed { background: #e2e8f0; color: #334155; }
     .badge-stay { background: #fef3c7; color: #92400e; }
+    .badge-sec { background: #f3e8ff; color: #6b21a8; }
     .hidden { display: none !important; }
     .print-header { display: none; }
+    .pin-row td { background: #fefce8 !important; }
+    .pin-badge { background: #fef08a; color: #854d0e; font-size: 11px; padding: 2px 6px; border-radius: 6px; font-weight: 700; display: inline-block; margin-bottom: 3px; }
+    .sync-status { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.18); color: #fff; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; display: inline-block; }
+    .sync-dot.on { background: #4ade80; }
+    .checklist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    @media (max-width: 780px) { .checklist-grid { grid-template-columns: 1fr 1fr; } }
+    .chk-item { display: flex; align-items: center; gap: 6px; font-size: 13px; background: #f8fafc; padding: 6px 8px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; }
+    .chk-item input { width: auto; margin: 0; }
+    .optional-box { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+    .preview-tag { font-size: 11.5px; color: #0f766e; font-weight: 600; margin-top: 3px; min-height: 16px; }
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 50;
       display: flex; align-items: center; justify-content: center; padding: 14px;
@@ -116,41 +136,7 @@
       padding: 8px 10px; margin-bottom: 8px; border-radius: 0 6px 6px 0; font-size: 13px;
     }
     .history-item .h-date { font-weight: 700; color: var(--primary-dark); }
-    .btn-amber { background: #b45309; color: #fff; }
-    .btn-amber:hover { background: #92400e; }
-    @media print {
-      body { background: #fff; }
-      header, .no-print, .tabs, .stats, #formSection, #importSection, #filterSection, .actions-col { display: none !important; }
-      .container { max-width: 100%; margin: 0; padding: 0; }
-      .card { border: none; box-shadow: none; padding: 0; margin: 0; }
-      .print-header {
-        display: flex; align-items: center; justify-content: space-between; gap: 16px;
-        border-bottom: 2px solid #172554; padding-bottom: 10px; margin-bottom: 14px;
-      }
-      .print-logo { width: 72px; height: 72px; object-fit: contain; }
-      .print-header-center { flex: 1; text-align: center; }
-      .print-header h2 { margin: 0; font-size: 21px; color: #172554; border: none; padding: 0; }
-      .print-header p { margin: 2px 0; font-size: 12px; color: #0f172a; }
-      .phone-link { background: none; color: #0f172a; padding: 0; }
-      table { font-size: 11px; }
-      th, td { border: 1px solid #334155; padding: 4px 5px; }
-    }
-
-    .btn-green { background: #15803d; color: #fff; }
-    .btn-green:hover { background: #166534; }
-    .btn-purple { background: #6d28d9; color: #fff; }
-    .btn-purple:hover { background: #5b21b6; }
-    .btn-slate { background: #334155; color: #fff; }
-    .btn-slate:hover { background: #1e293b; }
-    .pin-row td { background: #fefce8 !important; }
-    .pin-badge { background: #fef08a; color: #854d0e; font-size: 11px; padding: 2px 6px; border-radius: 6px; font-weight: 700; display: inline-block; margin-bottom: 3px; }
-    .sync-status { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.18); color: #fff; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; display: inline-block; }
-    .sync-dot.on { background: #4ade80; }
-    .checklist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-    @media (max-width: 780px) { .checklist-grid { grid-template-columns: 1fr 1fr; } }
-    .chk-item { display: flex; align-items: center; gap: 6px; font-size: 13px; background: #f8fafc; padding: 6px 8px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; }
-    .chk-item input { width: auto; margin: 0; }
+    .pay-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 9px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 6px; background: #f8fafc; font-size: 13px; }
     .lock-overlay {
       position: fixed; inset: 0; background: linear-gradient(135deg, #0f172a, #1e3a8a);
       z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px;
@@ -160,8 +146,41 @@
       text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.35);
     }
     .lock-card img { width: 72px; height: 72px; border-radius: 50%; margin-bottom: 8px; }
-    .pay-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 9px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 6px; background: #f8fafc; font-size: 13px; }
 
+    /* Mobile Card View */
+    .mobile-cards { display: none; }
+    .m-card {
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px;
+      background: #fff; box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+    }
+    .m-card.pin-card { background: #fefce8; border-color: #fde047; }
+    .m-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin-bottom: 6px; }
+    .m-card-title { font-size: 15px; font-weight: 700; color: var(--primary-dark); }
+    .m-card-row { font-size: 13px; margin: 4px 0; color: #1e293b; }
+    .m-card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed #cbd5e1; }
+    @media (max-width: 768px) {
+      .table-wrap { display: none; }
+      .mobile-cards { display: block; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      header, .no-print, .tabs, .stats, #formSection, #importSection, #filterSection, .actions-col, .mobile-cards { display: none !important; }
+      .table-wrap { display: block !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .card { border: none; box-shadow: none; padding: 0; margin: 0; }
+      .print-header {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        border-bottom: 2px solid #172554; padding-bottom: 10px; margin-bottom: 14px;
+      }
+      .print-logo { width: 70px; height: 70px; object-fit: contain; }
+      .print-header-center { flex: 1; text-align: center; }
+      .print-header h2 { margin: 0; font-size: 20px; color: #172554; border: none; padding: 0; }
+      .print-header p { margin: 2px 0; font-size: 12px; color: #0f172a; }
+      .phone-link { background: none; color: #0f172a; padding: 0; }
+      table { font-size: 11px; }
+      th, td { border: 1px solid #334155; padding: 4px 5px; }
+    }
   </style>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -179,6 +198,7 @@
       <button class="btn-primary" style="width:100%; margin-top:12px;" onclick="unlockApp()">আনলক করুন</button>
     </div>
   </div>
+
   <header>
     <div class="wrap">
       <div class="brand-box">
@@ -203,16 +223,17 @@
 
   <div class="container">
     <div class="tabs no-print">
-      <button class="tab-btn active" onclick="switchTab('list', this)">মামলার তালিকা ও পিডিএফ</button>
-      <button class="tab-btn" onclick="switchTab('add', this)">নতুন মামলা যোগ করুন</button>
+      <button class="tab-btn active" onclick="switchTab('list', this)">চলমান মামলা</button>
+      <button class="tab-btn" onclick="switchTab('disposed', this)">নিষ্পত্তি আর্কাইভ</button>
+      <button class="tab-btn" onclick="switchTab('add', this)">+ নতুন মামলা যোগ</button>
       <button class="tab-btn" onclick="switchTab('import', this)">ই-কজলিস্ট ইমপোর্ট</button>
     </div>
 
     <div class="stats no-print">
-      <div class="stat-box"><div class="num" id="statTotal">0</div><div class="lbl">মোট চলমান মামলা</div></div>
-      <div class="stat-box"><div class="num" id="statToday">0</div><div class="lbl">আজকের তারিখ</div></div>
-      <div class="stat-box warn"><div class="num" id="statTomorrow">0</div><div class="lbl">আগামীকালের তারিখ</div></div>
-      <div class="stat-box money"><div class="num" id="statDue">0 ৳</div><div class="lbl">মোট বকেয়া ফি</div></div>
+      <div class="stat-box" onclick="quickFilterRunning()"><div class="num" id="statTotal">0</div><div class="lbl">মোট চলমান মামলা</div></div>
+      <div class="stat-box" onclick="quickFilterDate('today')"><div class="num" id="statToday">0</div><div class="lbl">আজকের তারিখ</div></div>
+      <div class="stat-box warn" onclick="quickFilterDate('tomorrow')"><div class="num" id="statTomorrow">0</div><div class="lbl">আগামীকালের তারিখ</div></div>
+      <div class="stat-box done" onclick="switchTab('disposed', document.querySelectorAll('.tab-btn')[1])"><div class="num" id="statDisposed">0</div><div class="lbl">নিষ্পত্তি মামলা</div></div>
     </div>
 
     <!-- Add/Edit Case Form -->
@@ -221,20 +242,61 @@
       <input type="hidden" id="editId" />
       <div class="grid-4">
         <div>
-          <label>মামলা নং</label>
-          <input type="text" id="caseNo" placeholder="যেমন: দেওয়ানী ২৫২১/২৬" />
-        </div>
-        <div>
           <label>মামলার ধরন</label>
-          <select id="caseType">
-            <option value="দেওয়ানী">দেওয়ানী (Civil)</option>
-            <option value="ফৌজদারি (CR/GR)">ফৌজদারি (CR / GR)</option>
+          <select id="caseType" onchange="updateCaseNoPreview()">
+            <option value="সি.আর">সি.আর (CR)</option>
+            <option value="জি.আর">জি.আর (GR)</option>
+            <option value="পিটিশন">পিটিশন</option>
+            <option value="দেওয়ানী">দেওয়ানী (অন্য / স্বত্ব)</option>
+            <option value="বাটোয়ারা">বাটোয়ারা</option>
+            <option value="দেওয়ানী রিভিশন">দেওয়ানী রিভিশন</option>
+            <option value="ফৌজদারী রিভিশন">ফৌজদারী রিভিশন</option>
+            <option value="দেওয়ানী আপীল">দেওয়ানী আপীল</option>
+            <option value="ফৌজদারী আপীল">ফৌজদারী আপীল</option>
+            <option value="দেওয়ানী রিভিউ">দেওয়ানী রিভিউ</option>
+            <option value="ফৌজদারী রিভিউ">ফৌজদারী রিভিউ</option>
+            <option value="দেওয়ানী মিস">দেওয়ানী মিস</option>
+            <option value="ফৌজদারী মিস">ফৌজদারী মিস</option>
             <option value="চেক ডিজঅনার (NI Act)">চেক ডিজঅনার (ধারা ১৩৮)</option>
             <option value="পারিবারিক">পারিবারিক</option>
+            <option value="মানি স্যুট">মানি স্যুট</option>
+            <option value="সার্টিফিকেট">সার্টিফিকেট</option>
+            <option value="এক্সিকিউশন / ডিক্রি জারি">এক্সিকিউশন / ডিক্রি জারি</option>
             <option value="শ্রম আদালত">শ্রম আদালত</option>
-            <option value="বিবিধ / মিস">বিবিধ / মিস কেস</option>
+            <option value="বিবিধ / মিস">বিবিধ / মিস</option>
           </select>
         </div>
+        <div>
+          <label>মামলা নং (শুধু নম্বর লিখলেও অটো সাজাবে)</label>
+          <input type="text" id="caseNo" placeholder="যেমন: ৬৮২/২০২৬ বা ৩৫(১১)২৬" oninput="updateCaseNoPreview()" />
+          <div class="preview-tag" id="caseNoPreview"></div>
+        </div>
+        <div>
+          <label>মামলার ধারা (ঐচ্ছিক)</label>
+          <input type="text" id="caseSection" placeholder="যেমন: দণ্ডবিধি ৩০২/৩৪, এনআই ১৩৮" />
+        </div>
+        <div>
+          <label>থানার নাম (ঐচ্ছিক — GR/CR মামলার জন্য)</label>
+          <input type="text" id="policeStation" list="thanaList" placeholder="যেমন: কালিয়াকৈর থানা" oninput="updateCaseNoPreview()" />
+          <datalist id="thanaList">
+            <option value="কালিয়াকৈর থানা"></option>
+            <option value="জয়দেবপুর থানা"></option>
+            <option value="কাশিমপুর থানা"></option>
+            <option value="কালীগঞ্জ থানা"></option>
+            <option value="কাপাসিয়া থানা"></option>
+            <option value="শ্রীপুর থানা"></option>
+            <option value="কোনাবাড়ী থানা"></option>
+            <option value="বাসন থানা"></option>
+            <option value="গাছা থানা"></option>
+            <option value="পূবাইল থানা"></option>
+            <option value="টঙ্গী পূর্ব থানা"></option>
+            <option value="টঙ্গী পশ্চিম থানা"></option>
+            <option value="গাজীপুর সদর থানা"></option>
+          </datalist>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:10px;">
         <div>
           <label>আদালতের নাম (গাজীপুর) <a href="javascript:void(0)" onclick="addCustomCourt()" style="float:right; font-size:11.5px; color:#0f766e; text-decoration:underline;">+ নতুন আদালত যোগ</a></label>
           <select id="courtName"></select>
@@ -247,17 +309,6 @@
             <option value="অন্যান্য">অন্যান্য / নজরদারি</option>
           </select>
         </div>
-      </div>
-
-      <div class="grid-3" style="margin-top:10px;">
-        <div>
-          <label>বাদী / ফরিয়াদীর নাম</label>
-          <input type="text" id="plaintiff" placeholder="বাদীর নাম" />
-        </div>
-        <div>
-          <label>বিবাদী / আসামীর নাম</label>
-          <input type="text" id="defendant" placeholder="বিবাদীর নাম" />
-        </div>
         <div>
           <label>মামলার অবস্থা (Status)</label>
           <select id="caseStatus">
@@ -265,6 +316,17 @@
             <option value="স্থগিত">স্থগিত (Stay)</option>
             <option value="নিষ্পত্তি">নিষ্পত্তি (Disposed)</option>
           </select>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <div>
+          <label>বাদী / ফরিয়াদীর নাম</label>
+          <input type="text" id="plaintiff" placeholder="বাদীর নাম" />
+        </div>
+        <div>
+          <label>বিবাদী / আসামীর নাম</label>
+          <input type="text" id="defendant" placeholder="বিবাদীর নাম" />
         </div>
       </div>
 
@@ -287,7 +349,7 @@
         </div>
       </div>
 
-      <div class="grid-4" style="margin-top:10px;">
+      <div class="grid-3" style="margin-top:10px;">
         <div>
           <label>বর্তমান স্টেজ</label>
           <input type="text" id="currentStage" placeholder="যেমন: জবাব / চার্জ / সাক্ষ্য" />
@@ -297,19 +359,15 @@
           <input type="text" id="nextStage" placeholder="যেমন: জেরা / শুনানি / আদেশ" />
         </div>
         <div>
-          <label>মোট ফি (টাকা)</label>
-          <input type="number" id="totalFee" placeholder="যেমন: 10000" min="0" />
-        </div>
-        <div>
-          <label>জমা / প্রাপ্ত ফি (টাকা)</label>
-          <input type="number" id="paidFee" placeholder="যেমন: 5000" min="0" />
+          <label>প্রতিপক্ষের আইনজীবী (ঐচ্ছিক)</label>
+          <input type="text" id="oppLawyer" placeholder="নাম ও ফোন নম্বর" />
         </div>
       </div>
 
       <div style="margin-top:10px;">
         <label style="display:flex; align-items:center; gap:8px; cursor:pointer; background:#fefce8; border:1px solid #fde047; padding:8px 10px; border-radius:7px;">
           <input type="checkbox" id="isPinned" style="width:auto;" />
-          <span>📌 গুরুত্বপূর্ণ মামলা হিসেবে পিন করে রাখুন (তালিকার ওপরে থাকবে)</span>
+          <span>📌 গুরুত্বপূর্ণ মামলা হিসেবে পিন করে রাখুন (তারিখ যাই হোক, তালিকার সবার ওপরে থাকবে)</span>
         </label>
       </div>
 
@@ -326,9 +384,23 @@
       </div>
 
       <div style="margin-top:10px;">
-        <label>সংক্ষিপ্ত নোট / সংশ্লিষ্ট ধারা / মন্তব্য</label>
-        <textarea id="notes" rows="2" placeholder="গুরুত্বপূর্ণ নোট, ধারা বা প্রতিপক্ষ আইনজীবীর নাম লিখে রাখুন..."></textarea>
+        <label>সংক্ষিপ্ত নোট / মন্তব্য</label>
+        <textarea id="notes" rows="2" placeholder="গুরুত্বপূর্ণ নোট বা নির্দেশনা লিখে রাখুন..."></textarea>
       </div>
+
+      <details class="optional-box">
+        <summary style="cursor:pointer; font-weight:600; font-size:13px; color:#475569;">ফি-এর তথ্য (ঐচ্ছিক — শুধু রশিদ প্রিন্টের জন্য চাইলে লিখতে পারেন)</summary>
+        <div class="grid-2" style="margin-top:8px;">
+          <div>
+            <label>মোট ফি (টাকা)</label>
+            <input type="number" id="totalFee" placeholder="ঐচ্ছিক" min="0" />
+          </div>
+          <div>
+            <label>জমা / প্রাপ্ত ফি (টাকা)</label>
+            <input type="number" id="paidFee" placeholder="ঐচ্ছিক" min="0" />
+          </div>
+        </div>
+      </details>
 
       <div class="btn-row">
         <button class="btn-primary" onclick="saveCase()">মামলা সেভ করুন</button>
@@ -376,25 +448,22 @@
           </select>
         </div>
         <div>
-          <label>মামলার অবস্থা</label>
-          <select id="filterStatus" onchange="renderCases()">
-            <option value="">সব অবস্থা</option>
-            <option value="চলমান">চলমান</option>
-            <option value="স্থগিত">স্থগিত</option>
-            <option value="নিষ্পত্তি">নিষ্পত্তি</option>
-          </select>
+          <label>থানা (GR / CR ফিল্টার)</label>
+          <input type="text" id="filterThana" list="thanaList" placeholder="থানার নাম..." oninput="renderCases()" />
         </div>
         <div>
-          <label>ক্লায়েন্ট / ফোন / মামলা নং খুঁজুন</label>
-          <input type="text" id="filterSearch" placeholder="নাম, ফোন নম্বর বা মামলা নং..." oninput="renderCases()" />
+          <label>ক্লায়েন্ট / ফোন / মামলা নং / ধারা</label>
+          <input type="text" id="filterSearch" placeholder="নাম, ফোন, মামলা নং বা ধারা..." oninput="renderCases()" />
         </div>
       </div>
       <div class="btn-row">
-        <button class="btn-primary" onclick="printPDF('date')">নির্দিষ্ট তারিখের পিডিএফ</button>
-        <button class="btn-teal" onclick="printPDF('court')">নির্দিষ্ট কোর্টের পিডিএফ</button>
-        <button class="btn-outline" onclick="printPDF('client')">নির্দিষ্ট ক্লায়েন্টের পিডিএফ</button>
-        <button class="btn-outline" onclick="printPDF('all')">সব মামলার পিডিএফ</button>
-        <button class="btn-outline" onclick="clearFilters()">সব ফিল্টার মুছুন</button>
+        <button class="btn-primary" onclick="printQuickCauseList('today')">আজকের কার্যতালিকা PDF</button>
+        <button class="btn-amber" onclick="printQuickCauseList('tomorrow')">আগামীকালের কার্যতালিকা PDF</button>
+        <button class="btn-teal" onclick="printPDF('date')">নির্দিষ্ট তারিখের PDF</button>
+        <button class="btn-outline" onclick="printPDF('court')">নির্দিষ্ট কোর্টের PDF</button>
+        <button class="btn-outline" onclick="printPDF('client')">ক্লায়েন্ট / সার্চ PDF</button>
+        <button class="btn-outline" onclick="printPDF('all')">সব মামলার PDF</button>
+        <button class="btn-slate" onclick="clearFilters()">ফিল্টার মুছুন</button>
       </div>
     </div>
 
@@ -405,33 +474,36 @@
         <div class="print-header-center">
           <h2>Sourav's Legal Consultancy</h2>
           <p><strong>সৌরভ আহমেদ</strong> | অ্যাডভোকেট, জজ কোর্ট, গাজীপুর | LL.B (Hons), LL.M (C.U)</p>
-          <p>হল নং: ০৬, গাজীপুর জেলা আইনজীবী সমিতি | মোবাইল: ০১৭৩৬-৬৩৮৬৮৭</p>
+          <p>মোবাইল: ০১৭৩৬-৬৩৮৬৮৭</p>
           <p id="printSubtitle" style="font-weight:700; margin-top:5px; color:#1e3a8a;"></p>
         </div>
-        <div style="width:72px;"></div>
+        <div style="width:70px;"></div>
       </div>
-      <h2 class="no-print" id="listHeading">মামলার তালিকা</h2>
+      <h2 class="no-print" id="listHeading">মামলার তালিকা (পরবর্তী তারিখ অনুযায়ী সাজানো)</h2>
+
+      <!-- Desktop Table View -->
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>ক্রমিক</th>
-              <th>মামলা নং ও আদালত</th>
+              <th>মামলা নং, ধারা ও আদালত</th>
               <th>বাদী বনাম বিবাদী</th>
               <th>পক্ষ, ক্লায়েন্ট ও ফোন</th>
               <th>পূর্ববর্তী / পরবর্তী তারিখ</th>
               <th>বর্তমান / পরবর্তী স্টেজ</th>
-              <th>ফি / বকেয়া</th>
-              <th>নোট</th>
+              <th>নোট ও কাগজপত্র</th>
               <th class="actions-col">অ্যাকশন</th>
             </tr>
           </thead>
           <tbody id="caseTableBody"></tbody>
         </table>
       </div>
+
+      <!-- Mobile Card View -->
+      <div class="mobile-cards" id="mobileCaseList"></div>
     </div>
   </div>
-
 
   <!-- Quick Date Update Modal -->
   <div id="updateDateModal" class="modal-backdrop hidden no-print">
@@ -440,7 +512,7 @@
       <p id="updateCaseInfo" style="font-size:13px; color:#475569; margin:0 0 10px;"></p>
       <input type="hidden" id="updCaseId" />
       <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:8px 10px; font-size:12.5px; margin-bottom:10px;">
-        <strong>স্বয়ংক্রিয়ভাবে যা হবে:</strong> আপনার আগের <em>পরবর্তী তারিখ</em>-টি অটোমেটিক <strong>পূর্ববর্তী তারিখ</strong> হয়ে যাবে এবং হিস্ট্রিতে জমা থাকবে। আপনাকে নতুন করে পূর্ববর্তী তারিখ লিখতে হবে না।
+        <strong>স্বয়ংক্রিয়ভাবে যা হবে:</strong> আপনার আগের <em>পরবর্তী তারিখ</em>-টি অটোমেটিক <strong>পূর্ববর্তী তারিখ</strong> হয়ে যাবে এবং হিস্ট্রিতে জমা থাকবে।
       </div>
       <div class="grid-2">
         <div>
@@ -475,15 +547,14 @@
     </div>
   </div>
 
-
-  <!-- Payments & Receipt Modal -->
+  <!-- Optional Payments & Clean Receipt Modal -->
   <div id="paymentModal" class="modal-backdrop hidden no-print">
     <div class="modal-box">
-      <h3>ফি / পেমেন্ট হিস্ট্রি ও রশিদ</h3>
+      <h3>ফি / পেমেন্ট রশিদ</h3>
       <p id="payCaseInfo" style="font-size:13px; color:#475569; margin:0 0 10px;"></p>
       <input type="hidden" id="payCaseId" />
       <div class="grid-3" style="margin-bottom:10px;">
-        <div><label>নতুন জমার তারিখ</label><input type="date" id="payDate" /></div>
+        <div><label>জমার তারিখ</label><input type="date" id="payDate" /></div>
         <div><label>পরিমাণ (টাকা)</label><input type="number" id="payAmount" placeholder="যেমন: 2000" min="0" /></div>
         <div><label>মন্তব্য / মাধ্যম</label><input type="text" id="payNote" placeholder="নগদ / বিকাশ" /></div>
       </div>
@@ -525,7 +596,9 @@
 
   <script>
     const GAZIPUR_COURTS = [
-      // --- গাজীপুর জেলা ও দায়রা জজ এবং অধস্তন দেওয়ানী আদালতসমূহ (causelist.judiciary.gov.bd অনুযায়ী) ---
+      // --- আদালত নির্ধারিত নয় / তদন্তাধীন GR মামলা ---
+      "থানা / তদন্তাধীন (GR — আদালত নির্ধারিত নয়)",
+      // --- গাজীপুর জেলা ও দায়রা জজ এবং অধস্তন দেওয়ানী আদালতসমূহ ---
       "অতিরিক্ত জেলা ও দায়রা জজ ১২তম আদালত, গাজীপুর ১",
       "জেলা ও দায়রা জজ আদালত, গাজীপুর",
       "অতিরিক্ত জেলা ও দায়রা জজ ১ম আদালত, গাজীপুর",
@@ -592,7 +665,7 @@
       "আমলী আদালত, কালীগঞ্জ, গাজীপুর",
       "আমলী আদালত, শ্রীপুর, গাজীপুর",
       "কিশোর অপরাধ আদালত (টঙ্গী), গাজীপুর",
-      // --- বিশেষ ট্রাইব্যুনাল ও আদালতসমূহ (গাজীপুর) ---
+      // --- বিশেষ ট্রাইব্যুনাল ও আদালতসমূহ ---
       "শ্রম আদালত, গাজীপুর",
       "নারী ও শিশু নির্যাতন দমন ট্রাইব্যুনাল, গাজীপুর",
       "শিশু সহিংসতা দমন ট্রাইব্যুনাল, গাজীপুর",
@@ -639,6 +712,7 @@
     const CUSTOM_COURTS_KEY = 'gazipur_custom_courts_v1';
     let cases = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
     let customCourts = JSON.parse(localStorage.getItem(CUSTOM_COURTS_KEY) || '[]');
+    let activeView = 'list'; // 'list' (running/stay) or 'disposed'
 
     function getAllCourts() {
       return [...GAZIPUR_COURTS, ...customCourts];
@@ -675,27 +749,98 @@
       populateCourts(clean);
     }
 
+    // Auto-format case number based on caseType & policeStation
+    function formatFullCaseNo(rawNo, caseType, policeStation) {
+      const clean = (rawNo || '').trim();
+      if (!clean) return '';
+      if (clean.includes('মামলা নং') || clean.includes('মোকদ্দমা নং') || clean.includes('মোং নং')) {
+        return clean;
+      }
+      if (caseType === 'জি.আর' && policeStation) {
+        return `${policeStation}র মামলা নং- ${clean}`;
+      }
+      const prefixMap = {
+        'সি.আর': 'সি.আর মামলা নং-',
+        'জি.আর': 'জি.আর মামলা নং-',
+        'পিটিশন': 'পিটিশন মামলা নং-',
+        'দেওয়ানী': 'দেওয়ানী মোকদ্দমা নং-',
+        'বাটোয়ারা': 'বাটোয়ারা মোকদ্দমা নং-',
+        'দেওয়ানী রিভিশন': 'দেওয়ানী রিভিশন নং-',
+        'ফৌজদারী রিভিশন': 'ফৌজদারী রিভিশন নং-',
+        'দেওয়ানী আপীল': 'দেওয়ানী আপীল নং-',
+        'ফৌজদারী আপীল': 'ফৌজদারী আপীল নং-',
+        'দেওয়ানী রিভিউ': 'দেওয়ানী রিভিউ নং-',
+        'ফৌজদারী রিভিউ': 'ফৌজদারী রিভিউ নং-',
+        'দেওয়ানী মিস': 'দেওয়ানী মিস মামলা নং-',
+        'ফৌজদারী মিস': 'ফৌজদারী মিস মামলা নং-',
+        'চেক ডিজঅনার (NI Act)': 'দায়রা/সি.আর (NI) মামলা নং-',
+        'পারিবারিক': 'পারিবারিক মোকদ্দমা নং-',
+        'মানি স্যুট': 'মানি স্যুট নং-',
+        'সার্টিফিকেট': 'সার্টিফিকেট মামলা নং-',
+        'এক্সিকিউশন / ডিক্রি জারি': 'ডিক্রি জারি মামলা নং-',
+        'শ্রম আদালত': 'শ্রম মামলা নং-',
+        'বিবিধ / মিস': 'বিবিধ মামলা নং-'
+      };
+      const prefix = prefixMap[caseType] || `${caseType || 'মামলা'} নং-`;
+      return `${prefix} ${clean}`;
+    }
+
+    function updateCaseNoPreview() {
+      const raw = document.getElementById('caseNo').value;
+      const type = document.getElementById('caseType').value;
+      const thana = document.getElementById('policeStation').value.trim();
+      const previewEl = document.getElementById('caseNoPreview');
+      if (!raw.trim()) {
+        previewEl.innerText = '';
+        return;
+      }
+      previewEl.innerText = 'সেভ হবে: ' + formatFullCaseNo(raw, type, thana);
+    }
+
     function switchTab(tab, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       document.getElementById('formSection').classList.toggle('hidden', tab !== 'add');
       document.getElementById('importSection').classList.toggle('hidden', tab !== 'import');
-      document.getElementById('filterSection').classList.toggle('hidden', tab !== 'list');
+      document.getElementById('filterSection').classList.toggle('hidden', !(tab === 'list' || tab === 'disposed'));
+      if (tab === 'list' || tab === 'disposed') {
+        activeView = tab;
+        document.getElementById('listHeading').innerText =
+          tab === 'disposed' ? 'নিষ্পত্তি হওয়া মামলার আর্কাইভ' : 'চলমান মামলার তালিকা (পরবর্তী তারিখ অনুযায়ী সাজানো)';
+        renderCases();
+      }
+    }
+
+    function quickFilterRunning() {
+      clearFilters();
+      switchTab('list', document.querySelectorAll('.tab-btn')[0]);
+    }
+
+    function quickFilterDate(which) {
+      const d = new Date();
+      if (which === 'tomorrow') d.setDate(d.getDate() + 1);
+      const iso = d.toISOString().split('T')[0];
+      clearFilters();
+      document.getElementById('filterDate').value = iso;
+      switchTab('list', document.querySelectorAll('.tab-btn')[0]);
     }
 
     function saveCase() {
-      const caseNo = document.getElementById('caseNo').value.trim();
+      const rawCaseNo = document.getElementById('caseNo').value.trim();
+      const caseType = document.getElementById('caseType').value;
+      const policeStation = document.getElementById('policeStation').value.trim();
+      const caseNo = formatFullCaseNo(rawCaseNo, caseType, policeStation);
       const courtName = document.getElementById('courtName').value;
       const plaintiff = document.getElementById('plaintiff').value.trim();
       const defendant = document.getElementById('defendant').value.trim();
       const nextDate = document.getElementById('nextDate').value;
 
-      // কোনো ঘরই বাধ্যতামূলক নয়; ফাঁকা থাকলে পরে এডিট করে নেওয়া যাবে
-
       const item = {
         id: document.getElementById('editId').value || Date.now().toString(),
         caseNo,
-        caseType: document.getElementById('caseType').value,
+        caseType,
+        caseSection: document.getElementById('caseSection').value.trim(),
+        policeStation,
         courtName,
         mySide: document.getElementById('mySide').value,
         caseStatus: document.getElementById('caseStatus').value,
@@ -703,6 +848,7 @@
         defendant,
         clientName: document.getElementById('clientName').value.trim(),
         clientPhone: document.getElementById('clientPhone').value.trim(),
+        oppLawyer: document.getElementById('oppLawyer').value.trim(),
         prevDate: document.getElementById('prevDate').value,
         nextDate,
         currentStage: document.getElementById('currentStage').value.trim(),
@@ -718,7 +864,6 @@
       if (idx >= 0) {
         const old = cases[idx];
         const history = Array.isArray(old.history) ? [...old.history] : [];
-        // যদি নতুন পরবর্তী তারিখ আগের চেয়ে ভিন্ন হয়, তবে আগের পরবর্তী তারিখ অটো পূর্ববর্তী তারিখে যাবে এবং হিস্ট্রিতে থাকবে
         if (old.nextDate && item.nextDate && old.nextDate !== item.nextDate) {
           item.prevDate = old.nextDate;
           history.unshift({
@@ -733,29 +878,27 @@
       } else {
         item.history = [];
         item.payments = [];
-        if (item.prevDate || item.nextDate) {
-          if (item.prevDate) {
-            item.history.push({ date: item.prevDate, stage: item.currentStage || 'ফাইলিং / পূর্বের তারিখ', note: 'প্রাথমিক এন্ট্রি' });
-          }
-          if (item.nextDate) {
-            item.history.unshift({ date: item.nextDate, stage: item.nextStage || '—', note: 'পরবর্তী ধার্য তারিখ' });
-          }
+        if (item.prevDate) {
+          item.history.push({ date: item.prevDate, stage: item.currentStage || 'ফাইলিং / পূর্বের তারিখ', note: 'প্রাথমিক এন্ট্রি' });
+        }
+        if (item.nextDate) {
+          item.history.unshift({ date: item.nextDate, stage: item.nextStage || '—', note: 'পরবর্তী ধার্য তারিখ' });
         }
         cases.unshift(item);
       }
 
       persistCases();
       resetForm();
-      renderCases();
-      switchTab('list', document.querySelectorAll('.tab-btn')[0]);
+      switchTab(item.caseStatus === 'নিষ্পত্তি' ? 'disposed' : 'list', document.querySelectorAll('.tab-btn')[item.caseStatus === 'নিষ্পত্তি' ? 1 : 0]);
     }
 
     function resetForm() {
       document.getElementById('editId').value = '';
       document.getElementById('formTitle').innerText = 'নতুন মামলা এন্ট্রি করুন';
-      ['caseNo','plaintiff','defendant','clientName','clientPhone','prevDate','nextDate','currentStage','nextStage','totalFee','paidFee','notes'].forEach(id => {
+      ['caseNo','caseSection','policeStation','plaintiff','defendant','clientName','clientPhone','oppLawyer','prevDate','nextDate','currentStage','nextStage','totalFee','paidFee','notes'].forEach(id => {
         document.getElementById(id).value = '';
       });
+      document.getElementById('caseNoPreview').innerText = '';
       document.getElementById('caseStatus').value = 'চলমান';
       document.getElementById('isPinned').checked = false;
       document.querySelectorAll('.doc-chk').forEach(el => el.checked = false);
@@ -766,15 +909,23 @@
       if (!c) return;
       document.getElementById('editId').value = c.id;
       document.getElementById('formTitle').innerText = 'মামলার তথ্য সংশোধন করুন';
-      document.getElementById('caseNo').value = c.caseNo;
-      document.getElementById('caseType').value = c.caseType || 'দেওয়ানী';
-      document.getElementById('courtName').value = c.courtName;
-      document.getElementById('mySide').value = c.mySide;
+      document.getElementById('caseNo').value = c.caseNo || '';
+      document.getElementById('caseType').value = c.caseType || 'সি.আর';
+      document.getElementById('caseSection').value = c.caseSection || '';
+      document.getElementById('policeStation').value = c.policeStation || '';
+      if (!getAllCourts().includes(c.courtName) && c.courtName) {
+        customCourts.push(c.courtName);
+        populateCourts(c.courtName);
+      } else {
+        document.getElementById('courtName').value = c.courtName || GAZIPUR_COURTS[0];
+      }
+      document.getElementById('mySide').value = c.mySide || 'বাদী পক্ষ';
       document.getElementById('caseStatus').value = c.caseStatus || 'চলমান';
-      document.getElementById('plaintiff').value = c.plaintiff;
-      document.getElementById('defendant').value = c.defendant;
+      document.getElementById('plaintiff').value = c.plaintiff || '';
+      document.getElementById('defendant').value = c.defendant || '';
       document.getElementById('clientName').value = c.clientName || '';
       document.getElementById('clientPhone').value = c.clientPhone || '';
+      document.getElementById('oppLawyer').value = c.oppLawyer || '';
       document.getElementById('prevDate').value = c.prevDate || '';
       document.getElementById('nextDate').value = c.nextDate || '';
       document.getElementById('currentStage').value = c.currentStage || '';
@@ -785,7 +936,8 @@
       const savedDocs = Array.isArray(c.docs) ? c.docs : [];
       document.querySelectorAll('.doc-chk').forEach(el => el.checked = savedDocs.includes(el.value));
       document.getElementById('notes').value = c.notes || '';
-      switchTab('add', document.querySelectorAll('.tab-btn')[1]);
+      updateCaseNoPreview();
+      switchTab('add', document.querySelectorAll('.tab-btn')[2]);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -799,19 +951,31 @@
     function getFilteredCases() {
       const fDate = document.getElementById('filterDate').value;
       const fCourt = document.getElementById('filterCourt').value;
-      const fStatus = document.getElementById('filterStatus').value;
+      const fThana = document.getElementById('filterThana').value.trim().toLowerCase();
       const fSearch = document.getElementById('filterSearch').value.trim().toLowerCase();
 
       return cases.filter(c => {
+        const status = c.caseStatus || 'চলমান';
+        if (activeView === 'disposed' && status !== 'নিষ্পত্তি') return false;
+        if (activeView !== 'disposed' && status === 'নিষ্পত্তি') return false;
         if (fDate && c.nextDate !== fDate) return false;
         if (fCourt && c.courtName !== fCourt) return false;
-        if (fStatus && (c.caseStatus || 'চলমান') !== fStatus) return false;
+        if (fThana && !(c.policeStation || '').toLowerCase().includes(fThana) && !(c.caseNo || '').toLowerCase().includes(fThana)) return false;
         if (fSearch) {
-          const hay = `${c.caseNo} ${c.caseType || ''} ${c.plaintiff} ${c.defendant} ${c.clientName || ''} ${c.clientPhone || ''} ${c.courtName}`.toLowerCase();
+          const hay = `${c.caseNo} ${c.caseType || ''} ${c.caseSection || ''} ${c.policeStation || ''} ${c.plaintiff} ${c.defendant} ${c.clientName || ''} ${c.clientPhone || ''} ${c.courtName} ${c.oppLawyer || ''}`.toLowerCase();
           if (!hay.includes(fSearch)) return false;
         }
         return true;
-      }).sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0));
+      }).sort((a, b) => {
+        // 1) Pinned first
+        const pinDiff = (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0);
+        if (pinDiff !== 0) return pinDiff;
+        // 2) Sort by Next Date ascending; blank dates go to the bottom
+        const aDate = a.nextDate || '9999-12-31';
+        const bDate = b.nextDate || '9999-12-31';
+        if (aDate !== bDate) return aDate.localeCompare(bDate);
+        return (a.caseNo || '').localeCompare(b.caseNo || '');
+      });
     }
 
     function formatDateBN(d) {
@@ -827,32 +991,38 @@
       tomorrowDate.setDate(todayDate.getDate() + 1);
       const tomorrow = tomorrowDate.toISOString().split('T')[0];
 
-      const runningCases = cases.filter(c => (c.caseStatus || 'চলমান') === 'চলমান');
+      const runningCases = cases.filter(c => (c.caseStatus || 'চলমান') !== 'নিষ্পত্তি');
+      const disposedCases = cases.filter(c => (c.caseStatus || 'চলমান') === 'নিষ্পত্তি');
       document.getElementById('statTotal').innerText = runningCases.length;
-      document.getElementById('statToday').innerText = cases.filter(c => c.nextDate === today).length;
-      document.getElementById('statTomorrow').innerText = cases.filter(c => c.nextDate === tomorrow).length;
-
-      const totalDue = cases.reduce((sum, c) => sum + Math.max(0, (Number(c.totalFee || 0) - Number(c.paidFee || 0))), 0);
-      document.getElementById('statDue').innerText = totalDue.toLocaleString('en-US') + ' ৳';
+      document.getElementById('statToday').innerText = runningCases.filter(c => c.nextDate === today).length;
+      document.getElementById('statTomorrow').innerText = runningCases.filter(c => c.nextDate === tomorrow).length;
+      document.getElementById('statDisposed').innerText = disposedCases.length;
 
       const list = getFilteredCases();
       const tbody = document.getElementById('caseTableBody');
+      const mList = document.getElementById('mobileCaseList');
+
       if (!list.length) {
-        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; padding:18px; color:#64748b;">কোনো মামলা পাওয়া যায়নি। নতুন মামলা যোগ করুন অথবা ফিল্টার পরিবর্তন করুন।</td></tr>';
+        const emptyMsg = activeView === 'disposed'
+          ? 'এখনও কোনো নিষ্পত্তি হওয়া মামলা নেই।'
+          : 'কোনো মামলা পাওয়া যায়নি। নতুন মামলা যোগ করুন অথবা ফিল্টার পরিবর্তন করুন।';
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:18px; color:#64748b;">${emptyMsg}</td></tr>`;
+        mList.innerHTML = `<p style="text-align:center; padding:18px; color:#64748b;">${emptyMsg}</p>`;
         return;
       }
 
       tbody.innerHTML = list.map((c, i) => {
         const status = c.caseStatus || 'চলমান';
         const statusClass = status === 'নিষ্পত্তি' ? 'badge-disposed' : (status === 'স্থগিত' ? 'badge-stay' : 'badge-running');
-        const due = Math.max(0, Number(c.totalFee || 0) - Number(c.paidFee || 0));
         return `
         <tr class="${c.isPinned ? 'pin-row' : ''}">
           <td>${i + 1}${c.isPinned ? '<br><span class="pin-badge">📌 পিন</span>' : ''}</td>
           <td>
             <strong>${c.caseNo || 'নম্বর নেই / প্রক্রিয়াধীন'}</strong>
             ${c.caseType ? `<br><small style="color:#0f766e; font-weight:600;">${c.caseType}</small>` : ''}
-            <br><small style="color:#475569;">${c.courtName}</small>
+            ${c.caseSection ? `<br><span class="badge badge-sec">ধারা: ${c.caseSection}</span>` : ''}
+            ${c.policeStation ? `<br><small style="color:#334155;"><strong>থানা:</strong> ${c.policeStation}</small>` : ''}
+            <br><small style="color:#475569;">${c.courtName || '—'}</small>
             <br><span class="badge ${statusClass}">${status}</span>
           </td>
           <td>${c.plaintiff || '—'}<br><strong>বনাম</strong><br>${c.defendant || '—'}</td>
@@ -860,12 +1030,10 @@
             <span class="badge ${c.mySide === 'বাদী পক্ষ' ? 'badge-badi' : 'badge-bibadi'}">${c.mySide}</span>
             ${c.clientName ? `<br><small><strong>ক্লায়েন্ট:</strong> ${c.clientName}</small>` : ''}
             ${c.clientPhone ? `<br><a class="phone-link" href="tel:${c.clientPhone}">📞 ${c.clientPhone}</a>` : ''}
+            ${c.oppLawyer ? `<br><small style="color:#64748b;"><strong>প্রতিপক্ষ আইনজীবী:</strong> ${c.oppLawyer}</small>` : ''}
           </td>
           <td><small>পূর্ব: ${formatDateBN(c.prevDate)}</small><br><strong>পরবর্তী: ${formatDateBN(c.nextDate)}</strong></td>
           <td><small>বর্তমান: ${c.currentStage || '—'}</small><br><strong>পরবর্তী: ${c.nextStage || '—'}</strong></td>
-          <td>
-            ${c.totalFee ? `<small>মোট: ${c.totalFee}৳<br>জমা: ${c.paidFee || 0}৳</small><br><strong style="color:${due > 0 ? '#b91c1c' : '#166534'};">বাকি: ${due}৳</strong>` : '<small>—</small>'}
-          </td>
           <td>
             <small>${c.notes || '—'}</small>
             ${Array.isArray(c.docs) && c.docs.length ? `<br><small style="color:#0f766e;"><strong>কাগজ:</strong> ${c.docs.join(', ')}</small>` : ''}
@@ -874,25 +1042,70 @@
             <button class="btn-teal btn-sm" onclick="openQuickUpdate('${c.id}')">তারিখ আপডেট</button>
             <button class="btn-amber btn-sm" onclick="openHistory('${c.id}')">হিস্ট্রি (${(c.history || []).length})</button><br>
             <div style="margin-top:4px;">
-              <button class="btn-purple btn-sm" onclick="openPaymentModal('${c.id}')">ফি/রশিদ</button>
-              <button class="btn-green btn-sm" onclick="sendWhatsApp('${c.id}')" title="WhatsApp মেসেজ">WA</button>
-              <button class="btn-slate btn-sm" onclick="sendSMS('${c.id}')" title="SMS পাঠান">SMS</button>
+              <button class="btn-primary btn-sm" onclick="printCaseSummary('${c.id}')">সামারি PDF</button>
+              <button class="btn-purple btn-sm" onclick="openPaymentModal('${c.id}')">রশিদ</button>
             </div>
             <div style="margin-top:4px;">
+              <button class="btn-green btn-sm" onclick="sendWhatsApp('${c.id}')" title="WhatsApp">WA</button>
+              <button class="btn-slate btn-sm" onclick="sendSMS('${c.id}')" title="SMS">SMS</button>
               <button class="btn-outline btn-sm" onclick="editCase('${c.id}')">এডিট</button>
               <button class="btn-danger btn-sm" onclick="deleteCase('${c.id}')">মুছুন</button>
             </div>
           </td>
         </tr>
       `}).join('');
+
+      mList.innerHTML = list.map((c, i) => {
+        const status = c.caseStatus || 'চলমান';
+        const statusClass = status === 'নিষ্পত্তি' ? 'badge-disposed' : (status === 'স্থগিত' ? 'badge-stay' : 'badge-running');
+        return `
+        <div class="m-card ${c.isPinned ? 'pin-card' : ''}">
+          <div class="m-card-top">
+            <div>
+              ${c.isPinned ? '<span class="pin-badge">📌 পিন</span> ' : ''}
+              <span class="m-card-title">${i + 1}. ${c.caseNo || 'নম্বর নেই / প্রক্রিয়াধীন'}</span>
+              ${c.caseSection ? `<br><span class="badge badge-sec">ধারা: ${c.caseSection}</span>` : ''}
+            </div>
+            <span class="badge ${statusClass}">${status}</span>
+          </div>
+          <div class="m-card-row"><strong>আদালত:</strong> ${c.courtName || '—'} ${c.policeStation ? `(${c.policeStation})` : ''}</div>
+          <div class="m-card-row"><strong>পক্ষ:</strong> ${c.plaintiff || '—'} <strong>বনাম</strong> ${c.defendant || '—'}</div>
+          <div class="m-card-row"><strong>ক্লায়েন্ট:</strong> ${c.clientName || '—'} <span class="badge ${c.mySide === 'বাদী পক্ষ' ? 'badge-badi' : 'badge-bibadi'}">${c.mySide}</span></div>
+          <div class="m-card-row"><strong>পরবর্তী তারিখ:</strong> <span style="color:#b91c1c; font-weight:700;">${formatDateBN(c.nextDate)}</span> &nbsp;|&nbsp; <strong>স্টেজ:</strong> ${c.nextStage || c.currentStage || '—'}</div>
+          ${c.notes ? `<div class="m-card-row" style="color:#475569;"><small>${c.notes}</small></div>` : ''}
+          <div class="m-card-actions">
+            ${c.clientPhone ? `<a class="phone-link" style="margin:0;" href="tel:${c.clientPhone}">📞 কল</a>` : ''}
+            <button class="btn-teal btn-sm" onclick="openQuickUpdate('${c.id}')">তারিখ আপডেট</button>
+            <button class="btn-green btn-sm" onclick="sendWhatsApp('${c.id}')">WA</button>
+            <button class="btn-slate btn-sm" onclick="sendSMS('${c.id}')">SMS</button>
+            <button class="btn-primary btn-sm" onclick="printCaseSummary('${c.id}')">সামারি PDF</button>
+            <button class="btn-outline btn-sm" onclick="editCase('${c.id}')">এডিট</button>
+            <button class="btn-danger btn-sm" onclick="deleteCase('${c.id}')">মুছুন</button>
+          </div>
+        </div>
+      `}).join('');
     }
 
     function clearFilters() {
       document.getElementById('filterDate').value = '';
       document.getElementById('filterCourt').value = '';
-      document.getElementById('filterStatus').value = '';
+      document.getElementById('filterThana').value = '';
       document.getElementById('filterSearch').value = '';
       renderCases();
+    }
+
+    function printQuickCauseList(which) {
+      const d = new Date();
+      if (which === 'tomorrow') d.setDate(d.getDate() + 1);
+      const iso = d.toISOString().split('T')[0];
+      activeView = 'list';
+      document.getElementById('filterDate').value = iso;
+      document.getElementById('filterCourt').value = '';
+      document.getElementById('filterThana').value = '';
+      document.getElementById('filterSearch').value = '';
+      renderCases();
+      document.getElementById('printSubtitle').innerText = `${which === 'today' ? 'আজকের' : 'আগামীকালের'} কার্যতালিকা — তারিখ: ${formatDateBN(iso)}`;
+      window.print();
     }
 
     function printPDF(mode) {
@@ -900,20 +1113,58 @@
       const fCourt = document.getElementById('filterCourt').value;
       const fSearch = document.getElementById('filterSearch').value.trim();
 
-      let subtitle = 'সকল মামলার পূর্ণাঙ্গ তালিকা';
+      let subtitle = activeView === 'disposed' ? 'নিষ্পত্তি হওয়া মামলার তালিকা' : 'সকল চলমান মামলার পূর্ণাঙ্গ তালিকা';
       if (mode === 'date') {
-        if (!fDate) { alert('পিডিএফের জন্য অনুগ্রহ করে ওপরের ঘরে একটি নির্দিষ্ট তারিখ সিলেক্ট করুন।'); return; }
+        if (!fDate) { alert('পিডিএফের জন্য অনুগ্রহ করে একটি নির্দিষ্ট তারিখ সিলেক্ট করুন।'); return; }
         subtitle = `তারিখ ভিত্তিক মামলার তালিকা — তারিখ: ${formatDateBN(fDate)}`;
       } else if (mode === 'court') {
         if (!fCourt) { alert('পিডিএফের জন্য অনুগ্রহ করে একটি নির্দিষ্ট আদালত সিলেক্ট করুন।'); return; }
         subtitle = `আদালত ভিত্তিক মামলার তালিকা — ${fCourt}`;
       } else if (mode === 'client') {
-        if (!fSearch) { alert('পিডিএফের জন্য অনুগ্রহ করে ক্লায়েন্টের নাম বা ফোন নম্বর সার্চ বক্সে লিখুন।'); return; }
-        subtitle = `ক্লায়েন্ট ভিত্তিক মামলার তালিকা — অনুসন্ধান: ${fSearch}`;
+        if (!fSearch) { alert('পিডিএফের জন্য অনুগ্রহ করে ক্লায়েন্টের নাম, ফোন বা ধারা সার্চ বক্সে লিখুন।'); return; }
+        subtitle = `অনুসন্ধান ভিত্তিক মামলার তালিকা — ${fSearch}`;
       }
 
       document.getElementById('printSubtitle').innerText = subtitle;
       window.print();
+    }
+
+    function printCaseSummary(id) {
+      const c = cases.find(x => x.id === id);
+      if (!c) return;
+      const histRows = (c.history || []).map((h, i) => `<tr><td>${i+1}</td><td>${formatDateBN(h.date)}</td><td>${h.stage || '—'}</td><td>${h.note || '—'}</td></tr>`).join('');
+      const w = window.open('', '_blank');
+      w.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>কেস সামারি</title>
+        <style>body{font-family:'Hind Siliguri',sans-serif;padding:24px;max-width:740px;margin:0 auto;color:#0f172a;}
+        .hdr{display:flex;align-items:center;gap:14px;border-bottom:2px solid #172554;padding-bottom:10px;margin-bottom:16px;}
+        .hdr img{width:64px;height:64px;} .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13.5px;margin-bottom:12px;}
+        table{width:100%;border-collapse:collapse;margin-top:10px;} th,td{border:1px solid #334155;padding:6px;text-align:left;font-size:13px;} th{background:#f1f5f9;}</style></head><body>
+        <div class="hdr"><img src="logo.png" /><div><h2 style="margin:0;color:#172554;">Sourav's Legal Consultancy</h2>
+        <p style="margin:2px 0;font-size:13px;">সৌরভ আহমেদ, অ্যাডভোকেট, জজ কোর্ট, গাজীপুর | ০১৭৩৬-৬৩৮৬৮৭</p></div></div>
+        <h3 style="text-align:center;margin:0 0 14px;color:#1e3a8a;">মামলার সংক্ষিপ্ত বিবরণী (Case Summary)</h3>
+        <div class="grid">
+          <div><strong>মামলা নং:</strong> ${c.caseNo || '—'}</div>
+          <div><strong>ধরন:</strong> ${c.caseType || '—'}</div>
+          <div><strong>ধারা:</strong> ${c.caseSection || '—'}</div>
+          <div><strong>থানা:</strong> ${c.policeStation || '—'}</div>
+          <div style="grid-column:span 2;"><strong>আদালত:</strong> ${c.courtName || '—'}</div>
+          <div><strong>বাদী:</strong> ${c.plaintiff || '—'}</div>
+          <div><strong>বিবাদী:</strong> ${c.defendant || '—'}</div>
+          <div><strong>ক্লায়েন্ট:</strong> ${c.clientName || '—'} (${c.mySide})</div>
+          <div><strong>ফোন:</strong> ${c.clientPhone || '—'}</div>
+          <div><strong>পূর্ববর্তী তারিখ:</strong> ${formatDateBN(c.prevDate)}</div>
+          <div><strong>পরবর্তী তারিখ:</strong> ${formatDateBN(c.nextDate)}</div>
+          <div><strong>বর্তমান স্টেজ:</strong> ${c.currentStage || '—'}</div>
+          <div><strong>পরবর্তী স্টেজ:</strong> ${c.nextStage || '—'}</div>
+          ${c.oppLawyer ? `<div style="grid-column:span 2;"><strong>প্রতিপক্ষের আইনজীবী:</strong> ${c.oppLawyer}</div>` : ''}
+        </div>
+        ${Array.isArray(c.docs) && c.docs.length ? `<p style="font-size:13px;"><strong>প্রয়োজনীয় কাগজপত্র:</strong> ${c.docs.join(', ')}</p>` : ''}
+        ${c.notes ? `<p style="font-size:13px;"><strong>নোট:</strong> ${c.notes}</p>` : ''}
+        <h4 style="margin:14px 0 6px;">তারিখ ও স্টেজ হিস্ট্রি</h4>
+        <table><thead><tr><th>ক্রমিক</th><th>তারিখ</th><th>স্টেজ</th><th>নোট</th></tr></thead><tbody>${histRows || '<tr><td colspan="4" style="text-align:center;">কোনো হিস্ট্রি নেই</td></tr>'}</tbody></table>
+        <p style="margin-top:40px;text-align:right;">_________________________<br>সৌরভ আহমেদ</p>
+        <script>window.print();<\/script></body></html>`);
+      w.document.close();
     }
 
     function closeModal(id) {
@@ -963,11 +1214,11 @@
     function openHistory(id) {
       const c = cases.find(x => x.id === id);
       if (!c) return;
-      document.getElementById('historyCaseInfo').innerHTML = `<strong>${c.caseNo || 'নম্বর নেই'}</strong> — ${c.plaintiff || '—'} বনাম ${c.defendant || '—'}<br><small>${c.courtName}</small>`;
+      document.getElementById('historyCaseInfo').innerHTML = `<strong>${c.caseNo || 'নম্বর নেই'}</strong> — ${c.plaintiff || '—'} বনাম ${c.defendant || '—'}<br><small>${c.courtName || ''}</small>`;
       const h = Array.isArray(c.history) ? c.history : [];
       const listEl = document.getElementById('historyList');
       if (!h.length) {
-        listEl.innerHTML = '<p style="color:#64748b; text-align:center; padding:12px;">এখনও কোনো পুরোনো তারিখের হিস্ট্রি নেই। তারিখ আপডেট করলেই এখানে অটো জমা হবে।</p>';
+        listEl.innerHTML = '<p style="color:#64748b; text-align:center; padding:12px;">এখনও কোনো পুরোনো তারিখের হিস্ট্রি নেই।</p>';
       } else {
         listEl.innerHTML = h.map((item, i) => `
           <div class="history-item">
@@ -989,12 +1240,10 @@
       const caseMatch = text.match(/(\d+\/\d{2,4})/);
       const foundCaseNo = caseMatch ? caseMatch[1] : '';
 
-      // কার্যক্রম / স্টেজ খোঁজার চেষ্টা
       let foundStage = '';
       const stageMatch = text.match(/(?:কার্যক্রম|স্টেজ|হেতুক|শুনানি|জবাব|সাক্ষ্য|জেরা|আদেশ|রায়|চার্জ)[:\-\s]*([^\n,।]{2,40})/);
       if (stageMatch) foundStage = stageMatch[1].trim();
 
-      // আগে থেকেই ডায়েরিতে এই মামলাটি আছে কি না তা চেক করা
       if (foundCaseNo) {
         const idx = cases.findIndex(c => (c.caseNo || '').includes(foundCaseNo));
         if (idx >= 0) {
@@ -1017,12 +1266,11 @@
           renderCases();
           document.getElementById('rawCauseList').value = '';
           switchTab('list', document.querySelectorAll('.tab-btn')[0]);
-          alert(`মামলা নং ${foundCaseNo} আগে থেকেই আপনার ডায়েরিতে ছিল! আগের তারিখ অটো পূর্ববর্তী তারিখে চলে গেছে এবং হিস্ট্রিসহ আপডেট হয়ে গেছে।`);
+          alert(`মামলা নং ${foundCaseNo} আগে থেকেই ছিল! আগের তারিখ অটো পূর্ববর্তী তারিখে চলে গেছে এবং আপডেট হয়েছে।`);
           return;
         }
       }
 
-      // নতুন মামলা হলে ফর্মে বসিয়ে দেওয়া
       document.getElementById('caseNo').value = foundCaseNo;
       document.getElementById('courtName').value = court;
       if (date) document.getElementById('nextDate').value = date;
@@ -1035,7 +1283,8 @@
       }
 
       document.getElementById('notes').value = text.slice(0, 180);
-      switchTab('add', document.querySelectorAll('.tab-btn')[1]);
+      updateCaseNoPreview();
+      switchTab('add', document.querySelectorAll('.tab-btn')[2]);
       alert('নতুন মামলা হিসেবে ডেটা ফর্মে বসানো হয়েছে। যাচাই করে "মামলা সেভ করুন" বাটনে ক্লিক করুন।');
     }
 
@@ -1069,7 +1318,6 @@
       reader.readAsText(file);
     }
 
-
     const PIN_KEY = 'gazipur_diary_pin_v1';
     const FB_CONFIG_KEY = 'gazipur_diary_fb_config_v1';
     let fbDb = null;
@@ -1090,7 +1338,7 @@
       if (!c.clientPhone) { alert('এই মামলায় ক্লায়েন্টের ফোন নম্বর দেওয়া নেই।'); return; }
       let ph = c.clientPhone.replace(/[^0-9]/g, '');
       if (ph.startsWith('01')) ph = '88' + ph;
-      const msg = `আসসালামু আলাইকুম${c.clientName ? ' ' + c.clientName : ''},%0Aআপনার মামলা (${c.caseNo || 'প্রক্রিয়াধীন'}) — ${c.courtName} এর পরবর্তী ধার্য তারিখ: ${formatDateBN(c.nextDate)}।%0Aবর্তমান/পরবর্তী স্টেজ: ${c.nextStage || c.currentStage || 'নির্ধারিত নয়'}।%0A— সৌরভ আহমেদ, অ্যাডভোকেট, জজ কোর্ট, গাজীপুর।`;
+      const msg = `আসসালামু আলাইকুম${c.clientName ? ' ' + c.clientName : ''},%0Aআপনার মামলা (${c.caseNo || 'প্রক্রিয়াধীন'}) — ${c.courtName || ''} এর পরবর্তী ধার্য তারিখ: ${formatDateBN(c.nextDate)}।%0Aবর্তমান/পরবর্তী স্টেজ: ${c.nextStage || c.currentStage || 'নির্ধারিত নয়'}।%0A— সৌরভ আহমেদ, অ্যাডভোকেট, জজ কোর্ট, গাজীপুর।`;
       window.open(`https://wa.me/${ph}?text=${msg}`, '_blank');
     }
 
@@ -1098,7 +1346,7 @@
       const c = cases.find(x => x.id === id);
       if (!c) return;
       if (!c.clientPhone) { alert('এই মামলায় ক্লায়েন্টের ফোন নম্বর দেওয়া নেই।'); return; }
-      const msg = `মামলা: ${c.caseNo || 'প্রক্রিয়াধীন'} (${c.courtName})। পরবর্তী তারিখ: ${formatDateBN(c.nextDate)}, স্টেজ: ${c.nextStage || c.currentStage || '—'}। — অ্যাডভোকেট সৌরভ আহমেদ।`;
+      const msg = `মামলা: ${c.caseNo || 'প্রক্রিয়াধীন'} (${c.courtName || ''})। পরবর্তী তারিখ: ${formatDateBN(c.nextDate)}, স্টেজ: ${c.nextStage || c.currentStage || '—'}। — অ্যাডভোকেট সৌরভ আহমেদ।`;
       window.location.href = `sms:${c.clientPhone}?body=${encodeURIComponent(msg)}`;
     }
 
@@ -1163,13 +1411,13 @@
         .hdr img{width:64px;height:64px;} table{width:100%;border-collapse:collapse;margin-top:12px;}
         th,td{border:1px solid #334155;padding:7px;text-align:left;font-size:13px;} th{background:#f1f5f9;}</style></head><body>
         <div class="hdr"><img src="logo.png" /><div><h2 style="margin:0;color:#172554;">Sourav's Legal Consultancy</h2>
-        <p style="margin:2px 0;font-size:13px;">সৌরভ আহমেদ, অ্যাডভোকেট, জজ কোর্ট, গাজীপুর | হল নং: ০৬ | ০১৭৩৬-৬৩৮৬৮৭</p></div></div>
+        <p style="margin:2px 0;font-size:13px;">সৌরভ আহমেদ, অ্যাডভোকেট, জজ কোর্ট, গাজীপুর | ০১৭৩৬-৬৩৮৬৮৭</p></div></div>
         <h3 style="text-align:center;margin:0 0 12px;">আইনি ফি প্রাপ্তির রশিদ</h3>
-        <p><strong>মামলা নং:</strong> ${c.caseNo || '—'} &nbsp;|&nbsp; <strong>আদালত:</strong> ${c.courtName}</p>
+        <p><strong>মামলা নং:</strong> ${c.caseNo || '—'} &nbsp;|&nbsp; <strong>আদালত:</strong> ${c.courtName || '—'}</p>
         <p><strong>ক্লায়েন্ট:</strong> ${c.clientName || c.plaintiff || '—'} &nbsp;|&nbsp; <strong>ফোন:</strong> ${c.clientPhone || '—'}</p>
         <p><strong>মোট ফি:</strong> ${total} ৳ &nbsp;|&nbsp; <strong>মোট জমা:</strong> ${paid} ৳ &nbsp;|&nbsp; <strong>বকেয়া:</strong> ${due} ৳</p>
         <table><thead><tr><th>ক্রমিক</th><th>তারিখ</th><th>মন্তব্য</th><th>পরিমাণ</th></tr></thead><tbody>${rows || '<tr><td colspan="4" style="text-align:center;">কোনো বিস্তারিত এন্ট্রি নেই</td></tr>'}</tbody></table>
-        <p style="margin-top:42px;text-align:right;">_________________________<br>স্বাক্ষর (সৌরভ আহমেদ, অ্যাডভোকেট)</p>
+        <p style="margin-top:42px;text-align:right;">_________________________<br>সৌরভ আহমেদ</p>
         <script>window.print();<\/script></body></html>`);
       w.document.close();
     }
