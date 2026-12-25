@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>অ্যাডভোকেটস ডায়েরি - গাজীপুর আদালত (v14)</title>
+  <title>অ্যাডভোকেটস ডায়েরি - গাজীপুর আদালত</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#1e3a8a" />
   <link rel="icon" type="image/png" href="logo.png" />
@@ -190,25 +190,26 @@
     }
 
     /* Professional Compact Letterhead Styles */
-    .pad-bar-top { border-top: 4px solid #0f172a; border-bottom: 1.5px solid #b89128; height: 3px; margin-bottom: 8px; }
-    .pad-bar-bottom { border-top: 1.5px solid #b89128; border-bottom: 4px solid #0f172a; height: 3px; margin-top: 8px; }
+    .pad-bar-top { border-top: 3px solid #0f172a; border-bottom: 1px solid #b89128; height: 2px; margin-bottom: 5px; }
+    .pad-bar-bottom { border-top: 1px solid #b89128; border-bottom: 3px solid #0f172a; height: 2px; margin-top: 5px; }
     .pad-center { text-align: center; }
-    .pad-name { font-size: 21px; font-weight: 700; color: #0f172a; margin: 0; line-height: 1.15; }
-    .pad-firm { font-size: 12.5px; font-weight: 700; color: #b89128; margin: 1px 0; letter-spacing: 0.3px; }
-    .pad-role { font-size: 11.5px; color: #172554; margin: 0; font-weight: 600; }
+    .pad-name { font-size: 18px; font-weight: 700; color: #0f172a; margin: 0; line-height: 1.1; }
+    .pad-firm { font-size: 9.5px; font-weight: 700; color: #b89128; margin: 1px 0 0; letter-spacing: 0.2px; text-align: center; }
+    .pad-role { font-size: 10.5px; color: #172554; margin: 0; font-weight: 600; line-height: 1.2; }
     .pad-contact {
-      display: inline-block; margin: 5px auto 6px; padding: 2px 12px;
-      border: 1px solid #b89128; background: #fcfaf4; font-size: 11px; color: #0f172a; border-radius: 3px;
+      display: inline-block; margin: 3px auto 4px; padding: 1px 10px;
+      border: 1px solid #b89128; background: #fcfaf4; font-size: 10px; color: #0f172a; border-radius: 3px;
     }
-    .pad-chambers { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 2px; }
+    .pad-chambers { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 1px; }
     .pad-cbox {
-      flex: 1; background: #fcfaf4; padding: 5px 8px; font-size: 10.5px; line-height: 1.35; color: #1e293b;
+      flex: 1; background: #fcfaf4; padding: 3px 7px; font-size: 9.5px; line-height: 1.28; color: #1e293b;
     }
     .pad-cbox.left { border-left: 3px solid #b89128; text-align: left; }
     .pad-cbox.right { border-right: 3px solid #b89128; text-align: right; }
     .pad-cbox strong { text-decoration: underline; color: #0f172a; }
-    .pad-logo { width: 58px; height: 58px; object-fit: contain; flex-shrink: 0; }
-    .pad-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: #0f172a; margin: 5px 0 8px; }
+    .pad-logo-wrap { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+    .pad-logo { width: 42px; height: 42px; object-fit: contain; }
+    .pad-meta { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 600; color: #0f172a; margin: 3px 0 6px; }
 
     @media print {
       body { background: #fff; }
@@ -379,21 +380,30 @@
         </div>
         <div>
           <label>আমি কোন পক্ষে?</label>
-          <select id="mySide">
-            <option value="বাদী পক্ষ">বাদী / ফরিয়াদী পক্ষ (১ম পক্ষ)</option>
-            <option value="বিবাদী পক্ষ">বিবাদী / আসামী পক্ষ (২য় পক্ষ)</option>
-            <option value="অন্যান্য">অন্যান্য / নজরদারি</option>
+          <select id="mySide" onchange="autoFillPartyFromClient()">
+            <option value="বাদী">বাদী</option>
+            <option value="বিবাদী">বিবাদী</option>
+            <option value="আসামী">আসামী</option>
+            <option value="১ম পক্ষ">১ম পক্ষ</option>
+            <option value="২য় পক্ষ">২য় পক্ষ</option>
+            <option value="ফরিয়াদী">ফরিয়াদী</option>
+            <option value="সংবাদদাতা বাদী">সংবাদদাতা বাদী</option>
+            <option value="প্রতিপক্ষ">প্রতিপক্ষ</option>
+            <option value="দরখাস্তকারী">দরখাস্তকারী</option>
+            <option value="নজরদারি">নজরদারি</option>
+            <option value="অন্যান্য">অন্যান্য</option>
           </select>
         </div>
       </div>
 
       <div class="grid-4" style="margin-top:10px;">
         <div>
-          <label>ক্লায়েন্টের নাম</label>
-          <input type="text" id="clientName" placeholder="ক্লায়েন্টের নাম" />
+          <label>ক্লায়েন্টের নাম (টাইপ করলেই পুরোনো ক্লায়েন্ট আসবে)</label>
+          <input type="text" id="clientName" list="clientDirectoryList" placeholder="ক্লায়েন্টের নাম" oninput="onClientNameInput()" />
+          <datalist id="clientDirectoryList"></datalist>
         </div>
         <div>
-          <label>ক্লায়েন্টের ফোন নম্বর</label>
+          <label>ক্লায়েন্টের ফোন নম্বর <a href="javascript:void(0)" onclick="pickFromContacts()" style="float:right; font-size:11.5px; color:#0f766e; text-decoration:underline;">📇 কন্টাক্ট থেকে নিন</a></label>
           <input type="tel" id="clientPhone" placeholder="যেমন: 017XXXXXXXX" />
         </div>
         <div>
@@ -638,7 +648,7 @@
       <div class="btn-row">
         <button class="btn-primary" onclick="printQuickCauseList('today')">আজকের কার্যতালিকা</button>
         <button class="btn-amber" onclick="printQuickCauseList('tomorrow')">আগামীকালের কার্যতালিকা</button>
-        <button class="btn-teal" onclick="printJuniorDateSheet()">মুহুরী / জুনিয়র ডেইট শিট PDF</button>
+        <button class="btn-teal" onclick="printJuniorDateSheet()">কোর্ট কার্যতালিকা / ডেইট শিট PDF</button>
         <button class="btn-green" onclick="copyListForWhatsApp()">WA-তে তালিকা কপি</button>
         <button class="btn-outline" onclick="printPDF('date')">নির্দিষ্ট তারিখের PDF</button>
         <button class="btn-outline" onclick="printPDF('court')">নির্দিষ্ট কোর্টের PDF</button>
@@ -1003,16 +1013,18 @@
         <div class="pad-bar-top"></div>
         <div class="pad-center">
           <div class="pad-name">সৌরভ আহমেদ</div>
-          <div class="pad-firm">Sourav's Legal Consultancy</div>
           <div class="pad-role">অ্যাডভোকেট, জজ কোর্ট, গাজীপুর</div>
           <div class="pad-contact">মোবাইল নং- ০১৭৩৬-৬৩৮৬৮৭ &nbsp;|&nbsp; ইমেইল- sourav.laws@gmail.com</div>
         </div>
         <div class="pad-chambers">
           <div class="pad-cbox left">
             <strong>কোর্ট চেম্বারঃ</strong><br>
-            গাজীপুর আইনজীবী সমিতি, গাজীপুর।
+            হল নং- ৬, গাজীপুর জেলা আইনজীবী সমিতি, গাজীপুর।
           </div>
-          <img src="${logoUrl}" alt="Logo" class="pad-logo" />
+          <div class="pad-logo-wrap">
+            <img src="${logoUrl}" alt="Logo" class="pad-logo" />
+            <div class="pad-firm">Sourav's Legal Consultancy</div>
+          </div>
           <div class="pad-cbox right">
             <strong>সান্ধ্যকালীন চেম্বারঃ</strong><br>
             লস্করচালা (সা’দ নিটওয়্যার এর পার্শ্বে),<br>
@@ -1021,8 +1033,69 @@
         </div>
         <div class="pad-bar-bottom"></div>
         ${includeRef ? `<div class="pad-meta"><span>সূত্রঃ</span><span>তারিখঃ ${todayBN} খ্রিঃ</span></div>` : ''}
-        ${subtitle ? `<div style="text-align:center; font-weight:700; font-size:13.5px; color:#1e3a8a; margin:4px 0 8px;">${subtitle}</div>` : ''}
+        ${subtitle ? `<div style="text-align:center; font-weight:700; font-size:13px; color:#1e3a8a; margin:3px 0 6px;">${subtitle}</div>` : ''}
       `;
+    }
+
+    
+    function getClientDirectory() {
+      const map = new Map();
+      cases.forEach(c => {
+        const name = (c.clientName || '').trim();
+        if (name) {
+          if (!map.has(name) || (!map.get(name) && c.clientPhone)) {
+            map.set(name, (c.clientPhone || '').trim());
+          }
+        }
+      });
+      return Array.from(map.entries()).map(([name, phone]) => ({ name, phone }));
+    }
+
+    function populateClientDirectory() {
+      const dl = document.getElementById('clientDirectoryList');
+      if (!dl) return;
+      dl.innerHTML = getClientDirectory().map(c => `<option value="${c.name}">${c.phone ? c.phone : ''}</option>`).join('');
+    }
+
+    function onClientNameInput() {
+      const name = document.getElementById('clientName').value.trim();
+      const found = getClientDirectory().find(c => c.name === name);
+      if (found && found.phone && !document.getElementById('clientPhone').value.trim()) {
+        document.getElementById('clientPhone').value = found.phone;
+      }
+      autoFillPartyFromClient();
+    }
+
+    function autoFillPartyFromClient() {
+      const name = document.getElementById('clientName').value.trim();
+      if (!name) return;
+      const side = document.getElementById('mySide').value;
+      const pSides = ['বাদী', '১ম পক্ষ', 'ফরিয়াদী', 'সংবাদদাতা বাদী', 'দরখাস্তকারী', 'বাদী পক্ষ'];
+      const dSides = ['বিবাদী', 'আসামী', '২য় পক্ষ', 'প্রতিপক্ষ', 'বিবাদী পক্ষ'];
+      if (pSides.includes(side) && !document.getElementById('plaintiff').value.trim()) {
+        document.getElementById('plaintiff').value = name;
+      } else if (dSides.includes(side) && !document.getElementById('defendant').value.trim()) {
+        document.getElementById('defendant').value = name;
+      }
+    }
+
+    async function pickFromContacts() {
+      if (!('contacts' in navigator && 'ContactsManager' in window)) {
+        alert('এই ব্রাউজারে সরাসরি কন্টাক্ট লিস্ট খোলা যায় না। Android ফোনের Chrome ব্রাউজারে এটি কাজ করবে।');
+        return;
+      }
+      try {
+        const res = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+        if (res && res.length) {
+          if (res[0].name && res[0].name[0]) {
+            document.getElementById('clientName').value = res[0].name[0];
+          }
+          if (res[0].tel && res[0].tel[0]) {
+            document.getElementById('clientPhone').value = res[0].tel[0].replace(/[^0-9+]/g, '');
+          }
+          autoFillPartyFromClient();
+        }
+      } catch (e) {}
     }
 
     function getAllCourts() {
@@ -1283,6 +1356,7 @@
       }
 
       persistAll();
+      populateClientDirectory();
       resetForm();
       const targetTab = item.caseStatus === 'নিষ্পত্তি' ? 'disposed' : 'list';
       switchTab(targetTab, document.querySelectorAll('.tab-btn')[targetTab === 'disposed' ? 2 : 0]);
@@ -1492,7 +1566,7 @@
           </td>
           <td>${c.plaintiff || '—'}<br><strong>বনাম</strong><br>${c.defendant || '—'}</td>
           <td>
-            <span class="badge ${c.mySide === 'বাদী পক্ষ' ? 'badge-badi' : 'badge-bibadi'}">${c.mySide}</span>
+            <span class="badge ${['বাদী','বাদী পক্ষ','১ম পক্ষ','ফরিয়াদী','সংবাদদাতা বাদী','দরখাস্তকারী'].includes(c.mySide) ? 'badge-badi' : (['নজরদারি','অন্যান্য'].includes(c.mySide) ? 'badge-running' : 'badge-bibadi')}">${c.mySide || '—'}</span>
             ${c.clientName ? `<br><small><strong>ক্লায়েন্ট:</strong> ${c.clientName}</small>` : ''}
             ${c.clientPhone ? `<br><a class="phone-link" href="tel:${c.clientPhone}">📞 ${c.clientPhone}</a>` : ''}
             ${c.oppLawyer ? `<br><small style="color:#64748b;"><strong>প্রতিপক্ষ আইনজীবী:</strong> ${c.oppLawyer}</small>` : ''}
@@ -1510,7 +1584,7 @@
           <td>
             <small>${c.notes || '—'}</small>
             ${Array.isArray(c.docs) && c.docs.length ? `<br><small style="color:#0f766e;"><strong>কাগজ:</strong> ${c.docs.join(', ')}</small>` : ''}
-            ${(c.copySlipNo || c.copyDueDate) ? `<br><small style="color:#6d28d9;"><strong>নকল:</strong> ${c.copySlipNo || ''} ${c.copyDueDate ? '(প্রাপ্তি: ' + formatDateBN(c.copyDueDate) + ')' : ''}</small>` : ''}
+            ${(c.copyAppDate || c.copySlipNo || c.copyDueDate) ? `<br><small style="color:#6d28d9;"><strong>নকল পিটিশন:</strong> ${c.copyAppDate ? formatDateBN(c.copyAppDate) : ''}${c.copySlipNo ? ' | স্লিপ: ' + c.copySlipNo : ''}${c.copyDueDate ? ' | সম্ভাব্য: ' + formatDateBN(c.copyDueDate) : ''}</small>` : ''}
           </td>
           <td class="actions-col" style="white-space:nowrap;">
             <button class="btn-teal btn-sm" onclick="openQuickUpdate('${c.id}')">তারিখ আপডেট</button>
@@ -1611,17 +1685,16 @@
       });
 
       const sections = Object.entries(groups).map(([court, items]) => `
-        <h4 style="margin:12px 0 4px; color:#172554; background:#f1f5f9; padding:4px 8px; border-left:3px solid #b89128;">${court} (${enToBnDigits(items.length)} টি)</h4>
+        <h4 style="margin:10px 0 4px; color:#172554; background:#f1f5f9; padding:3px 8px; border-left:3px solid #b89128;">${court} (${enToBnDigits(items.length)} টি)</h4>
         <table>
-          <thead><tr><th style="width:4%;">ক্র.</th><th style="width:20%;">মামলা নং ও ধারা</th><th style="width:20%;">বাদী বনাম বিবাদী</th><th style="width:14%;">ধার্য তারিখ / স্টেজ</th><th style="width:16%;">আজকের কার্যক্রম / স্টেজ</th><th style="width:13%;">পরবর্তী তারিখ</th><th style="width:13%;">মন্তব্য / আদেশ</th></tr></thead>
+          <thead><tr><th style="width:5%;">ক্র.</th><th style="width:24%;">মামলা নং ও ধারা</th><th style="width:16%;">ধার্য তারিখ / স্টেজ</th><th style="width:22%;">আজকের কার্যক্রম / স্টেজ</th><th style="width:15%;">পরবর্তী তারিখ</th><th style="width:18%;">মন্তব্য / আদেশ</th></tr></thead>
           <tbody>
             ${items.map((c, i) => `
               <tr>
                 <td>${enToBnDigits(i + 1)}</td>
                 <td><strong>${c.caseNo || '—'}</strong>${c.caseSection ? `<br><small>ধারা: ${c.caseSection}</small>` : ''}</td>
-                <td>${c.plaintiff || '—'} বনাম ${c.defendant || '—'}</td>
                 <td>${formatDateBN(c.nextDate)}<br><small>${c.nextStage || c.currentStage || '—'}</small></td>
-                <td style="height:36px;"></td>
+                <td style="height:38px;"></td>
                 <td></td>
                 <td></td>
               </tr>
@@ -1631,7 +1704,7 @@
       `).join('');
 
       const w = window.open('', '_blank');
-      w.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>জুনিয়র / মুহুরী ডেইট শিট</title>
+      w.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>কোর্ট কার্যতালিকা</title>
         <style>@page{size:${pageSize};margin:10mm;}body{font-family:'Hind Siliguri',sans-serif;color:#0f172a;margin:0;}
         ${getPadPrintCSS()}
         table{width:100%;border-collapse:collapse;margin-bottom:8px;}th,td{border:1px solid #334155;padding:5px;font-size:11.5px;text-align:left;vertical-align:top;}th{background:#f8fafc;}</style></head><body>
@@ -1656,22 +1729,23 @@
 
     function getPadPrintCSS() {
       return `
-        .pad-bar-top{border-top:4px solid #0f172a;border-bottom:1.5px solid #b89128;height:3px;margin-bottom:8px;}
-        .pad-bar-bottom{border-top:1.5px solid #b89128;border-bottom:4px solid #0f172a;height:3px;margin-top:8px;}
+        .pad-bar-top{border-top:3px solid #0f172a;border-bottom:1px solid #b89128;height:2px;margin-bottom:5px;}
+        .pad-bar-bottom{border-top:1px solid #b89128;border-bottom:3px solid #0f172a;height:2px;margin-top:5px;}
         .pad-center{text-align:center;}
-        .pad-name{font-size:21px;font-weight:700;color:#0f172a;margin:0;line-height:1.15;}
-        .pad-firm{font-size:12.5px;font-weight:700;color:#b89128;margin:1px 0;}
-        .pad-role{font-size:11.5px;color:#172554;margin:0;font-weight:600;}
-        .pad-contact{display:inline-block;margin:5px auto 6px;padding:2px 12px;border:1px solid #b89128;background:#fcfaf4;font-size:11px;color:#0f172a;border-radius:3px;}
-        .pad-chambers{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;}
-        .pad-cbox{flex:1;background:#fcfaf4;padding:5px 8px;font-size:10.5px;line-height:1.35;color:#1e293b;}
+        .pad-name{font-size:18px;font-weight:700;color:#0f172a;margin:0;line-height:1.1;}
+        .pad-firm{font-size:9.5px;font-weight:700;color:#b89128;margin:1px 0 0;text-align:center;}
+        .pad-role{font-size:10.5px;color:#172554;margin:0;font-weight:600;line-height:1.2;}
+        .pad-contact{display:inline-block;margin:3px auto 4px;padding:1px 10px;border:1px solid #b89128;background:#fcfaf4;font-size:10px;color:#0f172a;border-radius:3px;}
+        .pad-chambers{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:1px;}
+        .pad-cbox{flex:1;background:#fcfaf4;padding:3px 7px;font-size:9.5px;line-height:1.28;color:#1e293b;}
         .pad-cbox.left{border-left:3px solid #b89128;text-align:left;}
         .pad-cbox.right{border-right:3px solid #b89128;text-align:right;}
         .pad-cbox strong{text-decoration:underline;color:#0f172a;}
-        .pad-logo{width:58px;height:58px;object-fit:contain;flex-shrink:0;}
-        .pad-meta{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#0f172a;margin:5px 0 8px;}
-        .sig-wrap{margin-top:46px;text-align:right;}
-        .sig-box{display:inline-block;text-align:center;min-width:170px;border-top:1px solid #0f172a;padding-top:4px;font-weight:700;font-size:13.5px;}
+        .pad-logo-wrap{display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+        .pad-logo{width:42px;height:42px;object-fit:contain;}
+        .pad-meta{display:flex;justify-content:space-between;font-size:10.5px;font-weight:600;color:#0f172a;margin:3px 0 6px;}
+        .sig-wrap{margin-top:36px;text-align:right;}
+        .sig-box{display:inline-block;text-align:center;min-width:160px;border-top:1px solid #0f172a;padding-top:3px;font-weight:700;font-size:13px;}
       `;
     }
 
@@ -1713,26 +1787,31 @@
       if (!c) return;
       const w = window.open('', '_blank');
       w.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ফাইল কভার</title>
-        <style>@page{size:A4 portrait;margin:14mm;}body{font-family:'Hind Siliguri',sans-serif;color:#0f172a;margin:0;}
+        <style>@page{size:A4 portrait;margin:8mm;}body{font-family:'Hind Siliguri',sans-serif;color:#0f172a;margin:0;}
         ${getPadPrintCSS()}
-        .cover-box{border:3px double #0f172a;padding:28px;min-height:85vh;display:flex;flex-direction:column;justify-content:space-between;}
-        .big-title{text-align:center;font-size:28px;font-weight:700;color:#172554;margin:26px 0 10px;border-bottom:2px solid #b89128;padding-bottom:10px;}
-        .info-line{font-size:18px;margin:12px 0;line-height:1.6;}</style></head><body>
+        .cover-box{border:2.5px double #0f172a;padding:14px 16px;height:132mm;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;}
+        .big-title{text-align:center;font-size:19px;font-weight:700;color:#172554;margin:10px 0 4px;border-bottom:1.5px solid #b89128;padding-bottom:4px;}
+        .info-line{font-size:13.5px;margin:4px 0;line-height:1.4;}
+        .mini-tbl{width:100%;border-collapse:collapse;margin-top:6px;}
+        .mini-tbl th,.mini-tbl td{border:1px solid #334155;padding:3px 5px;font-size:10px;text-align:left;height:18px;}</style></head><body>
         <div class="cover-box">
           <div>
             ${getLetterheadHTML('', false)}
             <div class="big-title">${c.caseNo || 'মামলা নং- ............'}</div>
-            <p style="text-align:center;font-size:18px;font-weight:600;color:#0f766e;margin:0 0 24px;">আদালত: ${c.courtName || '—'}${c.courtRoom ? ` (${c.courtRoom})` : ''}</p>
+            <p style="text-align:center;font-size:12.5px;font-weight:600;color:#0f766e;margin:0 0 8px;">আদালত: ${c.courtName || '—'}${c.courtRoom ? ` (${c.courtRoom})` : ''}</p>
             <div class="info-line"><strong>বাদী / ফরিয়াদী:</strong> ${c.plaintiff || '—'}</div>
-            <div class="info-line" style="text-align:center;font-weight:700;color:#b89128;">বনাম</div>
+            <div class="info-line" style="text-align:center;font-weight:700;color:#b89128;margin:1px 0;">বনাম</div>
             <div class="info-line"><strong>বিবাদী / আসামী:</strong> ${c.defendant || '—'}</div>
-            ${c.caseSection ? `<div class="info-line"><strong>ধারা:</strong> ${c.caseSection}</div>` : ''}
-            ${c.policeStation ? `<div class="info-line"><strong>থানা:</strong> ${c.policeStation}</div>` : ''}
-            <div class="info-line"><strong>পক্ষ:</strong> ${c.mySide || '—'}</div>
+            <div class="info-line" style="font-size:12px;">
+              ${c.caseSection ? `<strong>ধারা:</strong> ${c.caseSection} &nbsp;|&nbsp; ` : ''}
+              ${c.policeStation ? `<strong>থানা:</strong> ${c.policeStation} &nbsp;|&nbsp; ` : ''}
+              <strong>পক্ষ:</strong> ${c.mySide || '—'}
+            </div>
+            <table class="mini-tbl"><thead><tr><th style="width:28%;">তারিখ</th><th style="width:72%;">কার্যক্রম / নোট</th></tr></thead><tbody><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></tbody></table>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:flex-end;">
-            <div style="font-size:14px;"><strong>ক্লায়েন্ট:</strong> ${c.clientName || '—'}<br><strong>ফোন:</strong> ${c.clientPhone || '—'}</div>
-            <div class="sig-box">সৌরভ আহমেদ</div>
+            <div style="font-size:11.5px;"><strong>ক্লায়েন্ট:</strong> ${c.clientName || '—'}<br><strong>ফোন:</strong> ${c.clientPhone || '—'}</div>
+            <div class="sig-box" style="font-size:12px;min-width:130px;">সৌরভ আহমেদ</div>
           </div>
         </div>
         <script>window.onload = function(){ window.print(); };<\/script></body></html>`);
@@ -2229,6 +2308,7 @@
           persistAll();
           populateCustomCaseTypes();
           populateCourts();
+    populateClientDirectory();
           renderCases();
           renderChamberItems();
           renderTrash();
@@ -2351,6 +2431,7 @@
     checkLock();
     populateCustomCaseTypes();
     populateCourts();
+    populateClientDirectory();
     document.getElementById('chDate').value = getTodayISO();
     onChamberTypeChange();
     renderCases();
