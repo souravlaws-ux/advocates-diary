@@ -1,4 +1,4 @@
-const CACHE_NAME = 'advocate-diary-v6';
+const CACHE_NAME = 'advocate-diary-v8';
 const urlsToCache = [
   './',
   './index.html',

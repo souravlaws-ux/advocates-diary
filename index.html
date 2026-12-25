@@ -101,6 +101,23 @@
     .badge-stay { background: #fef3c7; color: #92400e; }
     .hidden { display: none !important; }
     .print-header { display: none; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 50;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-box {
+      background: #fff; border-radius: 12px; width: 100%; max-width: 560px;
+      max-height: 88vh; overflow-y: auto; padding: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+    }
+    .modal-box h3 { margin: 0 0 10px; color: var(--primary-dark); border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+    .history-item {
+      border-left: 3px solid var(--primary); background: #f8fafc;
+      padding: 8px 10px; margin-bottom: 8px; border-radius: 0 6px 6px 0; font-size: 13px;
+    }
+    .history-item .h-date { font-weight: 700; color: var(--primary-dark); }
+    .btn-amber { background: #b45309; color: #fff; }
+    .btn-amber:hover { background: #92400e; }
     @media print {
       body { background: #fff; }
       header, .no-print, .tabs, .stats, #formSection, #importSection, #filterSection, .actions-col { display: none !important; }
@@ -118,9 +135,50 @@
       table { font-size: 11px; }
       th, td { border: 1px solid #334155; padding: 4px 5px; }
     }
+
+    .btn-green { background: #15803d; color: #fff; }
+    .btn-green:hover { background: #166534; }
+    .btn-purple { background: #6d28d9; color: #fff; }
+    .btn-purple:hover { background: #5b21b6; }
+    .btn-slate { background: #334155; color: #fff; }
+    .btn-slate:hover { background: #1e293b; }
+    .pin-row td { background: #fefce8 !important; }
+    .pin-badge { background: #fef08a; color: #854d0e; font-size: 11px; padding: 2px 6px; border-radius: 6px; font-weight: 700; display: inline-block; margin-bottom: 3px; }
+    .sync-status { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.18); color: #fff; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; display: inline-block; }
+    .sync-dot.on { background: #4ade80; }
+    .checklist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    @media (max-width: 780px) { .checklist-grid { grid-template-columns: 1fr 1fr; } }
+    .chk-item { display: flex; align-items: center; gap: 6px; font-size: 13px; background: #f8fafc; padding: 6px 8px; border: 1px solid #e2e8f0; border-radius: 6px; cursor: pointer; }
+    .chk-item input { width: auto; margin: 0; }
+    .lock-overlay {
+      position: fixed; inset: 0; background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .lock-card {
+      background: #fff; border-radius: 14px; padding: 24px; width: 100%; max-width: 360px;
+      text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    }
+    .lock-card img { width: 72px; height: 72px; border-radius: 50%; margin-bottom: 8px; }
+    .pay-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 9px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 6px; background: #f8fafc; font-size: 13px; }
+
   </style>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
+  <!-- Optional App Passcode Lock Screen -->
+  <div id="lockScreen" class="lock-overlay hidden">
+    <div class="lock-card">
+      <img src="logo.png" alt="Logo" />
+      <h2 style="margin:0 0 4px; color:#172554; font-size:20px;">Sourav's Legal Consultancy</h2>
+      <p style="margin:0 0 14px; font-size:13px; color:#475569;">অ্যাডভোকেটস ডায়েরি খুলতে আপনার পিন কোড দিন</p>
+      <input type="password" id="lockPinInput" placeholder="পিন কোড লিখুন" style="text-align:center; font-size:18px; letter-spacing:4px;" onkeydown="if(event.key==='Enter') unlockApp()" />
+      <p id="lockErr" style="color:#b91c1c; font-size:12.5px; margin:6px 0 0;"></p>
+      <button class="btn-primary" style="width:100%; margin-top:12px;" onclick="unlockApp()">আনলক করুন</button>
+    </div>
+  </div>
   <header>
     <div class="wrap">
       <div class="brand-box">
@@ -130,7 +188,12 @@
           <p>Sourav's Legal Consultancy | সৌরভ আহমেদ, অ্যাডভোকেট, জজ কোর্ট, গাজীপুর | ০১৭৩৬-৬৩৮৬৮৭</p>
         </div>
       </div>
-      <div class="btn-row" style="margin-top:0;">
+      <div class="btn-row" style="margin-top:0; align-items:center;">
+        <span class="sync-status" onclick="openSyncModal()" title="ক্লাউড সিঙ্ক ও লক সেটিংস">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncText">অফলাইন মোড</span>
+        </span>
+        <button class="btn-outline" style="background:#fff;" onclick="openSyncModal()">সিঙ্ক ও পিন</button>
         <button class="btn-outline" style="background:#fff;" onclick="exportJSON()">ব্যাকআপ (JSON)</button>
         <button class="btn-teal" onclick="document.getElementById('importFile').click()">রিস্টোর (JSON)</button>
         <input type="file" id="importFile" accept=".json" class="hidden" onchange="importJSON(event)" />
@@ -244,6 +307,25 @@
       </div>
 
       <div style="margin-top:10px;">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer; background:#fefce8; border:1px solid #fde047; padding:8px 10px; border-radius:7px;">
+          <input type="checkbox" id="isPinned" style="width:auto;" />
+          <span>📌 গুরুত্বপূর্ণ মামলা হিসেবে পিন করে রাখুন (তালিকার ওপরে থাকবে)</span>
+        </label>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label>প্রয়োজনীয় কাগজপত্র / ডকুমেন্ট চেকলিস্ট</label>
+        <div class="checklist-grid">
+          <label class="chk-item"><input type="checkbox" class="doc-chk" value="ওকালতনামা" /> ওকালতনামা</label>
+          <label class="chk-item"><input type="checkbox" class="doc-chk" value="মূল দলিল / কাগজ" /> মূল দলিল / কাগজ</label>
+          <label class="chk-item"><input type="checkbox" class="doc-chk" value="সার্টিফায়েড কপি" /> সার্টিফায়েড কপি</label>
+          <label class="chk-item"><input type="checkbox" class="doc-chk" value="জবাব / আপত্তি কপি" /> জবাব / আপত্তি কপি</label>
+          <label class="chk-item"><input type="checkbox" class="doc-chk" value="হাজিরা / সময় আবেদন" /> হাজিরা / সময় আবেদন</label>
+          <label class="chk-item"><input type="checkbox" class="doc-chk" value="এনআইডি / ছবি" /> এনআইডি / ছবি</label>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
         <label>সংক্ষিপ্ত নোট / সংশ্লিষ্ট ধারা / মন্তব্য</label>
         <textarea id="notes" rows="2" placeholder="গুরুত্বপূর্ণ নোট, ধারা বা প্রতিপক্ষ আইনজীবীর নাম লিখে রাখুন..."></textarea>
       </div>
@@ -275,7 +357,7 @@
         <textarea id="rawCauseList" rows="5" placeholder="উদাহরণ:&#10;মামলা নং: ২৫২১/২৬   বাদী: করিম মিয়া বনাম বিবাদী: রহিম উদ্দিন   কার্যক্রম: জবাব দাখিল"></textarea>
       </div>
       <div class="btn-row">
-        <button class="btn-teal" onclick="parseCauseList()">ফর্মে ডেটা বসান</button>
+        <button class="btn-teal" onclick="parseCauseList()">অটো আপডেট / ফর্মে ডেটা বসান</button>
       </div>
     </div>
 
@@ -346,6 +428,97 @@
           </thead>
           <tbody id="caseTableBody"></tbody>
         </table>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Quick Date Update Modal -->
+  <div id="updateDateModal" class="modal-backdrop hidden no-print">
+    <div class="modal-box">
+      <h3>দ্রুত তারিখ ও স্টেজ আপডেট</h3>
+      <p id="updateCaseInfo" style="font-size:13px; color:#475569; margin:0 0 10px;"></p>
+      <input type="hidden" id="updCaseId" />
+      <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:8px 10px; font-size:12.5px; margin-bottom:10px;">
+        <strong>স্বয়ংক্রিয়ভাবে যা হবে:</strong> আপনার আগের <em>পরবর্তী তারিখ</em>-টি অটোমেটিক <strong>পূর্ববর্তী তারিখ</strong> হয়ে যাবে এবং হিস্ট্রিতে জমা থাকবে। আপনাকে নতুন করে পূর্ববর্তী তারিখ লিখতে হবে না।
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>নতুন পরবর্তী তারিখ (Next Date)</label>
+          <input type="date" id="updNextDate" />
+        </div>
+        <div>
+          <label>নতুন পরবর্তী স্টেজ (Next Stage)</label>
+          <input type="text" id="updNextStage" placeholder="যেমন: জেরা / শুনানি / আদেশ" />
+        </div>
+      </div>
+      <div style="margin-top:10px;">
+        <label>আজকের তারিখের কার্যক্রম / সংক্ষিপ্ত নোট (ঐচ্ছিক)</label>
+        <input type="text" id="updNote" placeholder="যেমন: সময় আবেদন মঞ্জুর / জবাব দাখিল হয়েছে" />
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="confirmQuickUpdate()">আপডেট ও হিস্ট্রিতে সেভ করুন</button>
+        <button class="btn-outline" onclick="closeModal('updateDateModal')">বাতিল</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Case History Modal -->
+  <div id="historyModal" class="modal-backdrop hidden no-print">
+    <div class="modal-box">
+      <h3>মামলার তারিখ ও স্টেজ হিস্ট্রি</h3>
+      <p id="historyCaseInfo" style="font-size:13px; color:#475569; margin:0 0 10px;"></p>
+      <div id="historyList"></div>
+      <div class="btn-row">
+        <button class="btn-outline" onclick="closeModal('historyModal')">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Payments & Receipt Modal -->
+  <div id="paymentModal" class="modal-backdrop hidden no-print">
+    <div class="modal-box">
+      <h3>ফি / পেমেন্ট হিস্ট্রি ও রশিদ</h3>
+      <p id="payCaseInfo" style="font-size:13px; color:#475569; margin:0 0 10px;"></p>
+      <input type="hidden" id="payCaseId" />
+      <div class="grid-3" style="margin-bottom:10px;">
+        <div><label>নতুন জমার তারিখ</label><input type="date" id="payDate" /></div>
+        <div><label>পরিমাণ (টাকা)</label><input type="number" id="payAmount" placeholder="যেমন: 2000" min="0" /></div>
+        <div><label>মন্তব্য / মাধ্যম</label><input type="text" id="payNote" placeholder="নগদ / বিকাশ" /></div>
+      </div>
+      <div class="btn-row" style="margin-top:0; margin-bottom:12px;">
+        <button class="btn-green btn-sm" onclick="addPaymentRecord()">+ টাকা জমা দিন</button>
+        <button class="btn-primary btn-sm" onclick="printFeeReceipt()">রশিদ (PDF) প্রিন্ট করুন</button>
+      </div>
+      <div id="paymentSummary" style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:8px 10px; font-size:13px; margin-bottom:10px;"></div>
+      <div id="paymentList"></div>
+      <div class="btn-row">
+        <button class="btn-outline" onclick="closeModal('paymentModal')">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Cloud Sync & Passcode Modal -->
+  <div id="syncModal" class="modal-backdrop hidden no-print">
+    <div class="modal-box">
+      <h3>ক্লাউড অটো সিঙ্ক (Firebase) ও অ্যাপ লক</h3>
+      <p style="font-size:12.5px; color:#475569; margin-top:0;">
+        পিসি ও ফোনে রিয়েল-টাইম অটো সিঙ্ক চালু করতে আপনার Firebase Config (JSON অংশটুকু) নিচে পেস্ট করে সেভ করুন। এছাড়া অ্যাপের নিরাপত্তার জন্য একটি পিন কোড সেট করতে পারেন।
+      </p>
+      <div>
+        <label>অ্যাপ লক পিন কোড (খালি রাখলে লক থাকবে না)</label>
+        <input type="password" id="settingPin" placeholder="যেমন: 1234" />
+      </div>
+      <div style="margin-top:10px;">
+        <label>Firebase Config JSON (ঐচ্ছিক — অটো সিঙ্কের জন্য)</label>
+        <textarea id="firebaseConfigInput" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+      </div>
+      <div id="syncModalMsg" style="font-size:12.5px; margin-top:6px; color:#0f766e;"></div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="saveSyncAndPin()">সেটিংস সেভ করুন</button>
+        <button class="btn-teal" onclick="pushAllToCloud()">সব ডেটা ক্লাউডে পাঠান</button>
+        <button class="btn-outline" onclick="closeModal('syncModal')">বন্ধ করুন</button>
       </div>
     </div>
   </div>
@@ -455,14 +628,42 @@
         nextStage: document.getElementById('nextStage').value.trim(),
         totalFee: Number(document.getElementById('totalFee').value || 0),
         paidFee: Number(document.getElementById('paidFee').value || 0),
+        isPinned: document.getElementById('isPinned').checked,
+        docs: Array.from(document.querySelectorAll('.doc-chk:checked')).map(el => el.value),
         notes: document.getElementById('notes').value.trim()
       };
 
       const idx = cases.findIndex(x => x.id === item.id);
-      if (idx >= 0) cases[idx] = item;
-      else cases.unshift(item);
+      if (idx >= 0) {
+        const old = cases[idx];
+        const history = Array.isArray(old.history) ? [...old.history] : [];
+        // যদি নতুন পরবর্তী তারিখ আগের চেয়ে ভিন্ন হয়, তবে আগের পরবর্তী তারিখ অটো পূর্ববর্তী তারিখে যাবে এবং হিস্ট্রিতে থাকবে
+        if (old.nextDate && item.nextDate && old.nextDate !== item.nextDate) {
+          item.prevDate = old.nextDate;
+          history.unshift({
+            date: old.nextDate,
+            stage: old.nextStage || old.currentStage || '—',
+            note: 'এডিট করে নতুন তারিখ (' + formatDateBN(item.nextDate) + ') দেওয়া হয়েছে'
+          });
+        }
+        item.history = history;
+        item.payments = Array.isArray(old.payments) ? old.payments : [];
+        cases[idx] = item;
+      } else {
+        item.history = [];
+        item.payments = [];
+        if (item.prevDate || item.nextDate) {
+          if (item.prevDate) {
+            item.history.push({ date: item.prevDate, stage: item.currentStage || 'ফাইলিং / পূর্বের তারিখ', note: 'প্রাথমিক এন্ট্রি' });
+          }
+          if (item.nextDate) {
+            item.history.unshift({ date: item.nextDate, stage: item.nextStage || '—', note: 'পরবর্তী ধার্য তারিখ' });
+          }
+        }
+        cases.unshift(item);
+      }
 
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cases));
+      persistCases();
       resetForm();
       renderCases();
       switchTab('list', document.querySelectorAll('.tab-btn')[0]);
@@ -475,6 +676,8 @@
         document.getElementById(id).value = '';
       });
       document.getElementById('caseStatus').value = 'চলমান';
+      document.getElementById('isPinned').checked = false;
+      document.querySelectorAll('.doc-chk').forEach(el => el.checked = false);
     }
 
     function editCase(id) {
@@ -497,6 +700,9 @@
       document.getElementById('nextStage').value = c.nextStage || '';
       document.getElementById('totalFee').value = c.totalFee || '';
       document.getElementById('paidFee').value = c.paidFee || '';
+      document.getElementById('isPinned').checked = !!c.isPinned;
+      const savedDocs = Array.isArray(c.docs) ? c.docs : [];
+      document.querySelectorAll('.doc-chk').forEach(el => el.checked = savedDocs.includes(el.value));
       document.getElementById('notes').value = c.notes || '';
       switchTab('add', document.querySelectorAll('.tab-btn')[1]);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -505,7 +711,7 @@
     function deleteCase(id) {
       if (!confirm('আপনি কি এই মামলাটি মুছে ফেলতে চান?')) return;
       cases = cases.filter(x => x.id !== id);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cases));
+      persistCases();
       renderCases();
     }
 
@@ -524,7 +730,7 @@
           if (!hay.includes(fSearch)) return false;
         }
         return true;
-      });
+      }).sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0));
     }
 
     function formatDateBN(d) {
@@ -560,8 +766,8 @@
         const statusClass = status === 'নিষ্পত্তি' ? 'badge-disposed' : (status === 'স্থগিত' ? 'badge-stay' : 'badge-running');
         const due = Math.max(0, Number(c.totalFee || 0) - Number(c.paidFee || 0));
         return `
-        <tr>
-          <td>${i + 1}</td>
+        <tr class="${c.isPinned ? 'pin-row' : ''}">
+          <td>${i + 1}${c.isPinned ? '<br><span class="pin-badge">📌 পিন</span>' : ''}</td>
           <td>
             <strong>${c.caseNo || 'নম্বর নেই / প্রক্রিয়াধীন'}</strong>
             ${c.caseType ? `<br><small style="color:#0f766e; font-weight:600;">${c.caseType}</small>` : ''}
@@ -579,10 +785,22 @@
           <td>
             ${c.totalFee ? `<small>মোট: ${c.totalFee}৳<br>জমা: ${c.paidFee || 0}৳</small><br><strong style="color:${due > 0 ? '#b91c1c' : '#166534'};">বাকি: ${due}৳</strong>` : '<small>—</small>'}
           </td>
-          <td><small>${c.notes || '—'}</small></td>
+          <td>
+            <small>${c.notes || '—'}</small>
+            ${Array.isArray(c.docs) && c.docs.length ? `<br><small style="color:#0f766e;"><strong>কাগজ:</strong> ${c.docs.join(', ')}</small>` : ''}
+          </td>
           <td class="actions-col" style="white-space:nowrap;">
-            <button class="btn-outline btn-sm" onclick="editCase('${c.id}')">এডিট</button>
-            <button class="btn-danger btn-sm" onclick="deleteCase('${c.id}')">মুছুন</button>
+            <button class="btn-teal btn-sm" onclick="openQuickUpdate('${c.id}')">তারিখ আপডেট</button>
+            <button class="btn-amber btn-sm" onclick="openHistory('${c.id}')">হিস্ট্রি (${(c.history || []).length})</button><br>
+            <div style="margin-top:4px;">
+              <button class="btn-purple btn-sm" onclick="openPaymentModal('${c.id}')">ফি/রশিদ</button>
+              <button class="btn-green btn-sm" onclick="sendWhatsApp('${c.id}')" title="WhatsApp মেসেজ">WA</button>
+              <button class="btn-slate btn-sm" onclick="sendSMS('${c.id}')" title="SMS পাঠান">SMS</button>
+            </div>
+            <div style="margin-top:4px;">
+              <button class="btn-outline btn-sm" onclick="editCase('${c.id}')">এডিট</button>
+              <button class="btn-danger btn-sm" onclick="deleteCase('${c.id}')">মুছুন</button>
+            </div>
           </td>
         </tr>
       `}).join('');
@@ -617,6 +835,70 @@
       window.print();
     }
 
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function openQuickUpdate(id) {
+      const c = cases.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('updCaseId').value = id;
+      document.getElementById('updateCaseInfo').innerHTML = `<strong>${c.caseNo || 'নম্বর নেই'}</strong> — ${c.plaintiff || '—'} বনাম ${c.defendant || '—'}<br><small>বর্তমান ধার্য তারিখ: <strong>${formatDateBN(c.nextDate)}</strong> | স্টেজ: <strong>${c.nextStage || c.currentStage || '—'}</strong></small>`;
+      document.getElementById('updNextDate').value = '';
+      document.getElementById('updNextStage').value = c.nextStage || '';
+      document.getElementById('updNote').value = '';
+      document.getElementById('updateDateModal').classList.remove('hidden');
+    }
+
+    function confirmQuickUpdate() {
+      const id = document.getElementById('updCaseId').value;
+      const newDate = document.getElementById('updNextDate').value;
+      const newStage = document.getElementById('updNextStage').value.trim();
+      const note = document.getElementById('updNote').value.trim();
+      const idx = cases.findIndex(x => x.id === id);
+      if (idx < 0) return;
+
+      const c = cases[idx];
+      const history = Array.isArray(c.history) ? [...c.history] : [];
+      if (c.nextDate) {
+        c.prevDate = c.nextDate;
+        history.unshift({
+          date: c.nextDate,
+          stage: c.nextStage || c.currentStage || '—',
+          note: note || 'তারিখ আপডেট হয়েছে'
+        });
+      }
+      if (c.nextStage) c.currentStage = c.nextStage;
+      if (newDate) c.nextDate = newDate;
+      if (newStage) c.nextStage = newStage;
+      c.history = history;
+
+      cases[idx] = c;
+      persistCases();
+      closeModal('updateDateModal');
+      renderCases();
+    }
+
+    function openHistory(id) {
+      const c = cases.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('historyCaseInfo').innerHTML = `<strong>${c.caseNo || 'নম্বর নেই'}</strong> — ${c.plaintiff || '—'} বনাম ${c.defendant || '—'}<br><small>${c.courtName}</small>`;
+      const h = Array.isArray(c.history) ? c.history : [];
+      const listEl = document.getElementById('historyList');
+      if (!h.length) {
+        listEl.innerHTML = '<p style="color:#64748b; text-align:center; padding:12px;">এখনও কোনো পুরোনো তারিখের হিস্ট্রি নেই। তারিখ আপডেট করলেই এখানে অটো জমা হবে।</p>';
+      } else {
+        listEl.innerHTML = h.map((item, i) => `
+          <div class="history-item">
+            <div class="h-date">${i + 1}. তারিখ: ${formatDateBN(item.date)}</div>
+            <div><strong>স্টেজ:</strong> ${item.stage || '—'}</div>
+            ${item.note ? `<div style="color:#475569;">${item.note}</div>` : ''}
+          </div>
+        `).join('');
+      }
+      document.getElementById('historyModal').classList.remove('hidden');
+    }
+
     function parseCauseList() {
       const text = document.getElementById('rawCauseList').value.trim();
       if (!text) { alert('কজলিস্টের টেক্সট পেস্ট করুন।'); return; }
@@ -624,9 +906,46 @@
       const date = document.getElementById('importDate').value;
 
       const caseMatch = text.match(/(\d+\/\d{2,4})/);
-      document.getElementById('caseNo').value = caseMatch ? caseMatch[1] : '';
+      const foundCaseNo = caseMatch ? caseMatch[1] : '';
+
+      // কার্যক্রম / স্টেজ খোঁজার চেষ্টা
+      let foundStage = '';
+      const stageMatch = text.match(/(?:কার্যক্রম|স্টেজ|হেতুক|শুনানি|জবাব|সাক্ষ্য|জেরা|আদেশ|রায়|চার্জ)[:\-\s]*([^\n,।]{2,40})/);
+      if (stageMatch) foundStage = stageMatch[1].trim();
+
+      // আগে থেকেই ডায়েরিতে এই মামলাটি আছে কি না তা চেক করা
+      if (foundCaseNo) {
+        const idx = cases.findIndex(c => (c.caseNo || '').includes(foundCaseNo));
+        if (idx >= 0) {
+          const c = cases[idx];
+          const history = Array.isArray(c.history) ? [...c.history] : [];
+          if (c.nextDate && (!date || c.nextDate !== date)) {
+            c.prevDate = c.nextDate;
+            history.unshift({
+              date: c.nextDate,
+              stage: c.nextStage || c.currentStage || '—',
+              note: 'ই-কজলিস্ট থেকে অটো আপডেট হয়েছে'
+            });
+          }
+          if (c.nextStage) c.currentStage = c.nextStage;
+          if (date) c.nextDate = date;
+          if (foundStage) c.nextStage = foundStage;
+          c.history = history;
+          cases[idx] = c;
+          persistCases();
+          renderCases();
+          document.getElementById('rawCauseList').value = '';
+          switchTab('list', document.querySelectorAll('.tab-btn')[0]);
+          alert(`মামলা নং ${foundCaseNo} আগে থেকেই আপনার ডায়েরিতে ছিল! আগের তারিখ অটো পূর্ববর্তী তারিখে চলে গেছে এবং হিস্ট্রিসহ আপডেট হয়ে গেছে।`);
+          return;
+        }
+      }
+
+      // নতুন মামলা হলে ফর্মে বসিয়ে দেওয়া
+      document.getElementById('caseNo').value = foundCaseNo;
       document.getElementById('courtName').value = court;
       if (date) document.getElementById('nextDate').value = date;
+      if (foundStage) document.getElementById('nextStage').value = foundStage;
 
       if (text.includes('বনাম')) {
         const parts = text.split('বনাম');
@@ -636,7 +955,7 @@
 
       document.getElementById('notes').value = text.slice(0, 180);
       switchTab('add', document.querySelectorAll('.tab-btn')[1]);
-      alert('ডেটা ফর্মে বসানো হয়েছে। অনুগ্রহ করে তথ্য যাচাই করে "মামলা সেভ করুন" বাটনে ক্লিক করুন।');
+      alert('নতুন মামলা হিসেবে ডেটা ফর্মে বসানো হয়েছে। যাচাই করে "মামলা সেভ করুন" বাটনে ক্লিক করুন।');
     }
 
     function exportJSON() {
@@ -656,7 +975,7 @@
           const data = JSON.parse(ev.target.result);
           if (Array.isArray(data)) {
             cases = data;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(cases));
+            persistCases();
             renderCases();
             alert('ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!');
           } else {
@@ -669,8 +988,197 @@
       reader.readAsText(file);
     }
 
+
+    const PIN_KEY = 'gazipur_diary_pin_v1';
+    const FB_CONFIG_KEY = 'gazipur_diary_fb_config_v1';
+    let fbDb = null;
+
+    function persistCases() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cases));
+      if (fbDb) {
+        fbDb.collection('gazipur_diary').doc('cases_doc').set({
+          cases,
+          updatedAt: new Date().toISOString()
+        }).catch(() => {});
+      }
+    }
+
+    function sendWhatsApp(id) {
+      const c = cases.find(x => x.id === id);
+      if (!c) return;
+      if (!c.clientPhone) { alert('এই মামলায় ক্লায়েন্টের ফোন নম্বর দেওয়া নেই।'); return; }
+      let ph = c.clientPhone.replace(/[^0-9]/g, '');
+      if (ph.startsWith('01')) ph = '88' + ph;
+      const msg = `আসসালামু আলাইকুম${c.clientName ? ' ' + c.clientName : ''},%0Aআপনার মামলা (${c.caseNo || 'প্রক্রিয়াধীন'}) — ${c.courtName} এর পরবর্তী ধার্য তারিখ: ${formatDateBN(c.nextDate)}।%0Aবর্তমান/পরবর্তী স্টেজ: ${c.nextStage || c.currentStage || 'নির্ধারিত নয়'}।%0A— সৌরভ আহমেদ, অ্যাডভোকেট, জজ কোর্ট, গাজীপুর।`;
+      window.open(`https://wa.me/${ph}?text=${msg}`, '_blank');
+    }
+
+    function sendSMS(id) {
+      const c = cases.find(x => x.id === id);
+      if (!c) return;
+      if (!c.clientPhone) { alert('এই মামলায় ক্লায়েন্টের ফোন নম্বর দেওয়া নেই।'); return; }
+      const msg = `মামলা: ${c.caseNo || 'প্রক্রিয়াধীন'} (${c.courtName})। পরবর্তী তারিখ: ${formatDateBN(c.nextDate)}, স্টেজ: ${c.nextStage || c.currentStage || '—'}। — অ্যাডভোকেট সৌরভ আহমেদ।`;
+      window.location.href = `sms:${c.clientPhone}?body=${encodeURIComponent(msg)}`;
+    }
+
+    function openPaymentModal(id) {
+      const c = cases.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('payCaseId').value = id;
+      document.getElementById('payCaseInfo').innerHTML = `<strong>${c.caseNo || 'নম্বর নেই'}</strong> — ${c.clientName || c.plaintiff || '—'}`;
+      document.getElementById('payDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('payAmount').value = '';
+      document.getElementById('payNote').value = '';
+      renderPaymentList(c);
+      document.getElementById('paymentModal').classList.remove('hidden');
+    }
+
+    function renderPaymentList(c) {
+      const total = Number(c.totalFee || 0);
+      const paid = Number(c.paidFee || 0);
+      const due = Math.max(0, total - paid);
+      document.getElementById('paymentSummary').innerHTML = `<strong>মোট ফি:</strong> ${total} ৳ &nbsp;|&nbsp; <strong>মোট জমা:</strong> ${paid} ৳ &nbsp;|&nbsp; <strong style="color:${due > 0 ? '#b91c1c' : '#166534'};">বকেয়া: ${due} ৳</strong>`;
+      const list = Array.isArray(c.payments) ? c.payments : [];
+      const el = document.getElementById('paymentList');
+      if (!list.length) {
+        el.innerHTML = '<p style="color:#64748b; font-size:13px; text-align:center;">এখনও কোনো পেমেন্ট রেকর্ড নেই।</p>';
+      } else {
+        el.innerHTML = list.map(p => `<div class="pay-item"><span><strong>${formatDateBN(p.date)}</strong> — ${p.note || 'জমা'}</span><strong>${p.amount} ৳</strong></div>`).join('');
+      }
+    }
+
+    function addPaymentRecord() {
+      const id = document.getElementById('payCaseId').value;
+      const amt = Number(document.getElementById('payAmount').value || 0);
+      const date = document.getElementById('payDate').value || new Date().toISOString().split('T')[0];
+      const note = document.getElementById('payNote').value.trim();
+      if (amt <= 0) { alert('সঠিক টাকার পরিমাণ লিখুন।'); return; }
+      const idx = cases.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      const c = cases[idx];
+      c.payments = Array.isArray(c.payments) ? c.payments : [];
+      c.payments.unshift({ date, amount: amt, note });
+      c.paidFee = Number(c.paidFee || 0) + amt;
+      cases[idx] = c;
+      persistCases();
+      renderPaymentList(c);
+      renderCases();
+      document.getElementById('payAmount').value = '';
+      document.getElementById('payNote').value = '';
+    }
+
+    function printFeeReceipt() {
+      const id = document.getElementById('payCaseId').value;
+      const c = cases.find(x => x.id === id);
+      if (!c) return;
+      const total = Number(c.totalFee || 0);
+      const paid = Number(c.paidFee || 0);
+      const due = Math.max(0, total - paid);
+      const rows = (c.payments || []).map((p, i) => `<tr><td>${i+1}</td><td>${formatDateBN(p.date)}</td><td>${p.note || 'নগদ জমা'}</td><td>${p.amount} ৳</td></tr>`).join('');
+      const w = window.open('', '_blank');
+      w.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ফি রশিদ</title>
+        <style>body{font-family:'Hind Siliguri',sans-serif;padding:24px;max-width:720px;margin:0 auto;}
+        .hdr{display:flex;align-items:center;gap:14px;border-bottom:2px solid #172554;padding-bottom:10px;margin-bottom:16px;}
+        .hdr img{width:64px;height:64px;} table{width:100%;border-collapse:collapse;margin-top:12px;}
+        th,td{border:1px solid #334155;padding:7px;text-align:left;font-size:13px;} th{background:#f1f5f9;}</style></head><body>
+        <div class="hdr"><img src="logo.png" /><div><h2 style="margin:0;color:#172554;">Sourav's Legal Consultancy</h2>
+        <p style="margin:2px 0;font-size:13px;">সৌরভ আহমেদ, অ্যাডভোকেট, জজ কোর্ট, গাজীপুর | হল নং: ০৬ | ০১৭৩৬-৬৩৮৬৮৭</p></div></div>
+        <h3 style="text-align:center;margin:0 0 12px;">আইনি ফি প্রাপ্তির রশিদ</h3>
+        <p><strong>মামলা নং:</strong> ${c.caseNo || '—'} &nbsp;|&nbsp; <strong>আদালত:</strong> ${c.courtName}</p>
+        <p><strong>ক্লায়েন্ট:</strong> ${c.clientName || c.plaintiff || '—'} &nbsp;|&nbsp; <strong>ফোন:</strong> ${c.clientPhone || '—'}</p>
+        <p><strong>মোট ফি:</strong> ${total} ৳ &nbsp;|&nbsp; <strong>মোট জমা:</strong> ${paid} ৳ &nbsp;|&nbsp; <strong>বকেয়া:</strong> ${due} ৳</p>
+        <table><thead><tr><th>ক্রমিক</th><th>তারিখ</th><th>মন্তব্য</th><th>পরিমাণ</th></tr></thead><tbody>${rows || '<tr><td colspan="4" style="text-align:center;">কোনো বিস্তারিত এন্ট্রি নেই</td></tr>'}</tbody></table>
+        <p style="margin-top:42px;text-align:right;">_________________________<br>স্বাক্ষর (সৌরভ আহমেদ, অ্যাডভোকেট)</p>
+        <script>window.print();<\/script></body></html>`);
+      w.document.close();
+    }
+
+    function openSyncModal() {
+      document.getElementById('settingPin').value = localStorage.getItem(PIN_KEY) || '';
+      document.getElementById('firebaseConfigInput').value = localStorage.getItem(FB_CONFIG_KEY) || '';
+      document.getElementById('syncModalMsg').innerText = '';
+      document.getElementById('syncModal').classList.remove('hidden');
+    }
+
+    function saveSyncAndPin() {
+      const pin = document.getElementById('settingPin').value.trim();
+      if (pin) localStorage.setItem(PIN_KEY, pin);
+      else localStorage.removeItem(PIN_KEY);
+
+      const fbRaw = document.getElementById('firebaseConfigInput').value.trim();
+      if (fbRaw) {
+        try {
+          JSON.parse(fbRaw);
+          localStorage.setItem(FB_CONFIG_KEY, fbRaw);
+          initFirebase();
+          document.getElementById('syncModalMsg').innerText = 'সেটিংস সেভ হয়েছে ও ক্লাউড সিঙ্ক চালু হয়েছে!';
+        } catch {
+          document.getElementById('syncModalMsg').innerText = 'Firebase JSON ফরম্যাট সঠিক নয়।';
+          return;
+        }
+      } else {
+        localStorage.removeItem(FB_CONFIG_KEY);
+        fbDb = null;
+        updateSyncBadge(false);
+        document.getElementById('syncModalMsg').innerText = 'পিন সেটিংস সেভ হয়েছে।';
+      }
+    }
+
+    function updateSyncBadge(connected) {
+      const dot = document.getElementById('syncDot');
+      const txt = document.getElementById('syncText');
+      if (dot && txt) {
+        dot.classList.toggle('on', connected);
+        txt.innerText = connected ? 'ক্লাউড সিঙ্ক চালু' : 'অফলাইন মোড';
+      }
+    }
+
+    function initFirebase() {
+      const raw = localStorage.getItem(FB_CONFIG_KEY);
+      if (!raw || typeof firebase === 'undefined') { updateSyncBadge(false); return; }
+      try {
+        const cfg = JSON.parse(raw);
+        if (!firebase.apps.length) firebase.initializeApp(cfg);
+        fbDb = firebase.firestore();
+        updateSyncBadge(true);
+        fbDb.collection('gazipur_diary').doc('cases_doc').onSnapshot(doc => {
+          if (doc.exists && Array.isArray(doc.data().cases)) {
+            cases = doc.data().cases;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(cases));
+            renderCases();
+          }
+        });
+      } catch {
+        updateSyncBadge(false);
+      }
+    }
+
+    function pushAllToCloud() {
+      if (!fbDb) { alert('আগে Firebase Config সেভ করে সিঙ্ক চালু করুন।'); return; }
+      persistCases();
+      alert('সব মামলা ক্লাউডে সফলভাবে আপলোড হয়েছে!');
+    }
+
+    function checkLock() {
+      const pin = localStorage.getItem(PIN_KEY);
+      if (pin) document.getElementById('lockScreen').classList.remove('hidden');
+    }
+
+    function unlockApp() {
+      const pin = localStorage.getItem(PIN_KEY);
+      const entered = document.getElementById('lockPinInput').value.trim();
+      if (entered === pin) {
+        document.getElementById('lockScreen').classList.add('hidden');
+        document.getElementById('lockErr').innerText = '';
+      } else {
+        document.getElementById('lockErr').innerText = 'পিন কোড সঠিক হয়নি!';
+      }
+    }
+
+    checkLock();
     populateCourts();
     renderCases();
+    initFirebase();
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
