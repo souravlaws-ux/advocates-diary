@@ -713,7 +713,6 @@
         <button class="btn-outline" onclick="printPDF('all')">সব মামলার PDF</button>
         <button class="btn-slate" onclick="clearFilters()">ফিল্টার মুছুন</button>
         <button class="btn-outline" onclick="printPlainDateSheet()">প্যাডবিহীন ডেট শিট প্রিন্ট</button>
-        <button class="btn-green" onclick="mergePreloaded307()">+ ৩০৭টি ওয়ার্ড মামলা মার্জ</button>
       </div>
       <div class="btn-row" style="margin-top:8px; font-size:12.5px; color:#334155;">
         <label style="display:inline-flex; align-items:center; gap:5px; margin:0; font-weight:600;">
@@ -1767,11 +1766,11 @@
         } else {
           if (isClosedStatus(status)) return false;
         }
-        if (fDate && c.nextDate !== fDate) return false;
+        if (fDate && c.nextDate !== fDate && c.putUpDate !== fDate) return false;
         if (fCourt && c.courtName !== fCourt) return false;
         if (fThana && !(c.policeStation || '').toLowerCase().includes(fThana) && !(c.caseNo || '').toLowerCase().includes(fThana)) return false;
         if (fSearch) {
-          const hay = `${c.caseNo} ${c.caseType || ''} ${c.caseSection || ''} ${c.policeStation || ''} ${c.plaintiff} ${c.defendant} ${c.clientName || ''} ${c.clientPhone || ''} ${c.courtName} ${c.oppLawyer || ''} ${c.prepTag || ''}`.toLowerCase();
+          const hay = `${c.caseNo} ${c.caseType || ''} ${c.caseSection || ''} ${c.policeStation || ''} ${c.plaintiff} ${c.defendant} ${c.clientName || ''} ${c.clientPhone || ''} ${c.courtName} ${c.oppLawyer || ''} ${c.prepTag || ''} ${c.caseRef || ''} ${c.putUpNote || ''}`.toLowerCase();
           if (!hay.includes(fSearch)) return false;
         }
         return true;
@@ -1810,8 +1809,8 @@
       const activeNotices = chamberItems.filter(x => x.status !== 'সম্পন্ন' && x.status !== 'মামলায় রূপান্তরিত');
 
       document.getElementById('statTotal').innerText = runningCases.length;
-      document.getElementById('statToday').innerText = runningCases.filter(c => c.nextDate === today).length;
-      document.getElementById('statTomorrow').innerText = runningCases.filter(c => c.nextDate === tomorrow).length;
+      document.getElementById('statToday').innerText = runningCases.filter(c => c.nextDate === today || c.putUpDate === today).length;
+      document.getElementById('statTomorrow').innerText = runningCases.filter(c => c.nextDate === tomorrow || c.putUpDate === tomorrow).length;
       document.getElementById('statOverdue').innerText = overdueCases.length;
       document.getElementById('statNotices').innerText = activeNotices.length;
       document.getElementById('trashCount').innerText = trashItems.length;
@@ -1858,7 +1857,7 @@
           </td>
           <td>
             <small>পূর্ব: ${formatDateBN(c.prevDate)}</small><br>
-            <strong style="color:${isOverdue ? '#b91c1c' : '#0f172a'};">পরবর্তী: ${formatDateBN(c.nextDate)}</strong><br>
+            <strong style="color:${isOverdue ? '#b91c1c' : '#0f172a'};">পরবর্তী: ${formatDateBN(c.nextDate)}</strong>${c.putUpDate ? `<br><span class="badge badge-putup">📌 পুট-আপ: ${formatDateBN(c.putUpDate)}${c.putUpNote ? ' — ' + c.putUpNote : ''}</span>` : ''}<br>
             ${getDateStatusBadge(c)}
           </td>
           <td>
