@@ -1,14 +1,14 @@
 {
-  "name": "অ্যাডভোকেটস ডায়েরি - গাজীপুর আদালত",
-  "short_name": "এডভোকেট ডায়েরি",
-  "description": "গাজীপুর আদালতের মামলা, তারিখ, স্ট্যাটাস ও পিটিশন টেমপ্লেট ব্যবস্থাপনার আধুনিক অফলাইন PWA অ্যাপ (v16)",
+  "name": "অ্যাডভোকেটস ডায়েরি - Sourav's Legal Consultancy",
+  "short_name": "অ্যাডভোকেটস ডায়েরি",
+  "description": "গাজীপুর জেলা ও মহানগর আদালতের আইনজীবীদের জন্য অফলাইন ও অনলাইন চেম্বার ম্যানেজমেন্ট ও ডায়েরি অ্যাপ",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#1e3a8a",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%231e3a8a'/%3E%3Ctext x='96' y='118' font-size='90' text-anchor='middle' fill='%23ffffff'%3E%E2%9A%96%3C/text%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e3a8a'/><text x='50' y='65' font-size='50' text-anchor='middle' fill='white'>⚖️</text></svg>",
       "sizes": "192x192",
       "type": "image/svg+xml"
     }
