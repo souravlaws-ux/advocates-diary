@@ -1,4 +1,4 @@
-const CACHE_NAME = 'advocates-diary-gazipur-v17';
+const CACHE_NAME = 'advocates-diary-gazipur-v17-final';
 const urlsToCache = [
   './',
   './index.html',
