@@ -1,18 +1,16 @@
 {
-  "name": "Advocate's Diary - Gazipur",
-  "short_name": "Advocate Diary",
-  "description": "গাজীপুর আদালতের মামলা ও কজলিস্ট ব্যবস্থাপনা অ্যাপ - Sourav's Legal Consultancy",
+  "name": "অ্যাডভোকেটস ডায়েরি - গাজীপুর আদালত",
+  "short_name": "এডভোকেট ডায়েরি",
+  "description": "গাজীপুর আদালতের মামলা, তারিখ, স্ট্যাটাস ও পিটিশন টেমপ্লেট ব্যবস্থাপনার আধুনিক অফলাইন PWA অ্যাপ (v16)",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#172554",
+  "background_color": "#0f172a",
   "theme_color": "#1e3a8a",
-  "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "logo.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%231e3a8a'/%3E%3Ctext x='96' y='118' font-size='90' text-anchor='middle' fill='%23ffffff'%3E%E2%9A%96%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
     }
   ]
 }
