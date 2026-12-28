@@ -355,8 +355,9 @@
         </div>
 
         <div class="card" style="padding:14px 16px; border-top:3px solid #d97706;">
-          <h2 style="margin:0 0 8px; font-size:15.5px;">📌 আজকের To-Do কাজ / নোট (মামলার বাইরে)</h2>
+          <h2 style="margin:0 0 8px; font-size:15.5px;">📌 To-Do কাজ / নোট (যেকোনো তারিখের)</h2>
           <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
+            <input type="date" id="homeTaskDate" style="width:auto; min-width:130px; padding:6px 8px; font-size:12.5px;" />
             <select id="homeTaskType" style="width:auto; min-width:120px; padding:6px 8px; font-size:12.5px;">
               <option value="মামলা খোঁজা">মামলা খোঁজা</option>
               <option value="তদবীর নেওয়া">তদবীর নেওয়া</option>
@@ -1785,6 +1786,48 @@
     }
 
     // 4-step Smart Sorting: Pinned -> Upcoming (soonest first) -> Overdue (oldest overdue first) -> Blank
+
+    // Checks if a case belongs on a causelist date (current, prev, put-up, OR history log)
+    function appearsOnDate(c, iso) {
+      if (!iso) return true;
+      if (c.nextDate === iso || c.prevDate === iso || c.putUpDate === iso) return true;
+      if (Array.isArray(c.history) && c.history.some(h => h && h.date === iso)) return true;
+      return false;
+    }
+
+    function getDateContextBadge(c, fDate) {
+      if (!fDate || c.nextDate === fDate) return '';
+      const hItems = Array.isArray(c.history) ? c.history.filter(h => h && h.date === fDate) : [];
+      const isPutUpLog = (c.putUpDate === fDate) || hItems.some(h => String(h.stage || '').includes('পুট-আপ'));
+      if (isPutUpLog && c.putUpDate !== fDate) {
+        return `<span class="badge badge-putup">📌 পুট-আপ লগ (${formatDateBN(fDate)})</span>`;
+      }
+      if (c.nextDate && c.nextDate !== fDate) {
+        return `<span class="badge badge-upcoming">✓ আপডেটকৃত → ${formatDateBN(c.nextDate)}</span>`;
+      }
+      return '';
+    }
+
+    function removeHistoryEntry(caseId, idx) {
+      const idxCase = cases.findIndex(x => x.id === caseId);
+      if (idxCase < 0) return;
+      const c = cases[idxCase];
+      if (!Array.isArray(c.history) || !c.history[idx]) return;
+      if (!confirm('শুধু এই তারিখের এন্ট্রিটি হিস্ট্রি ও ওই দিনের কজলিস্ট থেকে সরিয়ে দেবেন? (মূল মামলা মুছবে না)')) return;
+      const removed = c.history.splice(idx, 1)[0];
+      if (removed && removed.date && c.putUpDate === removed.date) {
+        c.putUpDate = '';
+        c.putUpNote = '';
+      }
+      if (removed && removed.date && c.prevDate === removed.date) {
+        c.prevDate = '';
+      }
+      cases[idxCase] = c;
+      persistAll();
+      openHistory(caseId);
+      renderCases();
+    }
+
     function getFilteredCases() {
       const today = getTodayISO();
       const fDate = document.getElementById('filterDate').value;
@@ -1802,7 +1845,7 @@
         } else {
           if (isClosedStatus(status)) return false;
         }
-        if (fDate && c.nextDate !== fDate && c.putUpDate !== fDate) return false;
+        if (fDate && !appearsOnDate(c, fDate)) return false;
         if (fCourt && c.courtName !== fCourt) return false;
         if (fThana && !(c.policeStation || '').toLowerCase().includes(fThana) && !(c.caseNo || '').toLowerCase().includes(fThana)) return false;
         if (fSearch) {
@@ -1896,7 +1939,7 @@
           <td>
             <small>পূর্ব: ${formatDateBN(c.prevDate)}</small><br>
             <strong style="color:${isOverdue ? '#b91c1c' : '#0f172a'};">পরবর্তী: ${formatDateBN(c.nextDate)}</strong>${c.putUpDate ? `<br><span class="badge badge-putup">📌 পুট-আপ: ${formatDateBN(c.putUpDate)}${c.putUpNote ? ' — ' + c.putUpNote : ''}</span>` : ''}<br>
-            ${getDateStatusBadge(c)}
+            ${getDateContextBadge(c, document.getElementById('filterDate').value) || getDateStatusBadge(c)}
           </td>
           <td>
             <small>বর্তমান: ${c.currentStage || '—'}</small><br>
@@ -2395,7 +2438,7 @@
       document.getElementById('historyCaseInfo').innerHTML = `<strong>${c.caseNo || 'নম্বর নেই'}</strong> — ${c.plaintiff || '—'} বনাম ${c.defendant || '—'}<br><small>${c.courtName || ''}</small>`;
       const h = Array.isArray(c.history) ? c.history : [];
       document.getElementById('historyList').innerHTML = h.length
-        ? h.map((item, i) => `<div class="history-item"><div class="h-date">${i + 1}. তারিখ: ${formatDateBN(item.date)}</div><div><strong>স্টেজ:</strong> ${item.stage || '—'}</div>${item.note ? `<div style="color:#475569;">${item.note}</div>` : ''}</div>`).join('')
+        ? h.map((item, i) => `<div class="history-item" style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;"><div><div class="h-date">${i + 1}. তারিখ: ${formatDateBN(item.date)}</div><div><strong>স্টেজ:</strong> ${item.stage || '—'}</div>${item.note ? `<div style="color:#475569;">${item.note}</div>` : ''}</div><button class="btn-outline btn-sm" style="color:#dc2626;padding:2px 8px;flex-shrink:0;" onclick="removeHistoryEntry('${c.id}', ${i})" title="শুধু এই তারিখটি কজলিস্ট থেকে সরান">✕ সরান</button></div>`).join('')
         : '<p style="color:#64748b; text-align:center; padding:12px;">এখনও কোনো হিস্ট্রি নেই।</p>';
       document.getElementById('historyModal').classList.remove('hidden');
     }
@@ -3120,10 +3163,11 @@
 
     // === v17.2 Home Dashboard (Today's Cases + To-Do + Weekly Strip + Overdue Quick Update) ===
     function addHomeQuickTask() {
+      const dateVal = (document.getElementById('homeTaskDate') && document.getElementById('homeTaskDate').value) || getTodayISO();
       const type = document.getElementById('homeTaskType').value;
       const text = document.getElementById('homeTaskText').value.trim();
       if (!text) return;
-      dailyTasks.unshift({ id: 'tsk_' + Date.now(), date: getTodayISO(), type, text, done: false });
+      dailyTasks.unshift({ id: 'tsk_' + Date.now(), date: dateVal, type, text, done: false });
       document.getElementById('homeTaskText').value = '';
       saveDailyTasks();
       renderHomeDashboard();
@@ -3156,7 +3200,7 @@
           d.setDate(d.getDate() + i);
           const iso = d.toISOString().slice(0, 10);
           const dow = d.getDay();
-          const cCount = cases.filter(c => !isClosedStatus(c.caseStatus) && (c.nextDate === iso || c.putUpDate === iso)).length;
+          const cCount = cases.filter(c => !isClosedStatus(c.caseStatus) && appearsOnDate(c, iso)).length;
           const tCount = dailyTasks.filter(t => t.date === iso && !t.done).length;
           const isToday = i === 0;
           const isFri = dow === 5;
@@ -3173,7 +3217,7 @@
       // 2) Today's cases (+ put-up for today)
       const tcEl = document.getElementById('homeTodayCases');
       if (tcEl) {
-        const todays = cases.filter(c => !isClosedStatus(c.caseStatus) && (c.nextDate === today || c.putUpDate === today));
+        const todays = cases.filter(c => !isClosedStatus(c.caseStatus) && appearsOnDate(c, today));
         if (!todays.length) {
           tcEl.innerHTML = '<p style="font-size:13px;color:#64748b;margin:4px 0;">আজকের তারিখে কোনো মামলা বা পুট-আপ নেই।</p>';
         } else {
@@ -3182,12 +3226,12 @@
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
                 <div>
                   <strong style="font-size:13.5px;color:#0f172a;">${c.caseNo || 'নম্বর নেই'}</strong>
-                  ${c.putUpDate === today ? `<span class="badge badge-putup" style="margin-left:4px;">📌 পুট-আপ</span>` : ''}
+                  ${getDateContextBadge(c, today) || (c.putUpDate === today ? `<span class="badge badge-putup" style="margin-left:4px;">📌 পুট-আপ</span>` : '')}
                   <div style="font-size:12px;color:#475569;margin-top:2px;">${c.courtName || '—'} | স্টেজ: <strong>${c.nextStage || c.currentStage || '—'}</strong></div>
                   <div style="font-size:12px;color:#334155;">${c.plaintiff || '—'} <strong>বনাম</strong> ${c.defendant || '—'} ${c.mySide ? `<span class="badge badge-side">${c.mySide}</span>` : ''}</div>
                 </div>
                 <div style="display:flex;gap:4px;flex-shrink:0;">
-                  <button class="btn-teal btn-sm" onclick="openQuickUpdate('${c.id}')">তারিখ</button>
+                  <button class="btn-teal btn-sm" onclick="openQuickUpdate('${c.id}')">তারিখ আপডেট</button>
                   <button class="btn-green btn-sm" onclick="openMsgModal('${c.id}')">মেসেজ</button>
                 </div>
               </div>
@@ -3196,22 +3240,28 @@
         }
       }
 
-      // 3) Today's To-Do tasks
+      // Default homeTaskDate input to today if empty
+      const htDate = document.getElementById('homeTaskDate');
+      if (htDate && !htDate.value) htDate.value = today;
+
+      // 3) Today's + Overdue Pending To-Do tasks
       const ttEl = document.getElementById('homeTodayTasks');
       if (ttEl) {
-        const todaysT = dailyTasks.filter(t => t.date === today);
-        if (!todaysT.length) {
-          ttEl.innerHTML = '<p style="font-size:13px;color:#64748b;margin:4px 0;">আজকের জন্য কোনো To-Do কাজ নেই। ওপর থেকে দ্রুত যোগ করুন।</p>';
+        const shownT = dailyTasks.filter(t => t.date === today || (!t.done && t.date < today)).sort((a, b) => a.date.localeCompare(b.date));
+        if (!shownT.length) {
+          ttEl.innerHTML = '<p style="font-size:13px;color:#64748b;margin:4px 0;">আজকের বা বাকি কোনো To-Do কাজ নেই। ওপর থেকে যেকোনো তারিখের কাজ যোগ করুন।</p>';
         } else {
-          ttEl.innerHTML = todaysT.map(t => `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-bottom:1px solid #f1f5f9;">
+          ttEl.innerHTML = shownT.map(t => {
+            const isPast = !t.done && t.date < today;
+            return `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-bottom:1px solid #f1f5f9;${isPast ? 'background:#fef2f2;border-radius:6px;margin-bottom:4px;' : ''}">
               <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-size:13px;${t.done ? 'text-decoration:line-through;color:#94a3b8;' : 'color:#1e293b;'}">
                 <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleDailyTask('${t.id}'); renderHomeDashboard();" style="width:auto;" />
-                <span><strong>${t.type}:</strong> ${t.text}</span>
+                <span>${isPast ? `<span class="badge badge-overdue" style="margin-right:4px;">বাকি (${formatDateBN(t.date)})</span>` : ''}<strong>${t.type}:</strong> ${t.text}</span>
               </label>
               <button class="btn-outline btn-sm" style="padding:2px 7px;color:#dc2626;" onclick="deleteDailyTask('${t.id}'); renderHomeDashboard();">✕</button>
-            </div>
-          `).join('');
+            </div>`;
+          }).join('');
         }
       }
 
