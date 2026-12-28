@@ -882,7 +882,95 @@
       .v18-bnav-btn.active { background: var(--v19-navy-soft) !important; color: var(--v19-navy) !important; }
     }
     @media print { .v19-cal-pop, .v18-bottom-nav, .v18-more-sheet { display: none !important; } header { display: none !important; } }
-  </style>
+  
+    /* === v19.2 Mobile Fit & Contrast Fixes === */
+    .stats .stat-box:nth-child(1) .num { color: #14325c !important; }
+    .stats .stat-box:nth-child(2) .num { color: #059669 !important; }
+    .stats .stat-box:nth-child(3) .num { color: #8c6b1f !important; }
+    .stats .stat-box:nth-child(4) .num { color: #dc2626 !important; }
+    .stats .stat-box:nth-child(5) .num { color: #d97706 !important; }
+
+    @media (max-width: 768px) {
+      header .wrap > .btn-row {
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        flex-shrink: 0 !important;
+        gap: 5px !important;
+        width: auto !important;
+      }
+      header .wrap > .btn-row .sync-status {
+        padding: 5px 8px !important;
+        font-size: 10.5px !important;
+      }
+      header .wrap > .btn-row button {
+        padding: 5px 8px !important;
+        font-size: 11px !important;
+        white-space: nowrap !important;
+      }
+      .hdr-slim-sub {
+        max-width: 175px !important;
+        font-size: 10.5px !important;
+      }
+      #weeklyStrip {
+        grid-template-columns: repeat(7, minmax(48px, 1fr)) !important;
+        gap: 4px !important;
+      }
+      #weeklyStrip > div {
+        padding: 7px 2px !important;
+        font-size: 10.5px !important;
+      }
+      /* Stack home case row vertically on mobile so case number never squishes! */
+      #homeTodayCases > div > div {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 7px !important;
+      }
+      #homeTodayCases > div > div > div:last-child {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        gap: 5px !important;
+        width: 100% !important;
+      }
+      #homeTodayCases > div > div > div:last-child button {
+        flex: 1 !important;
+        font-size: 11px !important;
+        padding: 6px 4px !important;
+        white-space: nowrap !important;
+      }
+    }
+    /* Fix bottom nav SVG & pill polish */
+    .v18-bottom-nav .v18-bnav-btn {
+      flex: 1 !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 2px !important;
+      font-size: 10px !important;
+      font-weight: 600 !important;
+      padding: 5px 2px !important;
+      border-radius: 10px !important;
+      border: none !important;
+      background: transparent !important;
+      color: #64748b !important;
+    }
+    .v18-bottom-nav .v18-bnav-btn svg {
+      width: 19px !important;
+      height: 19px !important;
+      stroke: currentColor !important;
+      fill: none !important;
+      stroke-width: 1.9 !important;
+    }
+    .v18-bottom-nav .v18-bnav-btn.active {
+      background: #eef3fa !important;
+      color: #14325c !important;
+    }
+    .v18-bottom-nav .v18-bnav-btn.v18-bnav-add {
+      background: #14325c !important;
+      color: #ffffff !important;
+      border-radius: 12px !important;
+    }
+</style>
 </head>
 <body>
   <!-- Optional App Passcode Lock Screen -->
@@ -2707,52 +2795,7 @@
         ${getLetterheadHTML('কোর্ট কার্যতালিকা ও তারিখ সংগ্রহ শিট' + (fDate ? ` — তারিখ: ${enToBnDigits(formatDateBN(fDate))} খ্রিঃ` : ''), false)}
         ${sections}
         <script>window.onload = function(){ window.print(); };<\/script>
-  <!-- v18 Mobile Bottom Navigation Bar (Desktop uses top pill bar) -->
-  <nav class="v18-bottom-nav no-print" aria-label="মূল নেভিগেশন">
-    <button type="button" class="v18-bnav-btn active" data-bnav="home" onclick="v18Nav('home')">
-      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-      <span>হোম</span>
-    </button>
-    <button type="button" class="v18-bnav-btn" data-bnav="list" onclick="v18Nav('list')">
-      <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-      <span>মামলা</span>
-    </button>
-    <button type="button" class="v18-bnav-btn" data-bnav="notices" onclick="v18Nav('notices')">
-      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-      <span>নোটিশ</span>
-    </button>
-    <button type="button" class="v18-bnav-btn" data-bnav="chamber" onclick="v18Nav('chamber')">
-      <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-      <span>চেম্বার</span>
-    </button>
-    <button type="button" class="v18-bnav-btn v18-bnav-add" data-bnav="add" onclick="v18Nav('add')">
-      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-      <span>যোগ</span>
-    </button>
-    <button type="button" class="v18-bnav-btn" data-bnav="more" onclick="toggleV18More(true)">
-      <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
-      <span>আরও</span>
-    </button>
-  </nav>
-
-  <div class="v18-more-sheet no-print" id="v18MoreSheet" onclick="if(event.target===this) toggleV18More(false)">
-    <div class="v18-more-panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong style="font-size:15px;color:#0f1f3d;">আরও অপশন</strong>
-        <button type="button" class="btn-outline btn-sm" onclick="toggleV18More(false)">বন্ধ করুন</button>
-      </div>
-      <div class="v18-more-grid">
-        <button type="button" class="v18-more-item" onclick="toggleV18More(false); v18Nav('tasks')">📌 ডেইলি কাজ / To-Do</button>
-        <button type="button" class="v18-more-item" onclick="toggleV18More(false); v18Nav('disposed')">🗂️ নিষ্পত্তি / আর্কাইভ</button>
-        <button type="button" class="v18-more-item" onclick="toggleV18More(false); v18Nav('scanner')">📷 AI ডায়েরি স্ক্যানার</button>
-        <button type="button" class="v18-more-item" onclick="toggleV18More(false); v18Nav('trash')">🗑️ রিসাইকেল বিন</button>
-        <button type="button" class="v18-more-item" onclick="toggleV18More(false); openSyncModal()">⚙️ সেটিংস ও ব্যাকআপ</button>
-        <button type="button" class="v18-more-item" onclick="toggleV18More(false); printFullDiaryPage()">🖨️ ডায়েরি পাতা PDF</button>
-      </div>
-    </div>
-  </div>
-
-</body></html>`);
+  </body></html>`);
       w.document.close();
     }
 
@@ -4295,5 +4338,50 @@
     window.addEventListener('DOMContentLoaded', () => setTimeout(v19EnhanceDateInputs, 80));
 
 </script>
+
+  <!-- v18 Mobile Bottom Navigation Bar (Desktop uses top pill bar) -->
+  <nav class="v18-bottom-nav no-print" aria-label="মূল নেভিগেশন">
+    <button type="button" class="v18-bnav-btn active" data-bnav="home" onclick="v18Nav('home')">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      <span>হোম</span>
+    </button>
+    <button type="button" class="v18-bnav-btn" data-bnav="list" onclick="v18Nav('list')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      <span>মামলা</span>
+    </button>
+    <button type="button" class="v18-bnav-btn" data-bnav="notices" onclick="v18Nav('notices')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      <span>নোটিশ</span>
+    </button>
+    <button type="button" class="v18-bnav-btn" data-bnav="chamber" onclick="v18Nav('chamber')">
+      <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>চেম্বার</span>
+    </button>
+    <button type="button" class="v18-bnav-btn v18-bnav-add" data-bnav="add" onclick="v18Nav('add')">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      <span>যোগ</span>
+    </button>
+    <button type="button" class="v18-bnav-btn" data-bnav="more" onclick="toggleV18More(true)">
+      <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
+      <span>আরও</span>
+    </button>
+  </nav>
+
+  <div class="v18-more-sheet no-print" id="v18MoreSheet" onclick="if(event.target===this) toggleV18More(false)">
+    <div class="v18-more-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:15px;color:#0f1f3d;">আরও অপশন</strong>
+        <button type="button" class="btn-outline btn-sm" onclick="toggleV18More(false)">বন্ধ করুন</button>
+      </div>
+      <div class="v18-more-grid">
+        <button type="button" class="v18-more-item" onclick="toggleV18More(false); v18Nav('tasks')">📌 ডেইলি কাজ / To-Do</button>
+        <button type="button" class="v18-more-item" onclick="toggleV18More(false); v18Nav('disposed')">🗂️ নিষ্পত্তি / আর্কাইভ</button>
+        <button type="button" class="v18-more-item" onclick="toggleV18More(false); v18Nav('scanner')">📷 AI ডায়েরি স্ক্যানার</button>
+        <button type="button" class="v18-more-item" onclick="toggleV18More(false); v18Nav('trash')">🗑️ রিসাইকেল বিন</button>
+        <button type="button" class="v18-more-item" onclick="toggleV18More(false); openSyncModal()">⚙️ সেটিংস ও ব্যাকআপ</button>
+        <button type="button" class="v18-more-item" onclick="toggleV18More(false); printFullDiaryPage()">🖨️ ডায়েরি পাতা PDF</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
