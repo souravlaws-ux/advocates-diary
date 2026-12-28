@@ -1,11 +1,11 @@
 {
-  "name": "Advocate's Diary - Gazipur",
-  "short_name": "Advocate Diary",
-  "description": "গাজীপুর আদালতের মামলা ও কজলিস্ট ব্যবস্থাপনা অ্যাপ - Sourav's Legal Consultancy",
+  "name": "অ্যাডভোকেট'স ডায়েরি",
+  "short_name": "অ্যাডভোকেট'স ডায়েরি",
+  "description": "স্মার্ট মামলা, কার্যতালিকা ও চেম্বার ডায়েরি - Sourav's Legal Consultancy",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#172554",
-  "theme_color": "#1e3a8a",
+  "background_color": "#0b1220",
+  "theme_color": "#0f1f3d",
   "orientation": "portrait-primary",
   "icons": [
     {
