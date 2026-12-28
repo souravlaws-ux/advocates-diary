@@ -2257,7 +2257,7 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       document.getElementById('formSection').classList.toggle('hidden', tab !== 'add');
-      document.getElementById('chamberSection').classList.toggle('hidden', tab !== 'chamber');
+      document.getElementById('chamberSection').classList.toggle('hidden', tab !== 'chamber' && tab !== 'notices');
       document.getElementById('importSection').classList.toggle('hidden', tab !== 'import');
       document.getElementById('trashSection').classList.toggle('hidden', tab !== 'trash');
       const taskSec = document.getElementById('tasksSection');
@@ -3530,6 +3530,21 @@
       if (pin) localStorage.setItem(PIN_KEY, pin);
       else localStorage.removeItem(PIN_KEY);
 
+      // v19.5: Auto-sync Header & Custom Holidays only (PIN stays strictly device-local for security!)
+      if (fbDb) {
+        const hdrSync = (typeof getHeaderPrefs === 'function') ? getHeaderPrefs() : null;
+        const holSync = (typeof getV19CustomHolidays === 'function') ? getV19CustomHolidays() : {};
+        fbDb.collection('gazipur_diary').doc('cases_doc').set({
+          headerPrefs: hdrSync,
+          customHolidays: holSync,
+          updatedAt: new Date().toISOString()
+        }, { merge: true }).then(() => {
+          if (typeof setSyncBadge === 'function') setSyncBadge('ok', 'সিঙ্ক চালু');
+        }).catch(() => {
+          if (typeof setSyncBadge === 'function') setSyncBadge('err', 'সিঙ্ক ব্যর্থ!');
+        });
+      }
+
       const fbRaw = document.getElementById('firebaseConfigInput').value.trim();
       if (fbRaw) {
         try {
@@ -3612,6 +3627,15 @@
               fbDb.collection('gazipur_diary').doc('cases_doc').set({
                 chamberItems, trashItems, dailyTasks, updatedAt: new Date().toISOString()
               }, { merge: true }).catch(() => setSyncBadge('err', 'সিঙ্ক ব্যর্থ!'));
+            }
+            // v19.5: Receive Header & Custom Holidays from cloud (PIN intentionally NOT synced — stays local per device!)
+            if (d.headerPrefs && typeof d.headerPrefs === 'object') {
+              localStorage.setItem(HEADER_PREFS_KEY, JSON.stringify(d.headerPrefs));
+              if (typeof applyHeaderPrefs === 'function') applyHeaderPrefs();
+            }
+            if (d.customHolidays && typeof d.customHolidays === 'object') {
+              const mergedHol = Object.assign({}, (typeof getV19CustomHolidays === 'function' ? getV19CustomHolidays() : {}), d.customHolidays);
+              localStorage.setItem('gazipur_diary_custom_holidays_v1', JSON.stringify(mergedHol));
             }
             renderCases();
             renderChamberItems();
@@ -4282,6 +4306,9 @@
       if (name.trim()) custom[iso] = name.trim();
       else delete custom[iso];
       localStorage.setItem(V19_CUSTOM_HOL_KEY, JSON.stringify(custom));
+      if (typeof fbDb !== 'undefined' && fbDb) {
+        fbDb.collection('gazipur_diary').doc('cases_doc').set({ customHolidays: custom, updatedAt: new Date().toISOString() }, { merge: true }).catch(() => {});
+      }
       v19RenderCal();
     }
     function v19RenderCal() {
