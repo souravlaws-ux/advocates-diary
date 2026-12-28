@@ -845,7 +845,16 @@
     }
     .v19-cal-pop.open { display: block; }
     .v19-cal-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-weight: 700; font-size: 13.5px; color: var(--v19-navy); }
-    .v19-cal-nav { border: 1px solid var(--v19-border); background: #f8fafc; border-radius: 7px; width: 28px; height: 28px; cursor: pointer; font-weight: 700; color: var(--v19-navy); }
+    .v19-cal-nav {
+      border: 1px solid var(--v19-border-strong) !important; background: #f8fafc !important;
+      border-radius: 8px !important; width: 34px !important; height: 34px !important;
+      padding: 0 !important; display: inline-flex !important; align-items: center !important;
+      justify-content: center !important; cursor: pointer !important; font-weight: 700 !important;
+      font-size: 13px !important; line-height: 1 !important; color: var(--v19-navy) !important;
+      flex-shrink: 0 !important;
+    }
+    .v19-cal-nav:active { background: #e2e8f0 !important; }
+    .v19-cal-day { min-height: 34px !important; padding: 6px 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; }
     .v19-cal-dow, .v19-cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
     .v19-cal-dow div { font-size: 11px; font-weight: 700; color: var(--v19-muted); padding: 4px 0; }
     .v19-cal-dow div.wk { color: #dc2626; }
@@ -4262,8 +4271,11 @@
       v19PopEl.className = 'v19-cal-pop no-print';
       v19PopEl.id = 'v19CalPop';
       document.body.appendChild(v19PopEl);
+      v19PopEl.addEventListener('click', e => { e.stopPropagation(); });
       document.addEventListener('click', e => {
-        if (!v19PopEl.contains(e.target) && !e.target.closest('.v19-date-btn')) v19PopEl.classList.remove('open');
+        if (v19PopEl && v19PopEl.classList.contains('open') && !e.target.closest('.v19-cal-pop') && !e.target.closest('.v19-date-btn')) {
+          v19PopEl.classList.remove('open');
+        }
       });
       return v19PopEl;
     }
@@ -4277,9 +4289,11 @@
       pop.classList.add('open');
       const r = anchorBtn.getBoundingClientRect();
       const popW = Math.min(292, window.innerWidth - 20);
-      let left = Math.max(10, Math.min(r.left, window.innerWidth - popW - 10));
+      let left = window.innerWidth <= 520
+        ? Math.max(10, Math.round((window.innerWidth - popW) / 2))
+        : Math.max(10, Math.min(r.left, window.innerWidth - popW - 10));
       let top = r.bottom + 6;
-      if (top + 330 > window.innerHeight) top = Math.max(10, r.top - 320);
+      if (top + 350 > window.innerHeight) top = Math.max(12, Math.round((window.innerHeight - 340) / 2));
       pop.style.left = left + 'px';
       pop.style.top = top + 'px';
     }
@@ -4317,7 +4331,7 @@
       const startOff = (first.getDay() + 1) % 7;
       const daysInM = new Date(v19CalY, v19CalM + 1, 0).getDate();
       const selISO = (v19ActiveInput && v19ActiveInput.value) || '';
-      let html = `<div class="v19-cal-hd"><button type="button" class="v19-cal-nav" onclick="v19ShiftCal(-1)">◀</button><span>${V19_BN_MONTHS[v19CalM]} ${v19Bn(v19CalY)}</span><button type="button" class="v19-cal-nav" onclick="v19ShiftCal(1)">▶</button></div><div class="v19-cal-dow"><div class="wk">শনি</div><div>রবি</div><div>সোম</div><div>মঙ্গল</div><div>বুধ</div><div>বৃহঃ</div><div class="wk">শুক্র</div></div><div class="v19-cal-days">`;
+      let html = `<div class="v19-cal-hd"><button type="button" class="v19-cal-nav" onclick="event.stopPropagation(); v19ShiftCal(-1)">◀</button><span>${V19_BN_MONTHS[v19CalM]} ${v19Bn(v19CalY)}</span><button type="button" class="v19-cal-nav" onclick="event.stopPropagation(); v19ShiftCal(1)">▶</button></div><div class="v19-cal-dow"><div class="wk">শনি</div><div>রবি</div><div>সোম</div><div>মঙ্গল</div><div>বুধ</div><div>বৃহঃ</div><div class="wk">শুক্র</div></div><div class="v19-cal-days">`;
       for (let i = 0; i < startOff; i++) html += `<div></div>`;
       for (let d = 1; d <= daysInM; d++) {
         const dt = new Date(v19CalY, v19CalM, d);
@@ -4326,12 +4340,12 @@
         const hol = getV19HolidayName(iso);
         const cls = ['v19-cal-day', isWknd ? 'wknd' : '', hol ? 'hol' : '', iso === selISO ? 'sel' : ''].filter(Boolean).join(' ');
         const tip = hol ? `${hol} (কাজ যোগ করা যাবে)` : (isWknd ? 'সাপ্তাহিক ছুটি (কাজ যোগ করা যাবে)' : '');
-        html += `<button type="button" class="${cls}" title="${tip}" onclick="v19PickDate('${iso}')">${v19Bn(d)}</button>`;
+        html += `<button type="button" class="${cls}" title="${tip}" onclick="event.stopPropagation(); v19PickDate('${iso}')">${v19Bn(d)}</button>`;
       }
       html += `</div>`;
       const holName = getV19HolidayName(selISO);
       if (holName) html += `<div class="v19-cal-info">সরকারি/বিশেষ ছুটি: ${holName} (তবুও কাজ যোগ করা সচল)</div>`;
-      html += `<div class="v19-cal-foot"><span>🔴 সরকারি · শুক্র/শনি ছুটি</span><button type="button" class="btn-outline btn-sm" style="padding:2px 7px; font-size:10.5px;" onclick="v19AddCustomHoliday()">+ ছুটি যোগ</button></div>`;
+      html += `<div class="v19-cal-foot"><span>🔴 সরকারি · শুক্র/শনি ছুটি</span><button type="button" class="btn-outline btn-sm" style="padding:2px 7px; font-size:10.5px;" onclick="event.stopPropagation(); v19AddCustomHoliday()">+ ছুটি যোগ</button></div>`;
       pop.innerHTML = html;
     }
     function v19EnhanceDateInputs() {
