@@ -907,35 +907,7 @@
     <button class="btn-primary" onclick="addDailyTask()">+ কাজ যোগ করুন</button>
     <div id="dailyTaskList" style="margin-top:14px;"></div>
   </div>
-<div class="grid-3" style="margin-bottom:10px; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
-      <div>
-        <label>মার্জিন: উপর / নিচ (ইঞ্চি)</label>
-        <div style="display:flex;gap:6px;">
-          <input type="number" step="0.1" id="petMarginTop" value="1.0" onchange="applyPetitionStyle()" />
-          <input type="number" step="0.1" id="petMarginBottom" value="0.75" onchange="applyPetitionStyle()" />
-        </div>
-      </div>
-      <div>
-        <label>মার্জিন: বাম / ডান (ইঞ্চি)</label>
-        <div style="display:flex;gap:6px;">
-          <input type="number" step="0.1" id="petMarginLeft" value="1.25" onchange="applyPetitionStyle()" />
-          <input type="number" step="0.1" id="petMarginRight" value="0.75" onchange="applyPetitionStyle()" />
-        </div>
-      </div>
-      <div>
-        <label>ফন্ট সাইজ (px) / লাইন স্পেসিং</label>
-        <div style="display:flex;gap:6px;">
-          <input type="number" id="petFontSize" value="15" onchange="applyPetitionStyle()" />
-          <input type="number" step="0.1" id="petLineHeight" value="1.5" onchange="applyPetitionStyle()" />
-        </div>
-      </div>
-    </div>
-    <textarea id="petEditor" rows="16" style="width:100%; font-family:inherit; padding:12px; border:1px solid #cbd5e1; border-radius:8px;"></textarea>
-    <div class="btn-row" style="margin-top:10px;">
-      <button class="btn-primary" onclick="printPetitionDoc()">🖨️ পিটিশন প্রিন্ট / PDF (প্যাড ছাড়া)</button>
-      <button class="btn-outline" onclick="navigator.clipboard.writeText(document.getElementById('petEditor').value).then(()=>alert('পিটিশন কপি হয়েছে!'))">কপি করুন</button>
-    </div>
-  </div>
+
 
   <!-- 9. AI Handwritten Diary Scanner Section (Gemini API) -->
   <div id="scannerSection" class="card hidden no-print">
@@ -1890,8 +1862,8 @@
       const activeNotices = chamberItems.filter(x => x.status !== 'সম্পন্ন' && x.status !== 'মামলায় রূপান্তরিত');
 
       document.getElementById('statTotal').innerText = runningCases.length;
-      document.getElementById('statToday').innerText = runningCases.filter(c => c.nextDate === today || c.putUpDate === today).length;
-      document.getElementById('statTomorrow').innerText = runningCases.filter(c => c.nextDate === tomorrow || c.putUpDate === tomorrow).length;
+      document.getElementById('statToday').innerText = runningCases.filter(c => appearsOnDate(c, today)).length;
+      document.getElementById('statTomorrow').innerText = runningCases.filter(c => appearsOnDate(c, tomorrow)).length;
       document.getElementById('statOverdue').innerText = overdueCases.length;
       document.getElementById('statNotices').innerText = activeNotices.length;
       document.getElementById('trashCount').innerText = trashItems.length;
@@ -2979,10 +2951,19 @@
       if (!el) return;
       const targetDate = (document.getElementById('filterDate') && document.getElementById('filterDate').value) || getTodayISO();
       const todays = dailyTasks.filter(t => t.date === targetDate && !t.done);
-      if (!todays.length) { el.classList.add('hidden'); return; }
+      const dayCh = chamberItems.filter(it => it.date === targetDate || it.deadlineDate === targetDate);
+      if (!todays.length && !dayCh.length) { el.classList.add('hidden'); return; }
       el.classList.remove('hidden');
-      el.innerHTML = `<strong style="color:#92400e;">📌 ${formatDateBN(targetDate)} তারিখের জরুরি কাজ / To-Do নোট (মামলার তালিকার বাইরে):</strong>` +
-        todays.map((t, i) => `<div style="font-size:13px;margin-top:4px;display:flex;align-items:center;gap:6px;"><input type="checkbox" onchange="toggleDailyTask('${t.id}')" style="width:auto;" /><span>${i + 1}. <strong>${t.type}</strong> — ${t.text}</span></div>`).join('');
+      let out = '';
+      if (dayCh.length) {
+        out += `<strong style="color:#1e3a8a;display:block;margin-bottom:4px;">📁 ${formatDateBN(targetDate)} তারিখের চেম্বার ওয়ার্ক / নোটিশ:</strong>` +
+          dayCh.map((it, i) => `<div style="font-size:12.5px;margin:3px 0;color:#1e293b;">${i + 1}. <strong>${it.type}</strong>${it.client ? ' — ' + it.client : ''}${it.subject ? ' (' + it.subject + ')' : ''} <span class="badge badge-running" style="font-size:10.5px;">${it.status || 'চলমান'}</span></div>`).join('');
+      }
+      if (todays.length) {
+        out += `<strong style="color:#92400e;display:block;margin-top:${dayCh.length ? '8px' : '0'};">📌 ${formatDateBN(targetDate)} তারিখের To-Do কাজ / নোট:</strong>` +
+          todays.map((t, i) => `<div style="font-size:13px;margin-top:4px;display:flex;align-items:center;gap:6px;"><input type="checkbox" onchange="toggleDailyTask('${t.id}')" style="width:auto;" /><span>${i + 1}. <strong>${t.type}</strong> — ${t.text}</span></div>`).join('');
+      }
+      el.innerHTML = out;
     }
 
     // === 9. AI Handwritten Diary Scanner (Smart Match & Update) ===
@@ -3202,42 +3183,91 @@
           const dow = d.getDay();
           const cCount = cases.filter(c => !isClosedStatus(c.caseStatus) && appearsOnDate(c, iso)).length;
           const tCount = dailyTasks.filter(t => t.date === iso && !t.done).length;
+          const chCount = chamberItems.filter(it => it.date === iso || it.deadlineDate === iso).length;
           const isToday = i === 0;
           const isFri = dow === 5;
           cells.push(`<button type="button" onclick="openDateFromWeekly('${iso}')" style="text-align:center;padding:8px 6px;border-radius:8px;border:1px solid ${isToday ? '#1d4ed8' : (isFri ? '#fca5a5' : '#cbd5e1')};background:${isToday ? '#eff6ff' : (isFri ? '#fef2f2' : '#f8fafc')};cursor:pointer;">
             <div style="font-size:11px;font-weight:700;color:${isFri ? '#b91c1c' : '#334155'};">${isToday ? 'আজ' : bnDays[dow]}</div>
             <div style="font-size:12px;font-weight:600;color:#0f172a;margin:2px 0;">${enToBnDigits(String(d.getDate()).padStart(2,'0'))}/${enToBnDigits(String(d.getMonth()+1).padStart(2,'0'))}</div>
             <div style="font-size:11px;color:#0f766e;font-weight:700;">${cCount ? enToBnDigits(cCount) + ' মামলা' : '—'}</div>
+            ${chCount ? `<div style="font-size:10.5px;color:#1d4ed8;font-weight:600;">${enToBnDigits(chCount)} চেম্বার</div>` : ''}
             ${tCount ? `<div style="font-size:10.5px;color:#b45309;font-weight:600;">${enToBnDigits(tCount)} কাজ</div>` : ''}
           </button>`);
         }
         strip.innerHTML = cells.join('');
       }
 
-      // 2) Today's cases (+ put-up for today)
+      // 2) Today's unified 4-section view: 1. ধার্য মামলা -> 2. পুট-আপ -> 3. চেম্বার/নোটিশ -> 4. To-Do কাজ
       const tcEl = document.getElementById('homeTodayCases');
       if (tcEl) {
-        const todays = cases.filter(c => !isClosedStatus(c.caseStatus) && appearsOnDate(c, today));
-        if (!todays.length) {
-          tcEl.innerHTML = '<p style="font-size:13px;color:#64748b;margin:4px 0;">আজকের তারিখে কোনো মামলা বা পুট-আপ নেই।</p>';
-        } else {
-          tcEl.innerHTML = todays.map(c => `
-            <div style="border:1px solid #e2e8f0;border-radius:8px;padding:9px 10px;margin-bottom:8px;background:#f8fafc;">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
-                <div>
-                  <strong style="font-size:13.5px;color:#0f172a;">${c.caseNo || 'নম্বর নেই'}</strong>
-                  ${getDateContextBadge(c, today) || (c.putUpDate === today ? `<span class="badge badge-putup" style="margin-left:4px;">📌 পুট-আপ</span>` : '')}
-                  <div style="font-size:12px;color:#475569;margin-top:2px;">${c.courtName || '—'} | স্টেজ: <strong>${c.nextStage || c.currentStage || '—'}</strong></div>
-                  <div style="font-size:12px;color:#334155;">${c.plaintiff || '—'} <strong>বনাম</strong> ${c.defendant || '—'} ${c.mySide ? `<span class="badge badge-side">${c.mySide}</span>` : ''}</div>
-                </div>
-                <div style="display:flex;gap:4px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;">
-                  <button class="btn-teal btn-sm" onclick="openQuickUpdate('${c.id}')">তারিখ আপডেট</button>
-                  <button class="btn-amber btn-sm" onclick="openHistory('${c.id}')">হিস্ট্রি</button>
-                  <button class="btn-green btn-sm" onclick="openMsgModal('${c.id}')">মেসেজ</button>
-                </div>
+        const todaysAll = cases.filter(c => !isClosedStatus(c.caseStatus) && appearsOnDate(c, today));
+        const isTodayPutUp = c => {
+          if (c.nextDate === today) return false;
+          if (c.putUpDate === today) return true;
+          return Array.isArray(c.history) && c.history.some(h => h && h.date === today && String(h.stage || '').includes('পুট-আপ'));
+        };
+        const todayRegular = todaysAll.filter(c => !isTodayPutUp(c));
+        const todayPutUps = todaysAll.filter(c => isTodayPutUp(c));
+        const todayCh = chamberItems.filter(it => it.date === today || it.deadlineDate === today);
+        const todayTodo = dailyTasks.filter(t => t.date === today);
+
+        const renderCaseMini = (c, bg, bd) => `
+          <div style="border:1px solid ${bd};border-radius:8px;padding:9px 10px;margin-bottom:6px;background:${bg};">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+              <div>
+                <strong style="font-size:13.5px;color:#0f172a;">${c.caseNo || 'নম্বর নেই'}</strong>
+                ${getDateContextBadge(c, today) || (c.putUpDate === today ? `<span class="badge badge-putup" style="margin-left:4px;">📌 পুট-আপ</span>` : '')}
+                <div style="font-size:12px;color:#475569;margin-top:2px;">${c.courtName || '—'} | স্টেজ: <strong>${c.nextStage || c.currentStage || '—'}</strong></div>
+                <div style="font-size:12px;color:#334155;">${c.plaintiff || '—'} <strong>বনাম</strong> ${c.defendant || '—'} ${c.mySide ? `<span class="badge badge-side">${c.mySide}</span>` : ''}</div>
+              </div>
+              <div style="display:flex;gap:4px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;">
+                <button class="btn-teal btn-sm" onclick="openQuickUpdate('${c.id}')">তারিখ আপডেট</button>
+                <button class="btn-amber btn-sm" onclick="openHistory('${c.id}')">হিস্ট্রি</button>
+                <button class="btn-green btn-sm" onclick="openMsgModal('${c.id}')">মেসেজ</button>
               </div>
             </div>
-          `).join('');
+          </div>`;
+
+        if (!todayRegular.length && !todayPutUps.length && !todayCh.length && !todayTodo.length) {
+          tcEl.innerHTML = '<p style="font-size:13px;color:#64748b;margin:4px 0;">আজকের তারিখে কোনো মামলা, পুট-আপ, চেম্বার ওয়ার্ক বা To-Do কাজ নেই।</p>';
+        } else {
+          let tcHtml = '';
+          // 1. ধার্য মামলা
+          tcHtml += `<div style="margin-bottom:10px;"><strong style="font-size:13px;color:#0f172a;display:block;margin-bottom:5px;">⚖️ ১. আজকের ধার্য মামলা (${enToBnDigits(todayRegular.length)})</strong>`;
+          tcHtml += todayRegular.length ? todayRegular.map(c => renderCaseMini(c, '#f8fafc', '#e2e8f0')).join('') : '<div style="font-size:12px;color:#94a3b8;padding:2px 4px;">আজ কোনো নিয়মিত ধার্য মামলা নেই।</div>';
+          tcHtml += `</div>`;
+
+          // 2. পুট-আপ মামলা
+          tcHtml += `<div style="margin-bottom:10px;padding-top:8px;border-top:1px dashed #cbd5e1;"><strong style="font-size:13px;color:#b45309;display:block;margin-bottom:5px;">📌 ২. আজকের পুট-আপ মামলা (${enToBnDigits(todayPutUps.length)})</strong>`;
+          tcHtml += todayPutUps.length ? todayPutUps.map(c => renderCaseMini(c, '#fffbeb', '#fde68a')).join('') : '<div style="font-size:12px;color:#94a3b8;padding:2px 4px;">আজ কোনো পুট-আপ মামলা নেই।</div>';
+          tcHtml += `</div>`;
+
+          // 3. চেম্বার ওয়ার্ক ও নোটিশ
+          tcHtml += `<div style="margin-bottom:10px;padding-top:8px;border-top:1px dashed #cbd5e1;"><strong style="font-size:13px;color:#1e3a8a;display:block;margin-bottom:5px;">📁 ৩. আজকের চেম্বার ওয়ার্ক ও নোটিশ (${enToBnDigits(todayCh.length)})</strong>`;
+          tcHtml += todayCh.length ? todayCh.map(it => {
+            const isNot = String(it.type || '').includes('নোটিশ');
+            return `<div style="border:1px solid #bfdbfe;border-radius:8px;padding:8px 10px;margin-bottom:6px;background:#eff6ff;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <strong style="font-size:13px;color:#1e3a8a;">${it.type}</strong>
+                ${it.client ? `<span style="font-size:12.5px;color:#0f172a;"> — ${it.client}</span>` : ''}
+                ${it.subject ? `<div style="font-size:12px;color:#334155;">${it.subject}</div>` : ''}
+                <span class="badge badge-running" style="font-size:10.5px;margin-top:2px;">${it.status || 'চলমান'}</span>
+              </div>
+              <button class="btn-outline btn-sm" style="background:#fff;flex-shrink:0;" onclick="switchTab('${isNot ? 'notices' : 'chamber'}', findTabBtn('${isNot ? 'notices' : 'chamber'}'))">খুলুন</button>
+            </div>`;
+          }).join('') : '<div style="font-size:12px;color:#94a3b8;padding:2px 4px;">আজ কোনো চেম্বার ওয়ার্ক বা নোটিশ নেই।</div>';
+          tcHtml += `</div>`;
+
+          // 4. আজকের To-Do কাজ
+          tcHtml += `<div style="padding-top:8px;border-top:1px dashed #cbd5e1;"><strong style="font-size:13px;color:#0f766e;display:block;margin-bottom:5px;">✅ ৪. আজকের To-Do কাজ / নোট (${enToBnDigits(todayTodo.length)})</strong>`;
+          tcHtml += todayTodo.length ? todayTodo.map(t => `
+            <div style="display:flex;align-items:center;gap:8px;padding:5px 8px;margin-bottom:4px;border:1px solid #99f6e4;border-radius:7px;background:#f0fdfa;">
+              <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleDailyTask('${t.id}'); renderHomeDashboard();" style="width:auto;" />
+              <span style="font-size:12.5px;${t.done ? 'text-decoration:line-through;color:#94a3b8;' : 'color:#0f172a;'}"><strong>${t.type}:</strong> ${t.text}</span>
+            </div>`).join('') : '<div style="font-size:12px;color:#94a3b8;padding:2px 4px;">আজ কোনো To-Do কাজ নেই।</div>';
+          tcHtml += `</div>`;
+
+          tcEl.innerHTML = tcHtml;
         }
       }
 
