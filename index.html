@@ -315,13 +315,13 @@
     </div>
 
     <div class="tabs no-print">
-      <button class="tab-btn active" onclick="switchTab('list', this)">চলমান মামলা</button>
+      <button class="tab-btn active" onclick="switchTab('home', this)">🏠 আজকের ড্যাশবোর্ড</button>
+      <button class="tab-btn" onclick="switchTab('list', this)">চলমান মামলা</button>
       <button class="tab-btn" onclick="switchTab('notices', this)">লিগ্যাল নোটিশ</button>
       <button class="tab-btn" onclick="switchTab('chamber', this)">চেম্বার ওয়ার্ক</button>
       <button class="tab-btn" onclick="switchTab('tasks', this)">ডেইলি কাজ / নোট</button>
       <button class="tab-btn" onclick="switchTab('disposed', this)">নিষ্পত্তি / আর্কাইভ</button>
       <button class="tab-btn" onclick="switchTab('add', this)">+ নতুন মামলা যোগ</button>
-      <button class="tab-btn" onclick="switchTab('petitions', this)">📝 পিটিশন ও হাজিরা</button>
       <button class="tab-btn" onclick="switchTab('scanner', this)">📷 AI স্ক্যানার</button>
       <button class="tab-btn" onclick="switchTab('trash', this)">রিসাইকেল বিন (<span id="trashCount">0</span>)</button>
     </div>
@@ -333,6 +333,74 @@
       <div class="stat-box warn" onclick="quickFilterOverdue()"><div class="num" id="statOverdue">0</div><div class="lbl">তারিখ আপডেট বাকি</div></div>
       <div class="stat-box done" onclick="switchTab('chamber', findTabBtn('chamber'))"><div class="num" id="statNotices">0</div><div class="lbl">চলমান নোটিশ / কাজ</div></div>
     </div>
+
+
+    <!-- Home Dashboard (Today's Cause List + To-Do + Weekly Strip + Overdue Quick Update) -->
+    <div id="homeDashboardSection" class="no-print">
+      <div class="card" style="padding:14px 16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2 style="margin:0; font-size:15.5px;">📅 আগামী ৭ দিনের সংক্ষিপ্ত চিত্র (সাপ্তাহিক ভিউ)</h2>
+          <button class="btn-outline btn-sm" onclick="switchTab('list', findTabBtn('list'))">সব মামলা ও ফিল্টার →</button>
+        </div>
+        <div id="weeklyStrip" style="display:grid; grid-template-columns:repeat(7, minmax(84px, 1fr)); gap:6px; overflow-x:auto; padding-bottom:4px;"></div>
+      </div>
+
+      <div class="grid-2" style="gap:12px; align-items:start;">
+        <div class="card" style="padding:14px 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+            <h2 style="margin:0; font-size:15.5px;">⚖️ আজকের কার্যতালিকা (<span id="homeTodayDateLabel"></span>)</h2>
+            <button class="btn-primary btn-sm" onclick="printQuickCauseList('today')">PDF / প্রিন্ট</button>
+          </div>
+          <div id="homeTodayCases"></div>
+        </div>
+
+        <div class="card" style="padding:14px 16px; border-top:3px solid #d97706;">
+          <h2 style="margin:0 0 8px; font-size:15.5px;">📌 আজকের To-Do কাজ / নোট (মামলার বাইরে)</h2>
+          <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
+            <select id="homeTaskType" style="width:auto; min-width:120px; padding:6px 8px; font-size:12.5px;">
+              <option value="মামলা খোঁজা">মামলা খোঁজা</option>
+              <option value="তদবীর নেওয়া">তদবীর নেওয়া</option>
+              <option value="নকলের পিটিশন">নকলের পিটিশন</option>
+              <option value="লিগ্যাল নোটিশ পাঠানো">লিগ্যাল নোটিশ</option>
+              <option value="পুট-আপ দেওয়া">পুট-আপ</option>
+              <option value="মক্কেল মিটিং">মক্কেল মিটিং</option>
+              <option value="অন্যান্য">অন্যান্য</option>
+            </select>
+            <input type="text" id="homeTaskText" placeholder="যেমন: দায়রা ৫৫৭/২৩ নকল তোলা..." style="flex:1; min-width:140px; padding:6px 8px; font-size:12.5px;" />
+            <button class="btn-amber btn-sm" onclick="addHomeQuickTask()">+ যোগ</button>
+          </div>
+          <div id="homeTodayTasks"></div>
+        </div>
+      </div>
+
+      <div id="homeOverdueCard" class="card hidden" style="padding:14px 16px; margin-top:12px; border-left:4px solid #dc2626; background:#fef2f2;">
+        <h2 style="margin:0 0 8px; font-size:15px; color:#991b1b;">⚠️ তারিখ আপডেট বাকি (চলমান মামলা)</h2>
+        <div id="homeOverdueList"></div>
+      </div>
+    </div>
+
+    <datalist id="stageSuggestionsList">
+      <option value="SR"></option>
+      <option value="AD"></option>
+      <option value="PH"></option>
+      <option value="P.H"></option>
+      <option value="Charge"></option>
+      <option value="Charge Hearing"></option>
+      <option value="Argument"></option>
+      <option value="Judgement"></option>
+      <option value="WS"></option>
+      <option value="LCR"></option>
+      <option value="LCR/SR"></option>
+      <option value="সাক্ষী"></option>
+      <option value="হাজিরা"></option>
+      <option value="সময়"></option>
+      <option value="জবাব দাখিল"></option>
+      <option value="শুনানি"></option>
+      <option value="আদেশ"></option>
+      <option value="আপোষ/মীমাংসা"></option>
+      <option value="দখল হস্তান্তর"></option>
+      <option value="পুট-আপ"></option>
+    </datalist>
 
     <!-- Add/Edit Case Form -->
     <div id="formSection" class="card hidden no-print">
@@ -469,11 +537,11 @@
       <div class="grid-4" style="margin-top:10px;">
         <div>
           <label>বর্তমান স্টেজ</label>
-          <input type="text" id="currentStage" placeholder="যেমন: জবাব / চার্জ / সাক্ষ্য" />
+          <input type="text" id="currentStage" list="stageSuggestionsList" placeholder="যেমন: জবাব / চার্জ / সাক্ষ্য" />
         </div>
         <div>
           <label>পরবর্তী স্টেজ</label>
-          <input type="text" id="nextStage" placeholder="যেমন: জেরা / শুনানি / আদেশ" />
+          <input type="text" id="nextStage" list="stageSuggestionsList" placeholder="যেমন: জেরা / শুনানি / আদেশ" />
         </div>
         <div>
           <label>প্রস্তুতি / অ্যালার্ট ট্যাগ (ঐচ্ছিক)</label>
@@ -551,7 +619,7 @@
 
     <!-- Chamber / Legal Notices / Affidavit Section -->
     <div id="chamberSection" class="card hidden no-print">
-      <h2>নোটিশ ও চেম্বার কাজ (এনআই অ্যাক্ট, সাধারণ নোটিশ, এফিডেভিট, দলিল)</h2>
+      <h2 id="chamberSectionTitle">লিগ্যাল নোটিশ</h2>
       <div class="grid-4">
         <div>
           <label>কাজের ধরন</label>
@@ -571,22 +639,22 @@
           <label>ফোন নম্বর (ঐচ্ছিক)</label>
           <input type="tel" id="chPhone" placeholder="017XXXXXXXX" />
         </div>
-        <div>
-          <label>প্রাপক / কার বরাবরে (প্রযোজ্য হলে)</label>
+        <div id="chRecipientWrap">
+          <label id="chRecipientLabel">প্রাপক / কার বরাবরে (প্রযোজ্য হলে)</label>
           <input type="text" id="chRecipient" placeholder="নোটিশের ক্ষেত্রে প্রাপকের নাম" />
         </div>
       </div>
       <div class="grid-4" style="margin-top:10px;">
         <div>
           <label>প্রেরণ / কাজের তারিখ</label>
-          <input type="date" id="chDate" onchange="updateChamberDeadlinePreview()" />
+          <input type="date" id="chDate" onchange="updateChamberDeadlinePreview()" /><div id="chDate_bn" style="font-size:11px;color:#0f766e;font-weight:600;margin-top:2px;"></div>
         </div>
-        <div>
+        <div id="chNoticeDaysWrap">
           <label>নোটিশের মেয়াদ (দিন — খালি রাখলে নোটিশ কাউন্টডাউন থাকবে না)</label>
           <input type="number" id="chNoticeDays" value="30" min="0" placeholder="যেমন: 30, 15, 7" oninput="updateChamberDeadlinePreview()" />
           <div class="preview-tag" id="chDeadlinePreview"></div>
         </div>
-        <div>
+        <div id="chTrackWrap">
           <label>ডাক / কুরিয়ার রশিদ নং (ঐচ্ছিক)</label>
           <input type="text" id="chTrackNo" placeholder="যেমন: রেজিঃ ডাক নং- ..." />
         </div>
@@ -681,12 +749,12 @@
     </div>
 
     <!-- Filter & PDF Controls -->
-    <div id="filterSection" class="card no-print">
+    <div id="filterSection" class="card hidden no-print">
       <h2>ফিল্টার, কার্যতালিকা ও প্রিন্ট / PDF রিপোর্ট</h2>
       <div class="grid-4">
         <div>
           <label>নির্দিষ্ট তারিখ (Next Date)</label>
-          <input type="date" id="filterDate" oninput="renderCases()" />
+          <input type="date" id="filterDate" oninput="renderCases()" /><div id="filterDate_bn" style="font-size:11px;color:#0f766e;font-weight:600;margin-top:2px;"></div>
         </div>
         <div>
           <label>নির্দিষ্ট আদালত</label>
@@ -728,7 +796,7 @@
     </div>
 
     <!-- List / Printable Report -->
-    <div id="mainListCard" class="card">
+    <div id="mainListCard" class="card hidden">
       <div class="print-header" id="mainPrintHeader"></div>
       <div id="todayTasksBanner" class="task-box hidden"></div>
       <div class="plain-sheet-title" id="plainSheetTitle"></div>
@@ -770,11 +838,11 @@
       <div class="grid-2">
         <div>
           <label>নতুন পরবর্তী তারিখ (Next Date)</label>
-          <input type="date" id="updNextDate" />
+          <input type="date" id="updNextDate" onchange="checkHolidayAlert(this.value, 'updDateWarn')" /><div id="updDateWarn" style="font-size:11.5px;color:#b45309;font-weight:600;margin-top:2px;"></div>
         </div>
         <div>
           <label>নতুন পরবর্তী স্টেজ (Next Stage)</label>
-          <input type="text" id="updNextStage" placeholder="যেমন: জেরা / শুনানি / আদেশ" />
+          <input type="text" id="updNextStage" list="stageSuggestionsList" placeholder="যেমন: জেরা / শুনানি / আদেশ" />
         </div>
       </div>
       <div style="margin-top:10px;">
@@ -797,7 +865,7 @@
       <input type="hidden" id="puCaseId" />
       <div>
         <label>পুট-আপ / শুনানির তারিখ</label>
-        <input type="date" id="puDate" />
+        <input type="date" id="puDate" /><div id="puDate_bn" style="font-size:11px;color:#0f766e;font-weight:600;margin-top:2px;"></div>
       </div>
       <div style="margin-top:10px;">
         <label>পুট-আপের সংক্ষিপ্ত নোট</label>
@@ -816,16 +884,18 @@
     <div class="grid-3" style="margin-bottom:10px;">
       <div>
         <label>তারিখ</label>
-        <input type="date" id="taskDate" />
+        <input type="date" id="taskDate" /><div id="taskDate_bn" style="font-size:11px;color:#0f766e;font-weight:600;margin-top:2px;"></div>
       </div>
       <div>
         <label>কাজের ধরন</label>
         <select id="taskType">
+          <option value="মামলা খোঁজা">মামলা খোঁজা</option>
+          <option value="তদবীর নেওয়া">তদবীর নেওয়া</option>
+          <option value="নকলের পিটিশন">নকলের পিটিশন / দরখাস্ত</option>
           <option value="লিগ্যাল নোটিশ পাঠানো">লিগ্যাল নোটিশ পাঠানো</option>
-          <option value="নকলের দরখাস্ত">নকলের দরখাস্ত</option>
           <option value="পুট-আপ দেওয়া">পুট-আপ দেওয়া</option>
           <option value="মক্কেল মিটিং">মক্কেল মিটিং</option>
-          <option value="অন্যান্য">অন্যান্য</option>
+          <option value="অন্যান্য">অন্যান্য কাজ</option>
         </select>
       </div>
       <div>
@@ -836,41 +906,7 @@
     <button class="btn-primary" onclick="addDailyTask()">+ কাজ যোগ করুন</button>
     <div id="dailyTaskList" style="margin-top:14px;"></div>
   </div>
-
-  
-  <!-- Petition & Hazira Generator (with A4/Legal + Live Margin/Font/Line-Height controls) -->
-  <div id="petitionsSection" class="card hidden no-print">
-    <h2>📝 ওয়ান-ক্লিক পিটিশন ও হাজিরা জেনারেটর</h2>
-    <div class="grid-3" style="margin-bottom:10px;">
-      <div>
-        <label>মামলা নির্বাচন করুন</label>
-        <select id="petCaseSelect" onchange="fillPetitionPreview()"></select>
-      </div>
-      <div>
-        <label>টেমপ্লেট ধরন</label>
-        <select id="petTemplateType" onchange="fillPetitionPreview()">
-          <option value="hazira">হাজিরা প্রদান (বাদী / আসামী / ১ম / ২য় পক্ষ)</option>
-          <option value="process_fee">প্রসেস ফি দাখিল (১৫/- টাকা)</option>
-          <option value="time">সময়ের আবেদন (সাধারণ / শুনানি)</option>
-          <option value="time_ws">লিখিত জবাব দাখিলের সময়ের আবেদন</option>
-          <option value="bail">স্বেচ্ছায় আত্মসমর্পণ ও জামিন / ওয়ারেন্ট রিকল</option>
-          <option value="bail_confirm">জামিন স্থায়ীকরণ ও বর্ধিতকরণ</option>
-          <option value="putup">পুট-আপ / নথি উপস্থাপন</option>
-          <option value="recall_compromise">আপোষ মীমাংসায় মামলা প্রত্যাহার ও রিকল</option>
-          <option value="discharge">অব্যাহতি (ফৌঃ কাঃ ২৪১(এ) ধারা)</option>
-          <option value="exparte">একতরফা উত্তোলন ও জবাব গ্রহণ</option>
-          <option value="misc">বিবিধ / দখল হস্তান্তর আবেদন (তফসিলসহ)</option>
-        </select>
-      </div>
-      <div>
-        <label>পেজ সাইজ</label>
-        <select id="petPageSize" onchange="applyPetitionStyle()">
-          <option value="A4">A4</option>
-          <option value="legal">Legal (কোর্ট স্ট্যাম্প/ডিমাই)</option>
-        </select>
-      </div>
-    </div>
-    <div class="grid-3" style="margin-bottom:10px; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+<div class="grid-3" style="margin-bottom:10px; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
       <div>
         <label>মার্জিন: উপর / নিচ (ইঞ্চি)</label>
         <div style="display:flex;gap:6px;">
@@ -1520,13 +1556,13 @@
       const scanSec = document.getElementById('scannerSection');
       if (taskSec) taskSec.classList.toggle('hidden', tab !== 'tasks');
       if (scanSec) scanSec.classList.toggle('hidden', tab !== 'scanner');
-      const petSec = document.getElementById('petitionsSection');
-      if (petSec) petSec.classList.toggle('hidden', tab !== 'petitions');
-      if (tab === 'petitions') populatePetitionSelector();
+      const homeSec = document.getElementById('homeDashboardSection');
+      if (homeSec) homeSec.classList.toggle('hidden', tab !== 'home');
+      if (tab === 'home' && typeof renderHomeDashboard === 'function') renderHomeDashboard();
       if (tab === 'tasks') renderDailyTasks();
       if (tab === 'scanner') { const k = document.getElementById('aiApiKey'); if (k) k.value = localStorage.getItem('gazipur_diary_gemini_key') || ''; }
-      if (tab === 'notices') { chamberFilterMode = 'notices'; tab = 'chamber'; renderChamberItems(); }
-      else if (tab === 'chamber') { chamberFilterMode = 'chamber'; renderChamberItems(); }
+      if (tab === 'notices') { chamberFilterMode = 'notices'; tab = 'chamber'; updateChamberTabUI(); renderChamberItems(); }
+      else if (tab === 'chamber') { chamberFilterMode = 'chamber'; updateChamberTabUI(); renderChamberItems(); }
       const showList = (tab === 'list' || tab === 'disposed' || tab === 'overdue');
       document.getElementById('filterSection').classList.toggle('hidden', !showList);
       document.getElementById('mainListCard').classList.toggle('hidden', !showList);
@@ -1748,7 +1784,7 @@
       `).join('');
     }
 
-    // 4-step Smart Sorting: Pinned -> Upcoming (soonest first) -> Overdue (most recent overdue first) -> Blank
+    // 4-step Smart Sorting: Pinned -> Upcoming (soonest first) -> Overdue (oldest overdue first) -> Blank
     function getFilteredCases() {
       const today = getTodayISO();
       const fDate = document.getElementById('filterDate').value;
@@ -1770,8 +1806,10 @@
         if (fCourt && c.courtName !== fCourt) return false;
         if (fThana && !(c.policeStation || '').toLowerCase().includes(fThana) && !(c.caseNo || '').toLowerCase().includes(fThana)) return false;
         if (fSearch) {
-          const hay = `${c.caseNo} ${c.caseType || ''} ${c.caseSection || ''} ${c.policeStation || ''} ${c.plaintiff} ${c.defendant} ${c.clientName || ''} ${c.clientPhone || ''} ${c.courtName} ${c.oppLawyer || ''} ${c.prepTag || ''} ${c.caseRef || ''} ${c.putUpNote || ''}`.toLowerCase();
-          if (!hay.includes(fSearch)) return false;
+          const normDig = s => String(s || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).toLowerCase();
+          const qNorm = normDig(fSearch);
+          const hay = normDig(`${c.caseNo} ${c.caseType || ''} ${c.caseSection || ''} ${c.policeStation || ''} ${c.plaintiff} ${c.defendant} ${c.clientName || ''} ${c.clientPhone || ''} ${c.courtName} ${c.oppLawyer || ''} ${c.prepTag || ''} ${c.caseRef || ''} ${c.putUpNote || ''}`);
+          if (!hay.includes(qNorm)) return false;
         }
         return true;
       }).sort((a, b) => {
@@ -1785,7 +1823,7 @@
         if (aRank === 1) {
           return a.nextDate.localeCompare(b.nextDate); // upcoming soonest first
         } else if (aRank === 2) {
-          return b.nextDate.localeCompare(a.nextDate); // overdue newest first
+          return a.nextDate.localeCompare(b.nextDate); // overdue oldest first (e.g. 24/12 before 28/12)
         }
         return (a.caseNo || '').localeCompare(b.caseNo || '');
       });
@@ -1913,9 +1951,8 @@
           ${c.prepTag ? `<div class="m-card-row"><span class="badge badge-tag">${c.prepTag}</span></div>` : ''}
           <div class="m-card-actions">
             ${c.clientPhone ? `<a class="phone-link" style="margin:0;" href="tel:${c.clientPhone}">📞 কল</a>` : ''}
-            <button class="btn-teal btn-sm" onclick="openQuickUpdate('${c.id}')">তারিখ</button>
+            <button class="${isOverdue ? 'btn-danger' : 'btn-teal'} btn-sm" onclick="openQuickUpdate('${c.id}')">${isOverdue ? '⚠️ তারিখ আপডেট' : 'তারিখ'}</button>
             <button class="btn-green btn-sm" onclick="openMsgModal('${c.id}')">মেসেজ</button>
-            <button class="btn-primary btn-sm" onclick="openPetitionForCase('${c.id}')">পিটিশন</button>
             <details class="m-more-menu">
               <summary>⋮ আরও</summary>
               <div class="m-more-drop">
@@ -2242,11 +2279,18 @@
 
     function renderChamberItems() {
       const tb = document.getElementById('chamberTableBody');
-      if (!chamberItems.length) {
-        tb.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:16px; color:#64748b;">এখনও কোনো নোটিশ বা চেম্বার কাজ যোগ করা হয়নি।</td></tr>';
+      const filtered = chamberItems.filter(it => {
+        const isNot = String(it.type || '').includes('নোটিশ');
+        if (chamberFilterMode === 'notices') return isNot;
+        if (chamberFilterMode === 'chamber') return !isNot;
+        return true;
+      });
+      if (!filtered.length) {
+        const msg = chamberFilterMode === 'notices' ? 'এখনও কোনো লিগ্যাল নোটিশ যোগ করা হয়নি।' : 'এখনও কোনো চেম্বার ওয়ার্ক যোগ করা হয়নি।';
+        tb.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:16px; color:#64748b;">${msg}</td></tr>`;
         return;
       }
-      tb.innerHTML = chamberItems.map((it, i) => {
+      tb.innerHTML = filtered.map((it, i) => {
         let dlBadge = '—';
         if (it.deadlineDate) {
           const diff = daysDiffFromToday(it.deadlineDate);
@@ -2642,6 +2686,7 @@
           cases,
           chamberItems,
           trashItems,
+          dailyTasks,
           updatedAt: new Date().toISOString()
         }).catch(() => {});
       }
@@ -2765,6 +2810,12 @@
               trashItems = d.trashItems;
               localStorage.setItem(TRASH_KEY, JSON.stringify(trashItems));
             }
+            if (Array.isArray(d.dailyTasks)) {
+              dailyTasks = d.dailyTasks;
+              localStorage.setItem(DAILY_TASKS_KEY, JSON.stringify(dailyTasks));
+              if (typeof renderDailyTasks === 'function') renderDailyTasks();
+              if (typeof renderTodayTasksBanner === 'function') renderTodayTasksBanner();
+            }
             renderCases();
             renderChamberItems();
             renderTrash();
@@ -2843,6 +2894,9 @@
     // === 10. Daily Tasks Functions ===
     function saveDailyTasks() {
       localStorage.setItem(DAILY_TASKS_KEY, JSON.stringify(dailyTasks));
+      if (fbDb) {
+        fbDb.collection('gazipur_diary').doc('cases_doc').set({ dailyTasks, updatedAt: new Date().toISOString() }, { merge: true }).catch(() => {});
+      }
       renderDailyTasks();
       renderTodayTasksBanner();
     }
@@ -2884,8 +2938,8 @@
       const todays = dailyTasks.filter(t => t.date === targetDate && !t.done);
       if (!todays.length) { el.classList.add('hidden'); return; }
       el.classList.remove('hidden');
-      el.innerHTML = `<strong style="color:#92400e;">📌 ${formatDateBN(targetDate)} তারিখের জরুরি কাজ / নোট:</strong>` +
-        todays.map((t, i) => `<div style="font-size:13px;margin-top:3px;">${i + 1}. <strong>${t.type}</strong> — ${t.text}</div>`).join('');
+      el.innerHTML = `<strong style="color:#92400e;">📌 ${formatDateBN(targetDate)} তারিখের জরুরি কাজ / To-Do নোট (মামলার তালিকার বাইরে):</strong>` +
+        todays.map((t, i) => `<div style="font-size:13px;margin-top:4px;display:flex;align-items:center;gap:6px;"><input type="checkbox" onchange="toggleDailyTask('${t.id}')" style="width:auto;" /><span>${i + 1}. <strong>${t.type}</strong> — ${t.text}</span></div>`).join('');
     }
 
     // === 9. AI Handwritten Diary Scanner (Smart Match & Update) ===
@@ -2971,100 +3025,6 @@
       alert('পূর্বের মামলার তথ্য কপি হয়েছে! শুধু নতুন মামলা নং ও তারিখ দিয়ে সেভ করুন।');
     }
 
-    // === Petition & Hazira Generator (Gazipur Bar Blue Paper Ready + Saved Margins) ===
-    const PET_PREFS_KEY = 'gazipur_diary_pet_prefs_v1';
-    const PET_TEMPLATES = {
-      hazira: "মোকামঃ {{আদালত}}\nসূত্রঃ {{মামলা_নং}}\nধারাঃ {{ধারা}}\n\n{{বাদী}} ---------------- বাদী / ১ম পক্ষ\nবনাম\n{{বিবাদী}} ---------------- আসামী / বিবাদী / ২য় পক্ষ\n\nবিষয়ঃ উপরোক্ত নং মোকদ্দমায় হাজিরা প্রদান প্রসঙ্গে।\n\nবিনীত নিবেদন এই যে,\n১। অদ্য অত্র মোকদ্দমার {{আমার_পক্ষ}} পক্ষে হাজিরা দাখিল করা হইল।\n\nইতি। তারিখঃ {{তারিখ}}\n\n___________________________\nনিয়োজিত বিজ্ঞ আইনজীবীর স্বাক্ষর\nসৌরভ আহমেদ, অ্যাডভোকেট\nজজ কোর্ট, গাজীপুর।",
-      process_fee: "মোকামঃ {{আদালত}}\nসূত্রঃ {{মামলা_নং}}\n\n{{বাদী}} ---------------- বাদী\nবনাম\n{{বিবাদী}} ---------------- বিবাদী\n\nবিষয়ঃ সমন জারির জন্য প্রসেস ফি (১৫/- টাকা) দাখিল প্রসঙ্গে।\n\nবিনীত নিবেদন এই যে,\n১। অত্র মোকদ্দমায় সমন জারির নিমিত্তে অদ্য ১৫/- (পনেরো) টাকার প্রসেস ফি দাখিল করা হইল।\n\nঅতএব, দয়া করে প্রসেস ফি গ্রহণ করতঃ সমন জারির আদেশ দানে মর্জি হয়।\n\nইতি। তারিখঃ {{তারিখ}}",
-      time: "মোকামঃ {{আদালত}}\nসূত্রঃ {{মামলা_নং}}\nধারাঃ {{ধারা}}\n\n{{বাদী}} ---------------- বাদী\nবনাম\n{{বিবাদী}} ---------------- বিবাদী / আসামী\n\nবিষয়ঃ উপরোক্ত নং মোকদ্দমায় সময়ের আবেদন।\n\nদরখাস্তকারীর বিনীত নিবেদন এই যে,\n১। যেহেতু অদ্য মোকদ্দমাটি শুনানির জন্য ধার্য্য তারিখ বটে।\n২। যেহেতু অনিবার্য কারণবশতঃ অদ্য প্রয়োজনীয় পদক্ষেপ গ্রহণ করা সম্ভব হয় নাই বিধায় ন্যায় বিচারের স্বার্থে একটি সময়ের প্রার্থনা করা আবশ্যক।\n\nঅতএব, হুজুর সমীপে প্রার্থনা, দয়া করে অত্র দরখাস্ত মঞ্জুর করতঃ পরবর্তী তারিখ ধার্য্যে আদেশ দানে মর্জি হয়।\n\nইতি। তারিখঃ {{তারিখ}}",
-      time_ws: "মোকামঃ {{আদালত}}\nসূত্রঃ {{মামলা_নং}}\n\n{{বাদী}} ---------------- বাদী\nবনাম\n{{বিবাদী}} ---------------- বিবাদী\n\nবিষয়ঃ লিখিত জবাব দাখিলের জন্য সময়ের আবেদন।\n\nদরখাস্তকারীর বিনীত নিবেদন এই যে,\n১। যেহেতু অদ্য অত্র মোকদ্দমায় লিখিত জবাব দাখিলের ধার্য্য তারিখ বটে।\n২। যেহেতু প্রয়োজনীয় কাগজপত্র রেকর্ড রুম / সংশ্লিষ্ট দপ্তর হইতে অদ্যাবধি সংগ্রহ করা সম্ভব হয় নাই এবং প্রস্তুতির অভাবে অদ্য লিখিত জবাব দাখিল করা সম্ভব হইল না।\n\nঅতএব, হুজুর সমীপে প্রার্থনা, ন্যায় বিচারের স্বার্থে লিখিত জবাব দাখিলের জন্য পরবর্তী তারিখ ধার্য্যে আদেশ দানে মর্জি হয়।\n\nইতি। তারিখঃ {{তারিখ}}",
-      bail: "মোকামঃ {{আদালত}}\nসূত্রঃ {{মামলা_নং}} (থানা: {{থানা}})\nধারাঃ {{ধারা}}\n\n{{বাদী}} ---------------- বাদী\nবনাম\n{{বিবাদী}} ---------------- আসামী\n\nবিষয়ঃ স্বেচ্ছায় আত্মসমর্পণ, পরোয়ানা রিকল ও জামিনের আবেদন।\n\nদরখাস্তকারী আসামীপক্ষের বিনীত নিবেদন এই যে,\n১। যেহেতু অত্র আসামী সম্পূর্ণ নির্দোষ এবং অত্র মোকদ্দমায় অদ্য স্বেচ্ছায় আত্মসমর্পণ করিয়া জামিনের প্রার্থনা করিতেছে।\n২। যেহেতু আসামী স্থায়ী বাসিন্দা এবং জামিনে মুক্তি পাইলে পলাতক হইবে না ও আদালতে নিয়মিত হাজির থাকিবে।\n\nঅতএব, হুজুর সমীপে প্রার্থনা, দয়া করে অত্র আসামীর বিরুদ্ধে ইস্যুকৃত পরোয়ানা রিকল করতঃ জামিনে মুক্তি প্রদানের আদেশ দানে মর্জি হয়।\n\nইতি। তারিখঃ {{তারিখ}}",
-      bail_confirm: "মোকামঃ {{আদালত}}\nসূত্রঃ {{মামলা_নং}} (থানা: {{থানা}})\nধারাঃ {{ধারা}}\n\n{{বাদী}} ---------------- বাদী\nবনাম\n{{বিবাদী}} ---------------- আসামী\n\nবিষয়ঃ অস্থায়ী জামিন স্থায়ীকরণ ও বর্ধিতকরণের আবেদন।\n\nদরখাস্তকারী আসামীপক্ষের বিনীত নিবেদন এই যে,\n১। যেহেতু অত্র মোকদ্দমায় আসামী অস্থায়ী জামিনে থাকিয়া অদ্য যথাসময়ে আদালতে উপস্থিত রহিয়াছে এবং জামিনের কোনো শর্ত ভঙ্গ করে নাই।\n\nঅতএব, হুজুর সমীপে প্রার্থনা, আসামীর জামিন স্থায়ীকরণ / পরবর্তী ধার্য্য তারিখ পর্যন্ত বর্ধিতকরণের আদেশ দানে মর্জি হয়।\n\nইতি। তারিখঃ {{তারিখ}}",
-      putup: "মোকামঃ {{আদালত}}\nসূত্রঃ {{মামলা_নং}}\nধারাঃ {{ধারা}}\n\n{{বাদী}} ---------------- বাদী\nবনাম\n{{বিবাদী}} ---------------- বিবাদী\n\nবিষয়ঃ নথি উপস্থাপন (পুট-আপ) এর আবেদন।\n\nদরখাস্তকারীর বিনীত নিবেদন এই যে,\n১। যেহেতু জরুরি শুনানির স্বার্থে অত্র মোকদ্দমার নথি অদ্য আদালতে উপস্থাপন (পুট-আপ) করা একান্ত আবশ্যক।\n\nঅতএব, হুজুর সমীপে প্রার্থনা, দয়া করে নথিটি পুট-আপ গ্রহণ করতঃ শুনানির আদেশ দানে মর্জি হয়।\n\nইতি। তারিখঃ {{তারিখ}}",
-      recall_compromise: "মোকামঃ {{আদালত}}\nসূত্রঃ {{মামলা_নং}}\nধারাঃ {{ধারা}}\n\n{{বাদী}} ---------------- বাদী\nবনাম\n{{বিবাদী}} ---------------- আসামী\n\nবিষয়ঃ আপোষ মীমাংসার প্রেক্ষিতে মামলা প্রত্যাহার ও ওয়ারেন্ট রিকল (Recall) প্রসঙ্গে।\n\nবিনীত নিবেদন এই যে,\n১। যেহেতু স্থানীয় গণ্যমান্য ব্যক্তিবর্গের মধ্যস্থতায় উভয় পক্ষের মধ্যে আপোষ মীমাংসা সম্পন্ন হইয়াছে।\n২। যেহেতু বাদীপক্ষ আর অত্র মামলা চালাইতে ইচ্ছুক নহেন।\n\nঅতএব, হুজুর সমীপে প্রার্থনা, আপোষ মীমাংসার প্রেক্ষিতে মামলাটি নিষ্পত্তি/প্রত্যাহার ও ইস্যুকৃত পরোয়ানা রিকল (Recall) করার আদেশ দানে মর্জি হয়।\n\nইতি। তারিখঃ {{তারিখ}}",
-      discharge: "মোকামঃ {{আদালত}}\nসূত্রঃ {{মামলা_নং}}\nধারাঃ {{ধারা}}\n\n{{বাদী}} ---------------- বাদী\nবনাম\n{{বিবাদী}} ---------------- আসামী\n\nবিষয়ঃ ফৌজদারী কার্যবিধির ২৪১(এ) ধারায় অব্যাহতির (Discharge) আবেদন।\n\nদরখাস্তকারী আসামীপক্ষের বিনীত নিবেদন এই যে,\n১। যেহেতু নথিতে সংযুক্ত কাগজপত্র ও অভিযোগ পর্যালোচনায় আসামীর বিরুদ্ধে কোনো প্রাথমিক অপরাধ প্রমাণিত হয় না।\n\nঅতএব, হুজুর সমীপে প্রার্থনা, ফৌজদারী কার্যবিধির ২৪১(এ) ধারা মোতাবেক অত্র আসামীকে মামলা হইতে অব্যাহতি দানে মর্জি হয়।\n\nইতি। তারিখঃ {{তারিখ}}",
-      exparte: "মোকামঃ {{আদালত}}\nসূত্রঃ {{মামলা_নং}}\n\n{{বাদী}} ---------------- বাদী\nবনাম\n{{বিবাদী}} ---------------- বিবাদী\n\nবিষয়ঃ একতরফা আদেশ উত্তোলন ও লিখিত জবাব গ্রহণের আবেদন।\n\nদরখাস্তকারীর বিনীত নিবেদন এই যে,\n১। যেহেতু পূর্ববর্তী ধার্য্য তারিখে অনিবার্য কারণবশতঃ জবাব দাখিল না করায় মামলাটি একতরফা সূত্রে ধার্য্য হইয়াছে।\n\nঅতএব, হুজুর সমীপে প্রার্থনা, ন্যায় বিচারের স্বার্থে একতরফা আদেশ উত্তোলন করতঃ অদ্য দাখিলকৃত লিখিত জবাব গ্রহণের আদেশ দানে মর্জি হয়।\n\nইতি। তারিখঃ {{তারিখ}}",
-      misc: "মোকামঃ {{আদালত}}\nসূত্রঃ {{মামলা_নং}}\nধারাঃ {{ধারা}}\n\n{{বাদী}} ---------------- বাদী / দরখাস্তকারী\nবনাম\n{{বিবাদী}} ---------------- বিবাদী / প্রতিপক্ষ\n\nবিষয়ঃ বিবিধ / দখল হস্তান্তর সংক্রান্ত আবেদন।\n\nদরখাস্তকারীর বিনীত নিবেদন এই যে,\n১। [এখানে ঘটনার সংক্ষিপ্ত বিবরণ লিখুন]\n\nঅতএব, হুজুর সমীপে প্রার্থনা, ন্যায় বিচারের স্বার্থে অত্র আবেদন মঞ্জুরের আদেশ দানে মর্জি হয়।\n\nতফসিলঃ [প্রয়োজনে মৌজা, খতিয়ান, দাগ ও জমির পরিমাণ লিখুন]\n\nইতি। তারিখঃ {{তারিখ}}"
-    };
-    function loadPetitionPrefs() {
-      try {
-        const p = JSON.parse(localStorage.getItem(PET_PREFS_KEY) || '{}');
-        if (p.pageSize) document.getElementById('petPageSize').value = p.pageSize;
-        if (p.mt !== undefined) document.getElementById('petMarginTop').value = p.mt;
-        if (p.mb !== undefined) document.getElementById('petMarginBottom').value = p.mb;
-        if (p.ml !== undefined) document.getElementById('petMarginLeft').value = p.ml;
-        if (p.mr !== undefined) document.getElementById('petMarginRight').value = p.mr;
-        if (p.fs !== undefined) document.getElementById('petFontSize').value = p.fs;
-        if (p.lh !== undefined) document.getElementById('petLineHeight').value = p.lh;
-      } catch {}
-    }
-    function openPetitionForCase(id) {
-      const btn = findTabBtn('petitions');
-      if (btn) switchTab('petitions', btn);
-      setTimeout(() => {
-        const sel = document.getElementById('petCaseSelect');
-        if (sel) { sel.value = id; fillPetitionPreview(); }
-      }, 60);
-    }
-    function populatePetitionSelector() {
-      loadPetitionPrefs();
-      const sel = document.getElementById('petCaseSelect');
-      if (!sel) return;
-      const prevVal = sel.value;
-      sel.innerHTML = cases.map(c => `<option value="${c.id}">${c.caseNo || 'নং বিহীন'} — ${c.courtName || ''}</option>`).join('');
-      if (prevVal && [...sel.options].some(o => o.value === prevVal)) sel.value = prevVal;
-      fillPetitionPreview();
-      applyPetitionStyle();
-    }
-    function fillPetitionPreview() {
-      const id = document.getElementById('petCaseSelect').value;
-      const type = document.getElementById('petTemplateType').value;
-      const c = cases.find(x => x.id === id) || {};
-      const tpl = PET_TEMPLATES[type] || PET_TEMPLATES.hazira;
-      const filled = tpl
-        .replace(/\{\{আদালত\}\}/g, c.courtName || 'বিজ্ঞ আদালত, গাজীপুর')
-        .replace(/\{\{মামলা_নং\}\}/g, c.caseNo || '....../২০২৬')
-        .replace(/\{\{বাদী\}\}/g, c.plaintiff || '......')
-        .replace(/\{\{বিবাদী\}\}/g, c.defendant || '......')
-        .replace(/\{\{ধারা\}\}/g, c.caseSection || '......')
-        .replace(/\{\{থানা\}\}/g, c.policeStation || '......')
-        .replace(/\{\{আমার_পক্ষ\}\}/g, c.mySide || 'সংশ্লিষ্ট')
-        .replace(/\{\{তারিখ\}\}/g, formatDateBN(getTodayISO()));
-      document.getElementById('petEditor').value = filled;
-    }
-    function applyPetitionStyle() {
-      const ed = document.getElementById('petEditor');
-      if (!ed) return;
-      const prefs = {
-        pageSize: document.getElementById('petPageSize').value || 'A4',
-        mt: document.getElementById('petMarginTop').value || 1.0,
-        mb: document.getElementById('petMarginBottom').value || 0.75,
-        ml: document.getElementById('petMarginLeft').value || 1.25,
-        mr: document.getElementById('petMarginRight').value || 0.75,
-        fs: document.getElementById('petFontSize').value || 15,
-        lh: document.getElementById('petLineHeight').value || 1.5
-      };
-      try { localStorage.setItem(PET_PREFS_KEY, JSON.stringify(prefs)); } catch {}
-      ed.style.fontSize = prefs.fs + 'px';
-      ed.style.lineHeight = prefs.lh;
-    }
-    function printPetitionDoc() {
-      const text = document.getElementById('petEditor').value;
-      const sz = document.getElementById('petPageSize').value || 'A4';
-      const mt = document.getElementById('petMarginTop').value || 1;
-      const mb = document.getElementById('petMarginBottom').value || 0.75;
-      const ml = document.getElementById('petMarginLeft').value || 1.25;
-      const mr = document.getElementById('petMarginRight').value || 0.75;
-      const fs = document.getElementById('petFontSize').value || 15;
-      const lh = document.getElementById('petLineHeight').value || 1.5;
-      const w = window.open('', '_blank');
-      w.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><style>@page{size:${sz};margin:${mt}in ${mr}in ${mb}in ${ml}in;}body{font-family:'Hind Siliguri',Arial,sans-serif;font-size:${fs}px;line-height:${lh};white-space:pre-wrap;color:#000;}</style></head><body>${text.replace(/</g,'&lt;')}</body></html>`);
-      w.document.close();
-      w.focus();
-      setTimeout(() => w.print(), 400);
-    }
-
-
     // === Friday & Basic Bangladesh Public Holiday Alert ===
     const BD_FIXED_HOLIDAYS = {
       '02-21': 'শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস',
@@ -3090,6 +3050,197 @@
 
     // Apply saved header preferences on load
     applyHeaderPrefs();
+
+
+    // === v17.1 Smart Chamber/Notice UI + DD/MM/YYYY Preview Helper ===
+    function updateChamberTabUI() {
+      const isNotice = chamberFilterMode === 'notices';
+      const title = document.getElementById('chamberSectionTitle');
+      const sel = document.getElementById('chType');
+      const daysWrap = document.getElementById('chNoticeDaysWrap');
+      const trackWrap = document.getElementById('chTrackWrap');
+      const recLabel = document.getElementById('chRecipientLabel');
+      const stSel = document.getElementById('chStatus');
+      if (!sel) return;
+
+      if (isNotice) {
+        if (title) title.textContent = '📨 লিগ্যাল নোটিশ ব্যবস্থাপনা (কাউন্টডাউনসহ)';
+        sel.innerHTML = [
+          'এনআই অ্যাক্ট নোটিশ',
+          'লিগ্যাল নোটিশ',
+          'উচ্ছেদ নোটিশ',
+          'টাকা আদায়ের নোটিশ',
+          'চুক্তি ভঙ্গের নোটিশ'
+        ].map(v => `<option value="${v}">${v}</option>`).join('');
+        if (daysWrap) daysWrap.style.display = '';
+        if (trackWrap) trackWrap.style.display = '';
+        if (recLabel) recLabel.textContent = 'প্রাপক / কার বরাবরে';
+        document.getElementById('chNoticeDays').value = document.getElementById('chNoticeDays').value || '30';
+        if (stSel) stSel.innerHTML = ['জবাবের অপেক্ষায়', 'জবাব প্রাপ্ত', 'মামলায় রূপান্তরিত', 'সম্পন্ন'].map(v => `<option value="${v}">${v}</option>`).join('');
+      } else {
+        if (title) title.textContent = '📁 চেম্বার ওয়ার্ক (এফিডেভিট, দলিল, মতামত ও অন্যান্য কাজ)';
+        sel.innerHTML = [
+          'এফিডেভিট',
+          'দলিল / চুক্তি / ডিড',
+          'আইনি মতামত (Legal Opinion)',
+          'দলিল / কাগজ যাচাই (Vetting)',
+          'নকল / সার্টিফাইড কপি',
+          'নামজারি / খতিয়ান কাজ',
+          'মক্কেল পরামর্শ / মিটিং',
+          'অন্যান্য চেম্বার কাজ'
+        ].map(v => `<option value="${v}">${v}</option>`).join('');
+        if (daysWrap) daysWrap.style.display = 'none';
+        if (trackWrap) trackWrap.style.display = 'none';
+        if (recLabel) recLabel.textContent = 'সংশ্লিষ্ট দপ্তর / পক্ষ (ঐচ্ছিক)';
+        document.getElementById('chNoticeDays').value = '';
+        if (stSel) stSel.innerHTML = ['চলমান', 'খসড়া প্রস্তুত', 'ডেলিভারি বাকি', 'সম্পন্ন'].map(v => `<option value="${v}">${v}</option>`).join('');
+      }
+      updateChamberDeadlinePreview();
+    }
+
+    function updateDateBNPreviews() {
+      ['filterDate', 'taskDate', 'chDate', 'puDate'].forEach(id => {
+        const inp = document.getElementById(id);
+        const out = document.getElementById(id + '_bn');
+        if (inp && out) out.textContent = inp.value ? 'DD/MM/YYYY: ' + formatDateBN(inp.value) : '';
+      });
+    }
+    document.addEventListener('change', e => {
+      if (['filterDate', 'taskDate', 'chDate', 'puDate'].includes(e.target.id)) updateDateBNPreviews();
+    });
+    // Also refresh task banner whenever renderCases runs
+    const _origRenderCases = renderCases;
+    renderCases = function() {
+      _origRenderCases();
+      updateDateBNPreviews();
+      if (typeof renderTodayTasksBanner === 'function') renderTodayTasksBanner();
+    };
+    setTimeout(updateDateBNPreviews, 150);
+
+
+    // === v17.2 Home Dashboard (Today's Cases + To-Do + Weekly Strip + Overdue Quick Update) ===
+    function addHomeQuickTask() {
+      const type = document.getElementById('homeTaskType').value;
+      const text = document.getElementById('homeTaskText').value.trim();
+      if (!text) return;
+      dailyTasks.unshift({ id: 'tsk_' + Date.now(), date: getTodayISO(), type, text, done: false });
+      document.getElementById('homeTaskText').value = '';
+      saveDailyTasks();
+      renderHomeDashboard();
+      if (typeof renderDailyTasks === 'function') renderDailyTasks();
+      if (typeof renderTodayTasksBanner === 'function') renderTodayTasksBanner();
+    }
+
+    function openDateFromWeekly(iso) {
+      const btn = findTabBtn('list');
+      switchTab('list', btn);
+      document.getElementById('filterDate').value = iso;
+      document.getElementById('filterCourt').value = '';
+      document.getElementById('filterThana').value = '';
+      document.getElementById('filterSearch').value = '';
+      renderCases();
+    }
+
+    function renderHomeDashboard() {
+      const today = getTodayISO();
+      const lbl = document.getElementById('homeTodayDateLabel');
+      if (lbl) lbl.textContent = formatDateBN(today);
+
+      // 1) Weekly 7-day strip
+      const strip = document.getElementById('weeklyStrip');
+      if (strip) {
+        const bnDays = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
+        const cells = [];
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(today + 'T00:00:00');
+          d.setDate(d.getDate() + i);
+          const iso = d.toISOString().slice(0, 10);
+          const dow = d.getDay();
+          const cCount = cases.filter(c => !isClosedStatus(c.caseStatus) && (c.nextDate === iso || c.putUpDate === iso)).length;
+          const tCount = dailyTasks.filter(t => t.date === iso && !t.done).length;
+          const isToday = i === 0;
+          const isFri = dow === 5;
+          cells.push(`<button type="button" onclick="openDateFromWeekly('${iso}')" style="text-align:center;padding:8px 6px;border-radius:8px;border:1px solid ${isToday ? '#1d4ed8' : (isFri ? '#fca5a5' : '#cbd5e1')};background:${isToday ? '#eff6ff' : (isFri ? '#fef2f2' : '#f8fafc')};cursor:pointer;">
+            <div style="font-size:11px;font-weight:700;color:${isFri ? '#b91c1c' : '#334155'};">${isToday ? 'আজ' : bnDays[dow]}</div>
+            <div style="font-size:12px;font-weight:600;color:#0f172a;margin:2px 0;">${enToBnDigits(String(d.getDate()).padStart(2,'0'))}/${enToBnDigits(String(d.getMonth()+1).padStart(2,'0'))}</div>
+            <div style="font-size:11px;color:#0f766e;font-weight:700;">${cCount ? enToBnDigits(cCount) + ' মামলা' : '—'}</div>
+            ${tCount ? `<div style="font-size:10.5px;color:#b45309;font-weight:600;">${enToBnDigits(tCount)} কাজ</div>` : ''}
+          </button>`);
+        }
+        strip.innerHTML = cells.join('');
+      }
+
+      // 2) Today's cases (+ put-up for today)
+      const tcEl = document.getElementById('homeTodayCases');
+      if (tcEl) {
+        const todays = cases.filter(c => !isClosedStatus(c.caseStatus) && (c.nextDate === today || c.putUpDate === today));
+        if (!todays.length) {
+          tcEl.innerHTML = '<p style="font-size:13px;color:#64748b;margin:4px 0;">আজকের তারিখে কোনো মামলা বা পুট-আপ নেই।</p>';
+        } else {
+          tcEl.innerHTML = todays.map(c => `
+            <div style="border:1px solid #e2e8f0;border-radius:8px;padding:9px 10px;margin-bottom:8px;background:#f8fafc;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                <div>
+                  <strong style="font-size:13.5px;color:#0f172a;">${c.caseNo || 'নম্বর নেই'}</strong>
+                  ${c.putUpDate === today ? `<span class="badge badge-putup" style="margin-left:4px;">📌 পুট-আপ</span>` : ''}
+                  <div style="font-size:12px;color:#475569;margin-top:2px;">${c.courtName || '—'} | স্টেজ: <strong>${c.nextStage || c.currentStage || '—'}</strong></div>
+                  <div style="font-size:12px;color:#334155;">${c.plaintiff || '—'} <strong>বনাম</strong> ${c.defendant || '—'} ${c.mySide ? `<span class="badge badge-side">${c.mySide}</span>` : ''}</div>
+                </div>
+                <div style="display:flex;gap:4px;flex-shrink:0;">
+                  <button class="btn-teal btn-sm" onclick="openQuickUpdate('${c.id}')">তারিখ</button>
+                  <button class="btn-green btn-sm" onclick="openMsgModal('${c.id}')">মেসেজ</button>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      // 3) Today's To-Do tasks
+      const ttEl = document.getElementById('homeTodayTasks');
+      if (ttEl) {
+        const todaysT = dailyTasks.filter(t => t.date === today);
+        if (!todaysT.length) {
+          ttEl.innerHTML = '<p style="font-size:13px;color:#64748b;margin:4px 0;">আজকের জন্য কোনো To-Do কাজ নেই। ওপর থেকে দ্রুত যোগ করুন।</p>';
+        } else {
+          ttEl.innerHTML = todaysT.map(t => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border-bottom:1px solid #f1f5f9;">
+              <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;font-size:13px;${t.done ? 'text-decoration:line-through;color:#94a3b8;' : 'color:#1e293b;'}">
+                <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleDailyTask('${t.id}'); renderHomeDashboard();" style="width:auto;" />
+                <span><strong>${t.type}:</strong> ${t.text}</span>
+              </label>
+              <button class="btn-outline btn-sm" style="padding:2px 7px;color:#dc2626;" onclick="deleteDailyTask('${t.id}'); renderHomeDashboard();">✕</button>
+            </div>
+          `).join('');
+        }
+      }
+
+      // 4) Overdue quick-update alert
+      const ovCard = document.getElementById('homeOverdueCard');
+      const ovList = document.getElementById('homeOverdueList');
+      if (ovCard && ovList) {
+        const overdues = cases.filter(c => !isClosedStatus(c.caseStatus) && c.nextDate && c.nextDate < today).sort((a, b) => a.nextDate.localeCompare(b.nextDate));
+        if (!overdues.length) {
+          ovCard.classList.add('hidden');
+        } else {
+          ovCard.classList.remove('hidden');
+          ovList.innerHTML = overdues.slice(0, 12).map(c => `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #fee2e2;">
+              <div style="font-size:12.5px;color:#7f1d1d;"><strong>${c.caseNo || 'নং নেই'}</strong> — পূর্ব তারিখ: ${formatDateBN(c.nextDate)} (${c.courtName || ''})</div>
+              <button class="btn-danger btn-sm" onclick="openQuickUpdate('${c.id}')">⚠️ তারিখ আপডেট</button>
+            </div>
+          `).join('') + (overdues.length > 12 ? `<div style="margin-top:6px;"><button class="btn-outline btn-sm" onclick="quickFilterOverdue()">আরও ${enToBnDigits(overdues.length - 12)}টি দেখুন...</button></div>` : '');
+        }
+      }
+    }
+
+    // Hook renderHomeDashboard into renderCases updates
+    const _prevRenderCases2 = renderCases;
+    renderCases = function() {
+      _prevRenderCases2();
+      if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
+    };
+    setTimeout(() => { if (typeof renderHomeDashboard === 'function') renderHomeDashboard(); }, 120);
 
 </script>
 </body>
