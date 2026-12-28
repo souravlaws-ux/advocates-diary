@@ -721,6 +721,168 @@
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <style id="v19-light-theme">
+    /* === v19 MINIMAL LIGHT PREMIUM DESIGN SYSTEM === */
+    :root {
+      --v19-navy: #14325c;
+      --v19-navy-soft: #eef3fa;
+      --v19-gold: #b8923a;
+      --v19-gold-soft: #ead9ae;
+      --v19-bg: #f5f7fa;
+      --v19-surface: #ffffff;
+      --v19-border: #e2e8f0;
+      --v19-border-strong: #cbd5e1;
+      --v19-ink: #0f172a;
+      --v19-muted: #64748b;
+      --v19-green: #059669;
+      --v19-green-soft: #ecfdf5;
+      --v19-red: #dc2626;
+      --v19-red-soft: #fef2f2;
+      --v19-amber: #d97706;
+      --v19-amber-soft: #fffbeb;
+    }
+
+    body { background: var(--v19-bg) !important; color: var(--v19-ink) !important; }
+
+    header {
+      background: #ffffff !important;
+      border-bottom: 2px solid var(--v19-gold) !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05) !important;
+      padding: 10px 16px !important;
+    }
+    header .wrap {
+      max-width: 1240px !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 10px !important;
+    }
+    .brand-box { display: flex !important; align-items: center !important; gap: 11px !important; min-width: 0 !important; }
+    .header-logo {
+      width: 44px !important; height: 44px !important; border-radius: 11px !important;
+      border: 1.5px solid var(--v19-gold-soft) !important; background: #ffffff !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important; flex-shrink: 0 !important;
+    }
+    .hdr-text-wrap { min-width: 0; }
+    .hdr-line-firm { font-size: 18.5px !important; font-weight: 700 !important; color: var(--v19-navy) !important; line-height: 1.2 !important; display: block !important; }
+    .hdr-slim-sub { font-size: 12px !important; color: var(--v19-muted) !important; line-height: 1.35 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+    .hdr-line-name { color: var(--v19-ink) !important; font-weight: 600 !important; display: inline !important; }
+    .hdr-line-contact { color: var(--v19-muted) !important; font-weight: 500 !important; display: inline !important; }
+    .sync-status {
+      background: var(--v19-green-soft) !important; border: 1px solid #a7f3d0 !important;
+      color: #065f46 !important; border-radius: 999px !important; padding: 5px 10px !important;
+      font-size: 11.5px !important; font-weight: 600 !important; white-space: nowrap !important;
+    }
+
+    .container { max-width: 1240px !important; padding: 14px 16px 36px !important; }
+
+    .tabs {
+      background: #ffffff !important; border: 1px solid var(--v19-border) !important;
+      border-radius: 12px !important; padding: 5px !important; gap: 4px !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+    }
+    .tab-btn {
+      color: #475569 !important; font-size: 12.5px !important; padding: 7px 12px !important;
+      border-radius: 8px !important; border: none !important; background: transparent !important;
+    }
+    .tab-btn:hover { background: var(--v19-navy-soft) !important; color: var(--v19-navy) !important; }
+    .tab-btn.active { background: var(--v19-navy) !important; color: #ffffff !important; border: none !important; box-shadow: none !important; }
+
+    .stats { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 10px !important; margin-bottom: 14px !important; }
+    .stats .stat-box,
+    .stats .stat-box:nth-child(1),
+    .stats .stat-box:nth-child(2),
+    .stats .stat-box:nth-child(3),
+    .stats .stat-box:nth-child(4),
+    .stats .stat-box:nth-child(5) {
+      background: #ffffff !important; border: 1px solid var(--v19-border) !important;
+      border-top: 3px solid var(--v19-navy) !important; border-radius: 12px !important;
+      padding: 12px 14px !important; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+      text-align: left !important;
+    }
+    .stats .stat-box .num { color: var(--v19-navy) !important; font-size: 24px !important; font-weight: 700 !important; line-height: 1.1 !important; }
+    .stats .stat-box .lbl { color: var(--v19-muted) !important; font-size: 11.5px !important; font-weight: 500 !important; margin-top: 2px !important; }
+    .stats .stat-box:nth-child(2) { border-top-color: var(--v19-green) !important; }
+    .stats .stat-box:nth-child(2) .num { color: var(--v19-green) !important; }
+    .stats .stat-box:nth-child(3) { border-top-color: var(--v19-gold) !important; }
+    .stats .stat-box:nth-child(3) .num { color: #8c6b1f !important; }
+    .stats .stat-box:nth-child(4) { background: var(--v19-red-soft) !important; border-color: #fecaca !important; border-top: 3px solid var(--v19-red) !important; }
+    .stats .stat-box:nth-child(4) .num { color: var(--v19-red) !important; }
+    .stats .stat-box:nth-child(4) .lbl { color: #991b1b !important; font-weight: 600 !important; }
+    .stats .stat-box:nth-child(5) { border-top-color: var(--v19-amber) !important; }
+    .stats .stat-box:nth-child(5) .num { color: var(--v19-amber) !important; }
+
+    .card { background: #ffffff !important; border: 1px solid var(--v19-border) !important; border-radius: 14px !important; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important; }
+    .card h2 { color: var(--v19-navy) !important; border-bottom: 1px solid #eef2f7 !important; font-size: 14.5px !important; }
+
+    .btn-primary, .btn-teal { background: var(--v19-navy) !important; border: 1px solid var(--v19-navy) !important; color: #ffffff !important; box-shadow: none !important; }
+    .btn-primary:hover, .btn-teal:hover { background: #0f2647 !important; }
+    .btn-green, .btn-amber, .btn-purple { background: #f8fafc !important; border: 1px solid var(--v19-border-strong) !important; color: #1e293b !important; }
+    .btn-green:hover, .btn-amber:hover, .btn-purple:hover { background: var(--v19-navy-soft) !important; border-color: var(--v19-navy) !important; color: var(--v19-navy) !important; }
+    .btn-danger { background: #fff5f5 !important; border: 1px solid #fecaca !important; color: #b91c1c !important; }
+    .btn-danger:hover { background: #dc2626 !important; border-color: #dc2626 !important; color: #ffffff !important; }
+    .btn-outline { background: #ffffff !important; border: 1px solid var(--v19-border-strong) !important; color: #334155 !important; }
+    .btn-outline:hover { background: var(--v19-navy-soft) !important; border-color: var(--v19-navy) !important; color: var(--v19-navy) !important; }
+
+    table th, table thead th { background: #f8fafc !important; color: var(--v19-navy) !important; border-bottom: 1.5px solid var(--v19-gold-soft) !important; font-weight: 700 !important; }
+    table td { border-bottom: 1px solid #eef2f7 !important; }
+    table tbody tr:hover td { background: #f8fafc !important; }
+
+    /* Built-in DD/MM/YYYY Calendar */
+    .v19-date-wrap { position: relative; display: inline-flex; align-items: center; }
+    .v19-date-btn {
+      display: inline-flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: #ffffff; border: 1px solid var(--v19-border-strong); border-radius: 8px;
+      padding: 6px 9px; font-family: inherit; font-size: 12.5px; font-weight: 600;
+      color: var(--v19-ink); cursor: pointer; min-width: 122px; white-space: nowrap;
+    }
+    .v19-date-btn:hover { border-color: var(--v19-navy); }
+    .v19-cal-pop {
+      position: fixed; z-index: 99999; width: 292px; max-width: calc(100vw - 20px);
+      background: #ffffff; border: 1px solid var(--v19-border-strong); border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22); padding: 12px; display: none;
+    }
+    .v19-cal-pop.open { display: block; }
+    .v19-cal-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-weight: 700; font-size: 13.5px; color: var(--v19-navy); }
+    .v19-cal-nav { border: 1px solid var(--v19-border); background: #f8fafc; border-radius: 7px; width: 28px; height: 28px; cursor: pointer; font-weight: 700; color: var(--v19-navy); }
+    .v19-cal-dow, .v19-cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+    .v19-cal-dow div { font-size: 11px; font-weight: 700; color: var(--v19-muted); padding: 4px 0; }
+    .v19-cal-dow div.wk { color: #dc2626; }
+    .v19-cal-day { border: none; background: transparent; border-radius: 8px; padding: 6px 0; font-family: inherit; font-size: 12px; font-weight: 600; color: var(--v19-ink); cursor: pointer; position: relative; }
+    .v19-cal-day:hover { background: var(--v19-navy-soft); }
+    .v19-cal-day.wknd { color: #b91c1c; background: #fff5f5; }
+    .v19-cal-day.hol { color: #991b1b; background: #fee2e2; font-weight: 700; }
+    .v19-cal-day.hol::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: #dc2626; }
+    .v19-cal-day.sel { background: var(--v19-navy) !important; color: #ffffff !important; }
+    .v19-cal-info { margin-top: 7px; background: var(--v19-amber-soft); border: 1px solid #fde68a; color: #92400e; font-size: 11px; font-weight: 600; padding: 5px 8px; border-radius: 7px; }
+    .v19-cal-foot { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--v19-border); font-size: 10.5px; color: var(--v19-muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .v19-date-native-hidden { position: absolute !important; width: 0 !important; height: 0 !important; opacity: 0 !important; pointer-events: none !important; }
+
+    @media (max-width: 768px) {
+      header { padding: 9px 11px !important; }
+      header .wrap { flex-wrap: nowrap !important; gap: 8px !important; }
+      .header-logo { width: 36px !important; height: 36px !important; }
+      .hdr-line-firm { font-size: 14.5px !important; }
+      .hdr-slim-sub { font-size: 10.5px !important; max-width: 195px; }
+      .sync-status { padding: 4px 8px !important; font-size: 10.5px !important; }
+      .container { padding: 10px 10px 92px !important; }
+      .tabs { display: none !important; }
+      .stats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; overflow-x: visible !important; }
+      .stats .stat-box { padding: 9px 7px !important; text-align: center !important; }
+      .stats .stat-box .num { font-size: 19px !important; }
+      .stats .stat-box .lbl { font-size: 10px !important; }
+      .stats .stat-box:nth-child(3), .stats .stat-box:nth-child(5) { display: none !important; }
+      .v18-bottom-nav {
+        display: flex !important; position: fixed !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+        z-index: 9999 !important; background: #ffffff !important; border-top: 1.5px solid var(--v19-gold-soft) !important;
+        box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08) !important; padding: 5px 4px calc(6px + env(safe-area-inset-bottom)) !important;
+      }
+      .v18-bnav-btn.v18-bnav-add { background: var(--v19-navy) !important; color: #ffffff !important; }
+      .v18-bnav-btn.active { background: var(--v19-navy-soft) !important; color: var(--v19-navy) !important; }
+    }
+    @media print { .v19-cal-pop, .v18-bottom-nav, .v18-more-sheet { display: none !important; } header { display: none !important; } }
+  </style>
 </head>
 <body>
   <!-- Optional App Passcode Lock Screen -->
@@ -2590,164 +2752,6 @@
     </div>
   </div>
 
-<script>
-
-    // === v19 Built-in Saturday-First Bengali Holiday Calendar + DD/MM/YYYY Display ===
-    const V19_CUSTOM_HOL_KEY = 'gazipur_diary_custom_holidays_v1';
-    const V19_BD_HOLIDAYS = {
-      '2026-02-21': 'শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস',
-      '2026-03-26': 'স্বাধীনতা ও জাতীয় দিবস',
-      '2026-04-14': 'পহেলা বৈশাখ',
-      '2026-05-01': 'মে দিবস ও বুদ্ধ পূর্ণিমা',
-      '2026-08-05': 'জুলাই গণঅভ্যুত্থান দিবস',
-      '2026-10-20': 'দুর্গাপূজা',
-      '2026-10-21': 'বিজয়া দশমী',
-      '2026-12-16': 'বিজয় দিবস',
-      '2026-12-25': 'বড়দিন',
-      '2027-01-24': 'শব-ই-বরাত*',
-      '2027-02-21': 'শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস',
-      '2027-03-05': 'জুমাতুল বিদা*',
-      '2027-03-07': 'শব-ই-কদর*',
-      '2027-03-08': 'ঈদুল ফিতর ছুটি*',
-      '2027-03-09': 'ঈদুল ফিতর ছুটি*',
-      '2027-03-10': 'ঈদুল ফিতর*',
-      '2027-03-11': 'ঈদুল ফিতর ছুটি*',
-      '2027-03-12': 'ঈদুল ফিতর ছুটি*',
-      '2027-03-26': 'স্বাধীনতা ও জাতীয় দিবস',
-      '2027-04-14': 'পহেলা বৈশাখ',
-      '2027-05-01': 'মে দিবস',
-      '2027-05-15': 'ঈদুল আজহা ছুটি*',
-      '2027-05-16': 'ঈদুল আজহা ছুটি*',
-      '2027-05-17': 'ঈদুল আজহা*',
-      '2027-05-18': 'ঈদুল আজহা ছুটি*',
-      '2027-05-19': 'ঈদুল আজহা ছুটি*',
-      '2027-05-20': 'ঈদুল আজহা ও বুদ্ধ পূর্ণিমা*',
-      '2027-06-16': 'আশুরা*',
-      '2027-08-05': 'জুলাই গণঅভ্যুত্থান দিবস',
-      '2027-08-15': 'ঈদ-ই-মিলাদুন্নবী*',
-      '2027-10-09': 'দুর্গাপূজা (নবমী)',
-      '2027-10-10': 'বিজয়া দশমী',
-      '2027-12-16': 'বিজয় দিবস',
-      '2027-12-25': 'বড়দিন'
-    };
-    function getV19CustomHolidays() {
-      try { return JSON.parse(localStorage.getItem(V19_CUSTOM_HOL_KEY) || '{}'); } catch(e) { return {}; }
-    }
-    function getV19HolidayName(iso) { return getV19CustomHolidays()[iso] || V19_BD_HOLIDAYS[iso] || ''; }
-    const V19_BN_MONTHS = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
-    const v19Bn = d => String(d).replace(/\d/g, x => '০১২৩৪৫৬৭৮৯'[x]);
-    function v19IsoToDMY(iso) {
-      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return 'DD/MM/YYYY';
-      const [y,m,d] = iso.split('-');
-      return `${d}/${m}/${y}`;
-    }
-    let v19ActiveInput = null, v19CalY = 2026, v19CalM = 11, v19PopEl = null;
-    function v19EnsurePop() {
-      if (v19PopEl) return v19PopEl;
-      v19PopEl = document.createElement('div');
-      v19PopEl.className = 'v19-cal-pop no-print';
-      v19PopEl.id = 'v19CalPop';
-      document.body.appendChild(v19PopEl);
-      document.addEventListener('click', e => {
-        if (!v19PopEl.contains(e.target) && !e.target.closest('.v19-date-btn')) v19PopEl.classList.remove('open');
-      });
-      return v19PopEl;
-    }
-    function v19OpenCal(input, anchorBtn) {
-      v19ActiveInput = input;
-      const val = input.value && /^\d{4}-\d{2}-\d{2}$/.test(input.value) ? input.value : getTodayISO();
-      const [y,m] = val.split('-').map(Number);
-      v19CalY = y; v19CalM = m - 1;
-      const pop = v19EnsurePop();
-      v19RenderCal();
-      pop.classList.add('open');
-      const r = anchorBtn.getBoundingClientRect();
-      const popW = Math.min(292, window.innerWidth - 20);
-      let left = Math.max(10, Math.min(r.left, window.innerWidth - popW - 10));
-      let top = r.bottom + 6;
-      if (top + 330 > window.innerHeight) top = Math.max(10, r.top - 320);
-      pop.style.left = left + 'px';
-      pop.style.top = top + 'px';
-    }
-    function v19ShiftCal(delta) {
-      v19CalM += delta;
-      if (v19CalM < 0) { v19CalM = 11; v19CalY--; }
-      if (v19CalM > 11) { v19CalM = 0; v19CalY++; }
-      v19RenderCal();
-    }
-    function v19PickDate(iso) {
-      if (!v19ActiveInput) return;
-      v19ActiveInput.value = iso;
-      v19ActiveInput.dispatchEvent(new Event('input', { bubbles: true }));
-      v19ActiveInput.dispatchEvent(new Event('change', { bubbles: true }));
-      if (v19ActiveInput._v19Btn) v19ActiveInput._v19Btn.querySelector('.v19-dt-txt').textContent = v19IsoToDMY(iso);
-      if (v19PopEl) v19PopEl.classList.remove('open');
-    }
-    function v19AddCustomHoliday() {
-      if (!v19ActiveInput) return;
-      const iso = v19ActiveInput.value || getTodayISO();
-      const name = prompt(`${v19IsoToDMY(iso)} তারিখের ছুটির নাম লিখুন (মুছতে ফাঁকা রাখুন):`, getV19HolidayName(iso));
-      if (name === null) return;
-      const custom = getV19CustomHolidays();
-      if (name.trim()) custom[iso] = name.trim();
-      else delete custom[iso];
-      localStorage.setItem(V19_CUSTOM_HOL_KEY, JSON.stringify(custom));
-      v19RenderCal();
-    }
-    function v19RenderCal() {
-      const pop = v19EnsurePop();
-      const first = new Date(v19CalY, v19CalM, 1);
-      const startOff = (first.getDay() + 1) % 7;
-      const daysInM = new Date(v19CalY, v19CalM + 1, 0).getDate();
-      const selISO = (v19ActiveInput && v19ActiveInput.value) || '';
-      let html = `<div class="v19-cal-hd"><button type="button" class="v19-cal-nav" onclick="v19ShiftCal(-1)">◀</button><span>${V19_BN_MONTHS[v19CalM]} ${v19Bn(v19CalY)}</span><button type="button" class="v19-cal-nav" onclick="v19ShiftCal(1)">▶</button></div><div class="v19-cal-dow"><div class="wk">শনি</div><div>রবি</div><div>সোম</div><div>মঙ্গল</div><div>বুধ</div><div>বৃহঃ</div><div class="wk">শুক্র</div></div><div class="v19-cal-days">`;
-      for (let i = 0; i < startOff; i++) html += `<div></div>`;
-      for (let d = 1; d <= daysInM; d++) {
-        const dt = new Date(v19CalY, v19CalM, d);
-        const iso = `${v19CalY}-${String(v19CalM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-        const isWknd = dt.getDay() === 5 || dt.getDay() === 6;
-        const hol = getV19HolidayName(iso);
-        const cls = ['v19-cal-day', isWknd ? 'wknd' : '', hol ? 'hol' : '', iso === selISO ? 'sel' : ''].filter(Boolean).join(' ');
-        const tip = hol ? `${hol} (কাজ যোগ করা যাবে)` : (isWknd ? 'সাপ্তাহিক ছুটি (কাজ যোগ করা যাবে)' : '');
-        html += `<button type="button" class="${cls}" title="${tip}" onclick="v19PickDate('${iso}')">${v19Bn(d)}</button>`;
-      }
-      html += `</div>`;
-      const holName = getV19HolidayName(selISO);
-      if (holName) html += `<div class="v19-cal-info">সরকারি/বিশেষ ছুটি: ${holName} (তবুও কাজ যোগ করা সচল)</div>`;
-      html += `<div class="v19-cal-foot"><span>🔴 সরকারি · শুক্র/শনি ছুটি</span><button type="button" class="btn-outline btn-sm" style="padding:2px 7px; font-size:10.5px;" onclick="v19AddCustomHoliday()">+ ছুটি যোগ</button></div>`;
-      pop.innerHTML = html;
-    }
-    function v19EnhanceDateInputs() {
-      document.querySelectorAll('input[type="date"]').forEach(inp => {
-        if (inp.dataset.v19Done) return;
-        inp.dataset.v19Done = '1';
-        const wrap = document.createElement('span');
-        wrap.className = 'v19-date-wrap';
-        inp.parentNode.insertBefore(wrap, inp);
-        wrap.appendChild(inp);
-        inp.classList.add('v19-date-native-hidden');
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'v19-date-btn';
-        btn.innerHTML = `<span class="v19-dt-txt">${v19IsoToDMY(inp.value)}</span><span style="opacity:.7;">📅</span>`;
-        btn.addEventListener('click', e => { e.stopPropagation(); v19OpenCal(inp, btn); });
-        inp._v19Btn = btn;
-        wrap.appendChild(btn);
-        const nextEl = wrap.nextElementSibling;
-        if (nextEl && nextEl.textContent && nextEl.textContent.includes('DD/MM/YYYY')) nextEl.style.display = 'none';
-        const desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-        Object.defineProperty(inp, 'value', {
-          get() { return desc.get.call(this); },
-          set(v) {
-            desc.set.call(this, v);
-            if (this._v19Btn) this._v19Btn.querySelector('.v19-dt-txt').textContent = v19IsoToDMY(v);
-          }
-        });
-      });
-    }
-    window.addEventListener('DOMContentLoaded', () => setTimeout(v19EnhanceDateInputs, 80));
-
-</script>
 </body></html>`);
       w.document.close();
     }
@@ -3925,168 +3929,7 @@
         th,td{border:1px solid #cbd5e1;padding:5px 6px;text-align:left;vertical-align:top;font-size:12px;}
         th{background:#f1f5f9;}
         ul{margin:4px 0;padding-left:18px;} li{margin-bottom:3px;}
-      
-    /* === v19 MINIMAL LIGHT PREMIUM DESIGN SYSTEM === */
-    :root {
-      --v19-navy: #14325c;
-      --v19-navy-soft: #eef3fa;
-      --v19-gold: #b8923a;
-      --v19-gold-soft: #ead9ae;
-      --v19-bg: #f5f7fa;
-      --v19-surface: #ffffff;
-      --v19-border: #e2e8f0;
-      --v19-border-strong: #cbd5e1;
-      --v19-ink: #0f172a;
-      --v19-muted: #64748b;
-      --v19-green: #059669;
-      --v19-green-soft: #ecfdf5;
-      --v19-red: #dc2626;
-      --v19-red-soft: #fef2f2;
-      --v19-amber: #d97706;
-      --v19-amber-soft: #fffbeb;
-    }
-
-    body { background: var(--v19-bg) !important; color: var(--v19-ink) !important; }
-
-    header {
-      background: #ffffff !important;
-      border-bottom: 2px solid var(--v19-gold) !important;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05) !important;
-      padding: 10px 16px !important;
-    }
-    header .wrap {
-      max-width: 1240px !important;
-      flex-wrap: nowrap !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 10px !important;
-    }
-    .brand-box { display: flex !important; align-items: center !important; gap: 11px !important; min-width: 0 !important; }
-    .header-logo {
-      width: 44px !important; height: 44px !important; border-radius: 11px !important;
-      border: 1.5px solid var(--v19-gold-soft) !important; background: #ffffff !important;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important; flex-shrink: 0 !important;
-    }
-    .hdr-text-wrap { min-width: 0; }
-    .hdr-line-firm { font-size: 18.5px !important; font-weight: 700 !important; color: var(--v19-navy) !important; line-height: 1.2 !important; display: block !important; }
-    .hdr-slim-sub { font-size: 12px !important; color: var(--v19-muted) !important; line-height: 1.35 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
-    .hdr-line-name { color: var(--v19-ink) !important; font-weight: 600 !important; display: inline !important; }
-    .hdr-line-contact { color: var(--v19-muted) !important; font-weight: 500 !important; display: inline !important; }
-    .sync-status {
-      background: var(--v19-green-soft) !important; border: 1px solid #a7f3d0 !important;
-      color: #065f46 !important; border-radius: 999px !important; padding: 5px 10px !important;
-      font-size: 11.5px !important; font-weight: 600 !important; white-space: nowrap !important;
-    }
-
-    .container { max-width: 1240px !important; padding: 14px 16px 36px !important; }
-
-    .tabs {
-      background: #ffffff !important; border: 1px solid var(--v19-border) !important;
-      border-radius: 12px !important; padding: 5px !important; gap: 4px !important;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
-    }
-    .tab-btn {
-      color: #475569 !important; font-size: 12.5px !important; padding: 7px 12px !important;
-      border-radius: 8px !important; border: none !important; background: transparent !important;
-    }
-    .tab-btn:hover { background: var(--v19-navy-soft) !important; color: var(--v19-navy) !important; }
-    .tab-btn.active { background: var(--v19-navy) !important; color: #ffffff !important; border: none !important; box-shadow: none !important; }
-
-    .stats { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 10px !important; margin-bottom: 14px !important; }
-    .stats .stat-box,
-    .stats .stat-box:nth-child(1),
-    .stats .stat-box:nth-child(2),
-    .stats .stat-box:nth-child(3),
-    .stats .stat-box:nth-child(4),
-    .stats .stat-box:nth-child(5) {
-      background: #ffffff !important; border: 1px solid var(--v19-border) !important;
-      border-top: 3px solid var(--v19-navy) !important; border-radius: 12px !important;
-      padding: 12px 14px !important; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
-      text-align: left !important;
-    }
-    .stats .stat-box .num { color: var(--v19-navy) !important; font-size: 24px !important; font-weight: 700 !important; line-height: 1.1 !important; }
-    .stats .stat-box .lbl { color: var(--v19-muted) !important; font-size: 11.5px !important; font-weight: 500 !important; margin-top: 2px !important; }
-    .stats .stat-box:nth-child(2) { border-top-color: var(--v19-green) !important; }
-    .stats .stat-box:nth-child(2) .num { color: var(--v19-green) !important; }
-    .stats .stat-box:nth-child(3) { border-top-color: var(--v19-gold) !important; }
-    .stats .stat-box:nth-child(3) .num { color: #8c6b1f !important; }
-    .stats .stat-box:nth-child(4) { background: var(--v19-red-soft) !important; border-color: #fecaca !important; border-top: 3px solid var(--v19-red) !important; }
-    .stats .stat-box:nth-child(4) .num { color: var(--v19-red) !important; }
-    .stats .stat-box:nth-child(4) .lbl { color: #991b1b !important; font-weight: 600 !important; }
-    .stats .stat-box:nth-child(5) { border-top-color: var(--v19-amber) !important; }
-    .stats .stat-box:nth-child(5) .num { color: var(--v19-amber) !important; }
-
-    .card { background: #ffffff !important; border: 1px solid var(--v19-border) !important; border-radius: 14px !important; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important; }
-    .card h2 { color: var(--v19-navy) !important; border-bottom: 1px solid #eef2f7 !important; font-size: 14.5px !important; }
-
-    .btn-primary, .btn-teal { background: var(--v19-navy) !important; border: 1px solid var(--v19-navy) !important; color: #ffffff !important; box-shadow: none !important; }
-    .btn-primary:hover, .btn-teal:hover { background: #0f2647 !important; }
-    .btn-green, .btn-amber, .btn-purple { background: #f8fafc !important; border: 1px solid var(--v19-border-strong) !important; color: #1e293b !important; }
-    .btn-green:hover, .btn-amber:hover, .btn-purple:hover { background: var(--v19-navy-soft) !important; border-color: var(--v19-navy) !important; color: var(--v19-navy) !important; }
-    .btn-danger { background: #fff5f5 !important; border: 1px solid #fecaca !important; color: #b91c1c !important; }
-    .btn-danger:hover { background: #dc2626 !important; border-color: #dc2626 !important; color: #ffffff !important; }
-    .btn-outline { background: #ffffff !important; border: 1px solid var(--v19-border-strong) !important; color: #334155 !important; }
-    .btn-outline:hover { background: var(--v19-navy-soft) !important; border-color: var(--v19-navy) !important; color: var(--v19-navy) !important; }
-
-    table th, table thead th { background: #f8fafc !important; color: var(--v19-navy) !important; border-bottom: 1.5px solid var(--v19-gold-soft) !important; font-weight: 700 !important; }
-    table td { border-bottom: 1px solid #eef2f7 !important; }
-    table tbody tr:hover td { background: #f8fafc !important; }
-
-    /* Built-in DD/MM/YYYY Calendar */
-    .v19-date-wrap { position: relative; display: inline-flex; align-items: center; }
-    .v19-date-btn {
-      display: inline-flex; align-items: center; justify-content: space-between; gap: 6px;
-      background: #ffffff; border: 1px solid var(--v19-border-strong); border-radius: 8px;
-      padding: 6px 9px; font-family: inherit; font-size: 12.5px; font-weight: 600;
-      color: var(--v19-ink); cursor: pointer; min-width: 122px; white-space: nowrap;
-    }
-    .v19-date-btn:hover { border-color: var(--v19-navy); }
-    .v19-cal-pop {
-      position: fixed; z-index: 99999; width: 292px; max-width: calc(100vw - 20px);
-      background: #ffffff; border: 1px solid var(--v19-border-strong); border-radius: 14px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22); padding: 12px; display: none;
-    }
-    .v19-cal-pop.open { display: block; }
-    .v19-cal-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-weight: 700; font-size: 13.5px; color: var(--v19-navy); }
-    .v19-cal-nav { border: 1px solid var(--v19-border); background: #f8fafc; border-radius: 7px; width: 28px; height: 28px; cursor: pointer; font-weight: 700; color: var(--v19-navy); }
-    .v19-cal-dow, .v19-cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
-    .v19-cal-dow div { font-size: 11px; font-weight: 700; color: var(--v19-muted); padding: 4px 0; }
-    .v19-cal-dow div.wk { color: #dc2626; }
-    .v19-cal-day { border: none; background: transparent; border-radius: 8px; padding: 6px 0; font-family: inherit; font-size: 12px; font-weight: 600; color: var(--v19-ink); cursor: pointer; position: relative; }
-    .v19-cal-day:hover { background: var(--v19-navy-soft); }
-    .v19-cal-day.wknd { color: #b91c1c; background: #fff5f5; }
-    .v19-cal-day.hol { color: #991b1b; background: #fee2e2; font-weight: 700; }
-    .v19-cal-day.hol::after { content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: #dc2626; }
-    .v19-cal-day.sel { background: var(--v19-navy) !important; color: #ffffff !important; }
-    .v19-cal-info { margin-top: 7px; background: var(--v19-amber-soft); border: 1px solid #fde68a; color: #92400e; font-size: 11px; font-weight: 600; padding: 5px 8px; border-radius: 7px; }
-    .v19-cal-foot { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--v19-border); font-size: 10.5px; color: var(--v19-muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .v19-date-native-hidden { position: absolute !important; width: 0 !important; height: 0 !important; opacity: 0 !important; pointer-events: none !important; }
-
-    @media (max-width: 768px) {
-      header { padding: 9px 11px !important; }
-      header .wrap { flex-wrap: nowrap !important; gap: 8px !important; }
-      .header-logo { width: 36px !important; height: 36px !important; }
-      .hdr-line-firm { font-size: 14.5px !important; }
-      .hdr-slim-sub { font-size: 10.5px !important; max-width: 195px; }
-      .sync-status { padding: 4px 8px !important; font-size: 10.5px !important; }
-      .container { padding: 10px 10px 92px !important; }
-      .tabs { display: none !important; }
-      .stats { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; overflow-x: visible !important; }
-      .stats .stat-box { padding: 9px 7px !important; text-align: center !important; }
-      .stats .stat-box .num { font-size: 19px !important; }
-      .stats .stat-box .lbl { font-size: 10px !important; }
-      .stats .stat-box:nth-child(3), .stats .stat-box:nth-child(5) { display: none !important; }
-      .v18-bottom-nav {
-        display: flex !important; position: fixed !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
-        z-index: 9999 !important; background: #ffffff !important; border-top: 1.5px solid var(--v19-gold-soft) !important;
-        box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08) !important; padding: 5px 4px calc(6px + env(safe-area-inset-bottom)) !important;
-      }
-      .v18-bnav-btn.v18-bnav-add { background: var(--v19-navy) !important; color: #ffffff !important; }
-      .v18-bnav-btn.active { background: var(--v19-navy-soft) !important; color: var(--v19-navy) !important; }
-    }
-    @media print { .v19-cal-pop, .v18-bottom-nav, .v18-more-sheet { display: none !important; } header { display: none !important; } }
-
-  </style></head><body>
+      </style></head><body>
         <h2>${h.firm} — দৈনিক ডায়েরি পাতা</h2>
         <div class="sub">${h.advName} | তারিখ: <strong>${formatDateBN(dt)}</strong></div>
         <h3>১. ধার্য মামলা (${regular.length})</h3>
@@ -4292,6 +4135,164 @@
       _v18OrigSwitchTab(tab, btn);
       syncV18BottomNav(tab);
     };
+
+</script>
+<script>
+
+    // === v19 Built-in Saturday-First Bengali Holiday Calendar + DD/MM/YYYY Display ===
+    const V19_CUSTOM_HOL_KEY = 'gazipur_diary_custom_holidays_v1';
+    const V19_BD_HOLIDAYS = {
+      '2026-02-21': 'শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস',
+      '2026-03-26': 'স্বাধীনতা ও জাতীয় দিবস',
+      '2026-04-14': 'পহেলা বৈশাখ',
+      '2026-05-01': 'মে দিবস ও বুদ্ধ পূর্ণিমা',
+      '2026-08-05': 'জুলাই গণঅভ্যুত্থান দিবস',
+      '2026-10-20': 'দুর্গাপূজা',
+      '2026-10-21': 'বিজয়া দশমী',
+      '2026-12-16': 'বিজয় দিবস',
+      '2026-12-25': 'বড়দিন',
+      '2027-01-24': 'শব-ই-বরাত*',
+      '2027-02-21': 'শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস',
+      '2027-03-05': 'জুমাতুল বিদা*',
+      '2027-03-07': 'শব-ই-কদর*',
+      '2027-03-08': 'ঈদুল ফিতর ছুটি*',
+      '2027-03-09': 'ঈদুল ফিতর ছুটি*',
+      '2027-03-10': 'ঈদুল ফিতর*',
+      '2027-03-11': 'ঈদুল ফিতর ছুটি*',
+      '2027-03-12': 'ঈদুল ফিতর ছুটি*',
+      '2027-03-26': 'স্বাধীনতা ও জাতীয় দিবস',
+      '2027-04-14': 'পহেলা বৈশাখ',
+      '2027-05-01': 'মে দিবস',
+      '2027-05-15': 'ঈদুল আজহা ছুটি*',
+      '2027-05-16': 'ঈদুল আজহা ছুটি*',
+      '2027-05-17': 'ঈদুল আজহা*',
+      '2027-05-18': 'ঈদুল আজহা ছুটি*',
+      '2027-05-19': 'ঈদুল আজহা ছুটি*',
+      '2027-05-20': 'ঈদুল আজহা ও বুদ্ধ পূর্ণিমা*',
+      '2027-06-16': 'আশুরা*',
+      '2027-08-05': 'জুলাই গণঅভ্যুত্থান দিবস',
+      '2027-08-15': 'ঈদ-ই-মিলাদুন্নবী*',
+      '2027-10-09': 'দুর্গাপূজা (নবমী)',
+      '2027-10-10': 'বিজয়া দশমী',
+      '2027-12-16': 'বিজয় দিবস',
+      '2027-12-25': 'বড়দিন'
+    };
+    function getV19CustomHolidays() {
+      try { return JSON.parse(localStorage.getItem(V19_CUSTOM_HOL_KEY) || '{}'); } catch(e) { return {}; }
+    }
+    function getV19HolidayName(iso) { return getV19CustomHolidays()[iso] || V19_BD_HOLIDAYS[iso] || ''; }
+    const V19_BN_MONTHS = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+    const v19Bn = d => String(d).replace(/\d/g, x => '০১২৩৪৫৬৭৮৯'[x]);
+    function v19IsoToDMY(iso) {
+      if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return 'DD/MM/YYYY';
+      const [y,m,d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+    let v19ActiveInput = null, v19CalY = 2026, v19CalM = 11, v19PopEl = null;
+    function v19EnsurePop() {
+      if (v19PopEl) return v19PopEl;
+      v19PopEl = document.createElement('div');
+      v19PopEl.className = 'v19-cal-pop no-print';
+      v19PopEl.id = 'v19CalPop';
+      document.body.appendChild(v19PopEl);
+      document.addEventListener('click', e => {
+        if (!v19PopEl.contains(e.target) && !e.target.closest('.v19-date-btn')) v19PopEl.classList.remove('open');
+      });
+      return v19PopEl;
+    }
+    function v19OpenCal(input, anchorBtn) {
+      v19ActiveInput = input;
+      const val = input.value && /^\d{4}-\d{2}-\d{2}$/.test(input.value) ? input.value : getTodayISO();
+      const [y,m] = val.split('-').map(Number);
+      v19CalY = y; v19CalM = m - 1;
+      const pop = v19EnsurePop();
+      v19RenderCal();
+      pop.classList.add('open');
+      const r = anchorBtn.getBoundingClientRect();
+      const popW = Math.min(292, window.innerWidth - 20);
+      let left = Math.max(10, Math.min(r.left, window.innerWidth - popW - 10));
+      let top = r.bottom + 6;
+      if (top + 330 > window.innerHeight) top = Math.max(10, r.top - 320);
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+    }
+    function v19ShiftCal(delta) {
+      v19CalM += delta;
+      if (v19CalM < 0) { v19CalM = 11; v19CalY--; }
+      if (v19CalM > 11) { v19CalM = 0; v19CalY++; }
+      v19RenderCal();
+    }
+    function v19PickDate(iso) {
+      if (!v19ActiveInput) return;
+      v19ActiveInput.value = iso;
+      v19ActiveInput.dispatchEvent(new Event('input', { bubbles: true }));
+      v19ActiveInput.dispatchEvent(new Event('change', { bubbles: true }));
+      if (v19ActiveInput._v19Btn) v19ActiveInput._v19Btn.querySelector('.v19-dt-txt').textContent = v19IsoToDMY(iso);
+      if (v19PopEl) v19PopEl.classList.remove('open');
+    }
+    function v19AddCustomHoliday() {
+      if (!v19ActiveInput) return;
+      const iso = v19ActiveInput.value || getTodayISO();
+      const name = prompt(`${v19IsoToDMY(iso)} তারিখের ছুটির নাম লিখুন (মুছতে ফাঁকা রাখুন):`, getV19HolidayName(iso));
+      if (name === null) return;
+      const custom = getV19CustomHolidays();
+      if (name.trim()) custom[iso] = name.trim();
+      else delete custom[iso];
+      localStorage.setItem(V19_CUSTOM_HOL_KEY, JSON.stringify(custom));
+      v19RenderCal();
+    }
+    function v19RenderCal() {
+      const pop = v19EnsurePop();
+      const first = new Date(v19CalY, v19CalM, 1);
+      const startOff = (first.getDay() + 1) % 7;
+      const daysInM = new Date(v19CalY, v19CalM + 1, 0).getDate();
+      const selISO = (v19ActiveInput && v19ActiveInput.value) || '';
+      let html = `<div class="v19-cal-hd"><button type="button" class="v19-cal-nav" onclick="v19ShiftCal(-1)">◀</button><span>${V19_BN_MONTHS[v19CalM]} ${v19Bn(v19CalY)}</span><button type="button" class="v19-cal-nav" onclick="v19ShiftCal(1)">▶</button></div><div class="v19-cal-dow"><div class="wk">শনি</div><div>রবি</div><div>সোম</div><div>মঙ্গল</div><div>বুধ</div><div>বৃহঃ</div><div class="wk">শুক্র</div></div><div class="v19-cal-days">`;
+      for (let i = 0; i < startOff; i++) html += `<div></div>`;
+      for (let d = 1; d <= daysInM; d++) {
+        const dt = new Date(v19CalY, v19CalM, d);
+        const iso = `${v19CalY}-${String(v19CalM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const isWknd = dt.getDay() === 5 || dt.getDay() === 6;
+        const hol = getV19HolidayName(iso);
+        const cls = ['v19-cal-day', isWknd ? 'wknd' : '', hol ? 'hol' : '', iso === selISO ? 'sel' : ''].filter(Boolean).join(' ');
+        const tip = hol ? `${hol} (কাজ যোগ করা যাবে)` : (isWknd ? 'সাপ্তাহিক ছুটি (কাজ যোগ করা যাবে)' : '');
+        html += `<button type="button" class="${cls}" title="${tip}" onclick="v19PickDate('${iso}')">${v19Bn(d)}</button>`;
+      }
+      html += `</div>`;
+      const holName = getV19HolidayName(selISO);
+      if (holName) html += `<div class="v19-cal-info">সরকারি/বিশেষ ছুটি: ${holName} (তবুও কাজ যোগ করা সচল)</div>`;
+      html += `<div class="v19-cal-foot"><span>🔴 সরকারি · শুক্র/শনি ছুটি</span><button type="button" class="btn-outline btn-sm" style="padding:2px 7px; font-size:10.5px;" onclick="v19AddCustomHoliday()">+ ছুটি যোগ</button></div>`;
+      pop.innerHTML = html;
+    }
+    function v19EnhanceDateInputs() {
+      document.querySelectorAll('input[type="date"]').forEach(inp => {
+        if (inp.dataset.v19Done) return;
+        inp.dataset.v19Done = '1';
+        const wrap = document.createElement('span');
+        wrap.className = 'v19-date-wrap';
+        inp.parentNode.insertBefore(wrap, inp);
+        wrap.appendChild(inp);
+        inp.classList.add('v19-date-native-hidden');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'v19-date-btn';
+        btn.innerHTML = `<span class="v19-dt-txt">${v19IsoToDMY(inp.value)}</span><span style="opacity:.7;">📅</span>`;
+        btn.addEventListener('click', e => { e.stopPropagation(); v19OpenCal(inp, btn); });
+        inp._v19Btn = btn;
+        wrap.appendChild(btn);
+        const nextEl = wrap.nextElementSibling;
+        if (nextEl && nextEl.textContent && nextEl.textContent.includes('DD/MM/YYYY')) nextEl.style.display = 'none';
+        const desc = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+        Object.defineProperty(inp, 'value', {
+          get() { return desc.get.call(this); },
+          set(v) {
+            desc.set.call(this, v);
+            if (this._v19Btn) this._v19Btn.querySelector('.v19-dt-txt').textContent = v19IsoToDMY(v);
+          }
+        });
+      });
+    }
+    window.addEventListener('DOMContentLoaded', () => setTimeout(v19EnhanceDateInputs, 80));
 
 </script>
 </body>
