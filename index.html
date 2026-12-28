@@ -980,6 +980,136 @@
       border-radius: 12px !important;
     }
 </style>
+
+<style id="v19-8-soft-theme">
+  @media screen {
+    :root {
+      --v19-navy: #264b7c;
+      --v19-navy-soft: #eaf0f8;
+      --v19-navy-border: #d5e0ee;
+      --v19-gold: #c6a962;
+      --v19-gold-soft: #f8f2e2;
+      --v19-canvas: #f4f7fb;
+    }
+    body {
+      background: linear-gradient(180deg, #f7f9fc 0%, #f1f5fa 100%) !important;
+      color: #1e2d44 !important;
+    }
+    header {
+      background: #ffffff !important;
+      border-bottom: 2px solid #dfd0a8 !important;
+      box-shadow: 0 2px 10px rgba(38, 75, 124, 0.06) !important;
+    }
+    #hdrFirmLine { color: #1f3f6c !important; }
+    .card, .home-card, .m-card {
+      background: #ffffff !important;
+      border: 1px solid #d9e3f0 !important;
+      box-shadow: 0 2px 8px rgba(38, 75, 124, 0.045) !important;
+    }
+    .kpi-card:first-child {
+      border-top: 3px solid #264b7c !important;
+      background: linear-gradient(180deg, #ffffff 0%, #f3f7fc 100%) !important;
+    }
+    .kpi-card:first-child .kpi-val { color: #264b7c !important; }
+    .kpi-card:nth-child(2) {
+      border-top: 3px solid #16a34a !important;
+      background: linear-gradient(180deg, #ffffff 0%, #f4fbf6 100%) !important;
+    }
+    .kpi-card:nth-child(3) {
+      border-top: 3px solid #dc2626 !important;
+      background: linear-gradient(180deg, #ffffff 0%, #fef6f6 100%) !important;
+    }
+    .tab-btn {
+      background: #ffffff !important;
+      color: #2b4568 !important;
+      border: 1px solid #d5e0ee !important;
+    }
+    .tab-btn.active {
+      background: #264b7c !important;
+      color: #ffffff !important;
+      border-color: #c6a962 !important;
+      box-shadow: 0 2px 6px rgba(38, 75, 124, 0.18) !important;
+    }
+    .btn-primary, .btn-teal {
+      background: #264b7c !important;
+      color: #ffffff !important;
+      border: 1px solid #264b7c !important;
+    }
+    .btn-primary:hover, .btn-teal:hover {
+      background: #1f3f6c !important;
+    }
+    .btn-outline {
+      background: #ffffff !important;
+      color: #264b7c !important;
+      border: 1px solid #c9d7e8 !important;
+    }
+    .btn-green {
+      background: #eef7f1 !important;
+      color: #166534 !important;
+      border: 1px solid #b9dfc6 !important;
+    }
+    .btn-danger {
+      background: #fef2f2 !important;
+      color: #b91c1c !important;
+      border: 1px solid #f4c4c4 !important;
+    }
+    .v18-bottom-nav {
+      background: #ffffff !important;
+      border-top: 1.5px solid #e2d3ae !important;
+      box-shadow: 0 -2px 10px rgba(38, 75, 124, 0.06) !important;
+    }
+    .v18-nav-btn.active {
+      background: #eaf0f8 !important;
+      color: #264b7c !important;
+    }
+    .v18-nav-add {
+      background: #264b7c !important;
+      border: 1px solid #c6a962 !important;
+      color: #ffffff !important;
+    }
+    /* Crisp, bold, unified Bengali numerals in inputs & search */
+    input, select, textarea {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif !important;
+      border-color: #cfdbea !important;
+      color: #182a45 !important;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #c6a962 !important;
+      outline: none !important;
+      box-shadow: 0 0 0 3px rgba(198, 169, 98, 0.18) !important;
+    }
+    #caseNo, #filterSearch, #filterThana {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif !important;
+      font-size: 17px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.02em !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+    #caseNoPreview {
+      font-size: 14px !important;
+      font-weight: 600 !important;
+      color: #264b7c !important;
+      letter-spacing: 0.015em !important;
+    }
+    .m-card-title {
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      color: #1e3a5f !important;
+      letter-spacing: 0.015em !important;
+    }
+    .m-card-actions {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+    }
+    #v19PendingFilterBar.hidden { display: none !important; }
+    .badge-side {
+      background: #eaf0f8 !important;
+      color: #264b7c !important;
+      border: 1px solid #d2deed !important;
+    }
+  }
+</style>
 </head>
 <body>
   <!-- Optional App Passcode Lock Screen -->
@@ -1028,6 +1158,7 @@
     <div class="tabs no-print">
       <button class="tab-btn active" onclick="switchTab('home', this)">🏠 আজকের ড্যাশবোর্ড</button>
       <button class="tab-btn" onclick="switchTab('list', this)">চলমান মামলা</button>
+      <button class="tab-btn" onclick="switchTab('pending_dates', this)">তারিখ বাকি</button>
       <button class="tab-btn" onclick="switchTab('notices', this)">লিগ্যাল নোটিশ</button>
       <button class="tab-btn" onclick="switchTab('chamber', this)">চেম্বার ওয়ার্ক</button>
       <button class="tab-btn" onclick="switchTab('tasks', this)">ডেইলি কাজ / নোট</button>
@@ -1217,7 +1348,9 @@
           <label>আমি কোন পক্ষে?</label>
           <select id="mySide" onchange="autoFillPartyFromClient()">
             <option value="বাদী">বাদী</option>
+            <option value="বাদীপক্ষ">বাদীপক্ষ</option>
             <option value="বিবাদী">বিবাদী</option>
+            <option value="বিবাদীপক্ষ">বিবাদীপক্ষ</option>
             <option value="আসামী">আসামী</option>
             <option value="১ম পক্ষ">১ম পক্ষ</option>
             <option value="২য় পক্ষ">২য় পক্ষ</option>
@@ -1532,6 +1665,11 @@
       <div id="todayTasksBanner" class="task-box hidden"></div>
       <div class="plain-sheet-title" id="plainSheetTitle"></div>
       <h2 class="no-print" id="listHeading">চলমান মামলা</h2>
+      <div id="v19PendingFilterBar" class="no-print hidden" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px;">
+        <button type="button" class="btn-sm btn-primary" data-pm="all" onclick="setV19PendingMode('all')">সব বাকি</button>
+        <button type="button" class="btn-sm btn-outline" data-pm="missing" onclick="setV19PendingMode('missing')">তারিখ দেওয়া হয়নি</button>
+        <button type="button" class="btn-sm btn-outline" data-pm="overdue" onclick="setV19PendingMode('overdue')">তারিখ পেরিয়ে গেছে</button>
+      </div>
 
       <!-- Desktop Table View -->
       <div class="table-wrap">
@@ -1554,6 +1692,7 @@
 
       <!-- Mobile Card View -->
       <div class="mobile-cards" id="mobileCaseList"></div>
+      <div id="v19LoadMoreWrap" class="no-print" style="text-align:center;margin:14px 0 4px;"></div>
     </div>
   </div>
 
@@ -2020,7 +2159,7 @@
 
     function enToBnDigits(str) {
       const bn = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-      return String(str || '').replace(/\d/g, d => bn[Number(d)]);
+      return String((str === null || str === undefined) ? '' : str).replace(/\d/g, d => bn[Number(d)]);
     }
 
     function bnToEnDigits(str) {
@@ -2181,7 +2320,7 @@
     }
 
     function formatFullCaseNo(rawNo, caseType, policeStation) {
-      const clean = (rawNo || '').trim();
+      const clean = enToBnDigits((rawNo || '').trim());
       if (!clean) return '';
       if (clean.includes('মামলা নং') || clean.includes('মোকদ্দমা নং') || clean.includes('মোং নং')) {
         return clean;
@@ -2280,7 +2419,7 @@
       if (tab === 'scanner') { const k = document.getElementById('aiApiKey'); if (k) k.value = localStorage.getItem('gazipur_diary_gemini_key') || ''; }
       if (tab === 'notices') { chamberFilterMode = 'notices'; tab = 'chamber'; updateChamberTabUI(); renderChamberItems(); }
       else if (tab === 'chamber') { chamberFilterMode = 'chamber'; updateChamberTabUI(); renderChamberItems(); }
-      const showList = (tab === 'list' || tab === 'disposed' || tab === 'overdue');
+      const showList = (tab === 'list' || tab === 'disposed' || tab === 'overdue' || tab === 'pending_dates');
       document.getElementById('filterSection').classList.toggle('hidden', !showList);
       document.getElementById('mainListCard').classList.toggle('hidden', !showList);
 
@@ -2289,9 +2428,13 @@
         const titles = {
           list: 'চলমান মামলা',
           disposed: 'নিষ্পত্তি হওয়া মামলার আর্কাইভ',
-          overdue: '⚠️ তারিখ আপডেট বাকি (Overdue) চলমান মামলাসমূহ'
+          overdue: '⚠️ তারিখ আপডেট বাকি (Overdue) চলমান মামলাসমূহ',
+          pending_dates: '⏳ তারিখ বাকি (তারিখ দেওয়া হয়নি ও পেরিয়ে যাওয়া মামলা)'
         };
+        window._v19ListLimit = 45;
         document.getElementById('listHeading').innerText = titles[tab] || titles.list;
+        const _pf = document.getElementById('v19PendingFilterBar');
+        if (_pf) _pf.classList.toggle('hidden', tab !== 'pending_dates');
         renderCases();
       } else if (tab === 'chamber') {
         renderChamberItems();
@@ -2364,6 +2507,15 @@
       };
 
       const idx = cases.findIndex(x => x.id === item.id);
+      if (idx < 0 && item.caseNo) {
+        const _normKey = s => bnToEnDigits(String(s || '')).replace(/\s+/g, ' ').trim().toLowerCase();
+        const dup = cases.find(x => _normKey(x.caseNo) === _normKey(item.caseNo) && _normKey(x.courtName) === _normKey(item.courtName));
+        if (dup) {
+          const stLbl = dup.caseStatus || 'চলমান';
+          const ok = confirm(`সতর্কবার্তা: "${dup.caseNo}" (${dup.courtName}) মামলাটি ইতিমধ্যেই "${stLbl}" অবস্থায় তালিকায় আছে!\n\n• Cancel চেপে আগের মামলাটি এডিট করুন (ডুপ্লিকেট হবে না)।\n• তবুও নতুন আলাদা কপি যোগ করতে চাইলে OK চাপুন।`);
+          if (!ok) return;
+        }
+      }
       if (idx >= 0) {
         const old = cases[idx];
         const history = Array.isArray(old.history) ? [...old.history] : [];
@@ -2425,7 +2577,12 @@
       } else {
         document.getElementById('courtName').value = c.courtName || GAZIPUR_COURTS[0];
       }
-      document.getElementById('mySide').value = c.mySide || 'বাদী পক্ষ';
+      const _msEl = document.getElementById('mySide');
+      const _msVal = c.mySide || 'বাদী';
+      if (_msVal && !Array.from(_msEl.options).some(o => o.value === _msVal)) {
+        _msEl.add(new Option(_msVal, _msVal));
+      }
+      _msEl.value = _msVal;
       document.getElementById('caseStatus').value = c.caseStatus || 'চলমান';
       document.getElementById('plaintiff').value = c.plaintiff || '';
       document.getElementById('defendant').value = c.defendant || '';
@@ -2558,6 +2715,14 @@
         } else if (activeView === 'overdue') {
           if (isClosedStatus(status)) return false;
           if (!c.nextDate || c.nextDate >= today) return false;
+        } else if (activeView === 'pending_dates') {
+          if (isClosedStatus(status)) return false;
+          const _pm = window._v19PendingMode || 'all';
+          const _isMiss = !c.nextDate;
+          const _isOver = !!c.nextDate && c.nextDate < today;
+          if (_pm === 'missing' && !_isMiss) return false;
+          if (_pm === 'overdue' && !_isOver) return false;
+          if (_pm === 'all' && !_isMiss && !_isOver) return false;
         } else {
           if (isClosedStatus(status)) return false;
         }
@@ -2623,7 +2788,19 @@
         return;
       }
 
-      tbody.innerHTML = list.map((c, i) => {
+      const _totalCount = list.length;
+      const _lim = window._v19ListLimit || 45;
+      const _visList = list.slice(0, _lim);
+      const _lmWrap = document.getElementById('v19LoadMoreWrap');
+      if (_lmWrap) {
+        if (_totalCount > _visList.length) {
+          const _rem = _totalCount - _visList.length;
+          _lmWrap.innerHTML = `<button type="button" class="btn-outline" style="padding:10px 22px;font-weight:700;" onclick="v19LoadMoreCases()">আরও দেখুন (বাকি ${enToBnDigits(_rem)} টি মামলা)</button>`;
+        } else {
+          _lmWrap.innerHTML = '';
+        }
+      }
+      tbody.innerHTML = _visList.map((c, i) => {
         const status = c.caseStatus || 'চলমান';
         const isOverdue = !isClosedStatus(status) && c.nextDate && c.nextDate < today;
         const isMissing = !isClosedStatus(status) && !c.nextDate;
@@ -2687,7 +2864,7 @@
         </tr>
       `}).join('');
 
-      mList.innerHTML = list.map((c, i) => {
+      mList.innerHTML = _visList.map((c, i) => {
         const status = c.caseStatus || 'চলমান';
         const isOverdue = !isClosedStatus(status) && c.nextDate && c.nextDate < today;
         const isMissing = !isClosedStatus(status) && !c.nextDate;
@@ -2706,11 +2883,13 @@
           <div class="m-card-row"><strong>পক্ষ:</strong> ${c.plaintiff || '—'} <strong>বনাম</strong> ${c.defendant || '—'}</div>
           ${c.mySide ? `<div class="m-card-row"><strong>আমার পক্ষ:</strong> <span class="badge badge-side">${c.mySide}</span>${c.caseRef ? ` &nbsp;<span class="badge badge-ref">রেফাঃ ${c.caseRef}</span>` : ''}</div>` : (c.caseRef ? `<div class="m-card-row"><span class="badge badge-ref">রেফাঃ ${c.caseRef}</span></div>` : '')}
           ${c.putUpDate ? `<div class="m-card-row"><span class="badge badge-putup">📌 পুট-আপ: ${formatDateBN(c.putUpDate)}${c.putUpNote ? ' — ' + c.putUpNote : ''}</span></div>` : ''}
-          <div class="m-card-row"><strong>পরবর্তী তারিখ:</strong> <strong style="color:${isOverdue ? '#b91c1c' : '#0f172a'};">${formatDateBN(c.nextDate)}</strong> &nbsp;|&nbsp; <strong>স্টেজ:</strong> ${c.nextStage || c.currentStage || '—'}</div>
+          <div class="m-card-row"><strong>পূর্ববর্তী:</strong> ${formatDateBN(c.prevDate)} &nbsp;|&nbsp; <strong>পরবর্তী:</strong> <strong style="color:${isOverdue ? '#b91c1c' : '#1e3a5f'};">${formatDateBN(c.nextDate)}</strong></div>
+          <div class="m-card-row"><strong>স্টেজ:</strong> ${c.nextStage || c.currentStage || '—'}</div>
           ${c.prepTag ? `<div class="m-card-row"><span class="badge badge-tag">${c.prepTag}</span></div>` : ''}
           <div class="m-card-actions">
             ${c.clientPhone ? `<a class="phone-link" style="margin:0;" href="tel:${c.clientPhone}">📞 কল</a>` : ''}
             <button class="${isOverdue ? 'btn-danger' : 'btn-teal'} btn-sm" onclick="openQuickUpdate('${c.id}')">${isOverdue ? '⚠️ তারিখ আপডেট' : 'তারিখ'}</button>
+            <button class="btn-outline btn-sm" onclick="openHistory('${c.id}')">হিস্ট্রি</button>
             <button class="btn-green btn-sm" onclick="openMsgModal('${c.id}')">মেসেজ</button>
             <details class="m-more-menu">
               <summary>⋮ আরও</summary>
@@ -2730,6 +2909,7 @@
     }
 
     function clearFilters() {
+      window._v19ListLimit = 45;
       document.getElementById('filterDate').value = '';
       document.getElementById('filterCourt').value = '';
       document.getElementById('filterThana').value = '';
@@ -4282,6 +4462,19 @@
       v19PopEl.id = 'v19CalPop';
       document.body.appendChild(v19PopEl);
       v19PopEl.addEventListener('click', e => { e.stopPropagation(); });
+      let _v19tx = 0, _v19ty = 0;
+      v19PopEl.addEventListener('touchstart', e => {
+        if (e.touches && e.touches.length === 1) { _v19tx = e.touches[0].clientX; _v19ty = e.touches[0].clientY; }
+      }, { passive: true });
+      v19PopEl.addEventListener('touchend', e => {
+        if (e.changedTouches && e.changedTouches.length === 1) {
+          const dx = e.changedTouches[0].clientX - _v19tx;
+          const dy = e.changedTouches[0].clientY - _v19ty;
+          if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            v19ShiftCal(dx < 0 ? 1 : -1);
+          }
+        }
+      }, { passive: true });
       document.addEventListener('click', e => {
         if (v19PopEl && v19PopEl.classList.contains('open') && !e.target.closest('.v19-cal-pop') && !e.target.closest('.v19-date-btn')) {
           v19PopEl.classList.remove('open');
@@ -4425,6 +4618,7 @@
         <button type="button" class="btn-outline btn-sm" onclick="toggleV18More(false)">বন্ধ করুন</button>
       </div>
       <div class="v18-more-grid">
+        <button type="button" class="v18-more-item" onclick="toggleV18More(false); v18Nav('pending_dates')">⏳ তারিখ বাকি</button>
         <button type="button" class="v18-more-item" onclick="toggleV18More(false); v18Nav('tasks')">📌 ডেইলি কাজ / To-Do</button>
         <button type="button" class="v18-more-item" onclick="toggleV18More(false); v18Nav('disposed')">🗂️ নিষ্পত্তি / আর্কাইভ</button>
         <button type="button" class="v18-more-item" onclick="toggleV18More(false); v18Nav('scanner')">📷 AI ডায়েরি স্ক্যানার</button>
@@ -4434,5 +4628,24 @@
       </div>
     </div>
   </div>
+
+<script>
+  window._v19PendingMode = 'all';
+  window._v19ListLimit = 45;
+  function setV19PendingMode(mode) {
+    window._v19PendingMode = mode || 'all';
+    window._v19ListLimit = 45;
+    document.querySelectorAll('#v19PendingFilterBar button[data-pm]').forEach(b => {
+      const isAct = b.getAttribute('data-pm') === window._v19PendingMode;
+      b.classList.toggle('btn-primary', isAct);
+      b.classList.toggle('btn-outline', !isAct);
+    });
+    if (typeof renderCases === 'function') renderCases();
+  }
+  function v19LoadMoreCases() {
+    window._v19ListLimit = (window._v19ListLimit || 45) + 45;
+    if (typeof renderCases === 'function') renderCases();
+  }
+</script>
 </body>
 </html>
