@@ -3230,8 +3230,9 @@
                   <div style="font-size:12px;color:#475569;margin-top:2px;">${c.courtName || '—'} | স্টেজ: <strong>${c.nextStage || c.currentStage || '—'}</strong></div>
                   <div style="font-size:12px;color:#334155;">${c.plaintiff || '—'} <strong>বনাম</strong> ${c.defendant || '—'} ${c.mySide ? `<span class="badge badge-side">${c.mySide}</span>` : ''}</div>
                 </div>
-                <div style="display:flex;gap:4px;flex-shrink:0;">
+                <div style="display:flex;gap:4px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;">
                   <button class="btn-teal btn-sm" onclick="openQuickUpdate('${c.id}')">তারিখ আপডেট</button>
+                  <button class="btn-amber btn-sm" onclick="openHistory('${c.id}')">হিস্ট্রি</button>
                   <button class="btn-green btn-sm" onclick="openMsgModal('${c.id}')">মেসেজ</button>
                 </div>
               </div>
