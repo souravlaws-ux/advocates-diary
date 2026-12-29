@@ -1103,6 +1103,7 @@
       gap: 6px !important;
     }
     #v19PendingFilterBar.hidden { display: none !important; }
+    .m-card-top .badge, .m-card-top > span { white-space: nowrap !important; flex-shrink: 0 !important; }
     .badge-side {
       background: #eaf0f8 !important;
       color: #264b7c !important;
@@ -2420,7 +2421,7 @@
     function formatFullCaseNo(rawNo, caseType, policeStation) {
       const clean = enToBnDigits((rawNo || '').trim());
       if (!clean) return '';
-      if (clean.includes('মামলা নং') || clean.includes('মোকদ্দমা নং') || clean.includes('মোং নং')) {
+      if (/মামলা নং|মোকদ্দমা নং|মোং নং|মোঃ নং|আপীল নং|রিভিশন নং|রিভিউ নং|ট্রাইব্যুনাল নং|অর্থজারী|জারি নং|মানি স্যুট/.test(clean) || clean.includes('নং-')) {
         return clean;
       }
       if (caseType === 'জি.আর' && policeStation) {
@@ -2607,7 +2608,15 @@
       const idx = cases.findIndex(x => x.id === item.id);
       if (idx < 0 && item.caseNo) {
         const _normKey = s => bnToEnDigits(String(s || '')).replace(/\s+/g, ' ').trim().toLowerCase();
-        const dup = cases.find(x => _normKey(x.caseNo) === _normKey(item.caseNo) && _normKey(x.courtName) === _normKey(item.courtName));
+        const _coreNo = s => {
+          const m = bnToEnDigits(String(s || '')).match(/\d+[\/\-\(\)]\d+(?:[\/\-\(\)]\d+)?/);
+          return m ? m[0].replace(/\s+/g, '') : '';
+        };
+        const _myCore = _coreNo(item.caseNo);
+        const dup = cases.find(x => _normKey(x.courtName) === _normKey(item.courtName) && (
+          _normKey(x.caseNo) === _normKey(item.caseNo) ||
+          (_myCore && _coreNo(x.caseNo) === _myCore)
+        ));
         if (dup) {
           const stLbl = dup.caseStatus || 'চলমান';
           const ok = confirm(`সতর্কবার্তা: "${dup.caseNo}" (${dup.courtName}) মামলাটি ইতিমধ্যেই "${stLbl}" অবস্থায় তালিকায় আছে!\n\n• Cancel চেপে আগের মামলাটি এডিট করুন (ডুপ্লিকেট হবে না)।\n• তবুও নতুন আলাদা কপি যোগ করতে চাইলে OK চাপুন।`);
