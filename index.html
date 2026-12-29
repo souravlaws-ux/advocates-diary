@@ -1147,6 +1147,25 @@
       text-align: left;
       word-break: break-word;
     }
+    .v19-oldno-badge, .v19-newno-badge {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .v19-oldno-badge {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    .v19-newno-badge {
+      background: #eaf0f8;
+      color: #264b7c;
+      border: 1px solid #c5d6ec;
+    }
     .v19-linked-badge:active {
       background: #f3e4b9;
     }
@@ -2656,6 +2675,8 @@
         }
         item.history = history;
         item.payments = Array.isArray(old.payments) ? old.payments : [];
+        item.prevCaseNo = old.prevCaseNo || '';
+        v19SyncTwoWayLink(item);
         cases[idx] = item;
       } else {
         item.history = [];
@@ -2666,6 +2687,7 @@
         if (item.nextDate) {
           item.history.unshift({ date: item.nextDate, stage: item.nextStage || '—', note: 'পরবর্তী ধার্য তারিখ' });
         }
+        v19SyncTwoWayLink(item);
         cases.unshift(item);
       }
 
@@ -2811,6 +2833,61 @@
       return c.courtName || '—';
     }
 
+    function v19CoreNo(s) {
+      const m = bnToEnDigits(String(s || '')).match(/\d+[\/\-\(\)]\d+(?:[\/\-\(\)]\d+)?/);
+      return m ? m[0].replace(/\s+/g, '') : '';
+    }
+
+    function getPrevCaseNo(c) {
+      if (!c) return '';
+      if (c.prevCaseNo && c.prevCaseNo !== c.caseNo) return c.prevCaseNo;
+      const hList = Array.isArray(c.history) ? c.history : [];
+      for (const h of hList) {
+        if (!isTransferLogEntry(h)) continue;
+        if (h.oldNo && h.oldNo !== c.caseNo) return h.oldNo;
+        const m = String(h.note || '').match(/পূর্বের নং:\s*(.+?)\s*→/);
+        if (m && m[1] && m[1].trim() && m[1].trim() !== '—' && m[1].trim() !== c.caseNo) return m[1].trim();
+      }
+      return '';
+    }
+
+    function getCaseNoOnDate(c, iso) {
+      if (!c) return 'নম্বর নেই';
+      const curNo = c.caseNo || 'নম্বর নেই';
+      if (!iso || c.nextDate === iso) return curNo;
+      const hList = Array.isArray(c.history) ? c.history : [];
+      const exactH = hList.find(h => h && h.date === iso && !isTransferLogEntry(h) && h.caseNoAtDate);
+      if (exactH) return exactH.caseNoAtDate;
+      const trLogs = hList
+        .filter(h => isTransferLogEntry(h) && h.date && h.date >= iso)
+        .sort((a, b) => a.date.localeCompare(b.date));
+      for (const tr of trLogs) {
+        if (tr.oldNo && tr.oldNo !== '—') return tr.oldNo;
+        const m = String(tr.note || '').match(/পূর্বের নং:\s*(.+?)\s*→/);
+        if (m && m[1] && m[1].trim() && m[1].trim() !== '—') return m[1].trim();
+      }
+      return curNo;
+    }
+
+    function v19SyncTwoWayLink(savedItem) {
+      if (!savedItem || !savedItem.linkedCases) return;
+      const selfCore = v19CoreNo(savedItem.caseNo);
+      const targetCore = v19CoreNo(savedItem.linkedCases);
+      // Prevent self-linking
+      if (selfCore && targetCore && targetCore === selfCore) {
+        savedItem.linkedCases = '';
+        return;
+      }
+      if (!targetCore || !savedItem.caseNo) return;
+      const target = cases.find(x => x && x.id !== savedItem.id && v19CoreNo(x.caseNo) === targetCore);
+      if (target) {
+        const tLinkCore = v19CoreNo(target.linkedCases);
+        if (!target.linkedCases || tLinkCore === targetCore) {
+          target.linkedCases = savedItem.caseNo;
+        }
+      }
+    }
+
     function getEffectivePrevDate(c) {
       if (!c) return '';
       if (c.prevDate) return c.prevDate;
@@ -2893,7 +2970,7 @@
         if (fSearch) {
           const normDig = s => String(s || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).toLowerCase();
           const qNorm = normDig(fSearch);
-          const hay = normDig(`${c.caseNo} ${c.caseType || ''} ${c.caseSection || ''} ${c.policeStation || ''} ${c.plaintiff} ${c.defendant} ${c.clientName || ''} ${c.clientPhone || ''} ${c.courtName} ${c.oppLawyer || ''} ${c.prepTag || ''} ${c.caseRef || ''} ${c.linkedCases || ''} ${c.putUpNote || ''}`);
+          const hay = normDig(`${c.caseNo} ${c.caseType || ''} ${c.caseSection || ''} ${c.policeStation || ''} ${c.plaintiff} ${c.defendant} ${c.clientName || ''} ${c.clientPhone || ''} ${c.courtName} ${c.oppLawyer || ''} ${c.prepTag || ''} ${c.caseRef || ''} ${c.linkedCases || ''} ${getPrevCaseNo(c)} ${c.putUpNote || ''}`);
           if (!hay.includes(qNorm)) return false;
         }
         return true;
@@ -2975,6 +3052,7 @@
           <td>${i + 1}${c.isPinned ? '<br><span class="pin-badge">📌 পিন</span>' : ''}</td>
           <td>
             <strong>${c.caseNo || 'নম্বর নেই'}</strong>
+            ${getPrevCaseNo(c) ? `<br><span class="v19-oldno-badge">পূর্বের নং: ${getPrevCaseNo(c)}</span>` : ''}
             ${c.caseNo ? `<button class="copy-btn no-print" onclick="copyText('${safeNo}')" title="মামলা নং কপি">📋</button>` : ''}
             ${c.caseType ? `<br><small style="color:#0f766e; font-weight:600;">${c.caseType}</small>` : ''}
             ${ageLbl ? ` <span class="badge badge-age">${ageLbl}</span>` : ''}
@@ -3036,7 +3114,7 @@
           <div class="m-card-top">
             <div>
               ${c.isPinned ? '<span class="pin-badge">📌 পিন</span> ' : ''}
-              <span class="m-card-title">${i + 1}. ${c.caseNo || 'নম্বর নেই'}</span>
+              <span class="m-card-title">${i + 1}. ${c.caseNo || 'নম্বর নেই'}</span>${getPrevCaseNo(c) ? `<br><span class="v19-oldno-badge">পূর্বের নং: ${getPrevCaseNo(c)}</span>` : ''}
               ${c.caseSection ? `<br><span class="badge badge-sec">ধারা: ${c.caseSection}</span>` : ''}
             </div>
             ${getDateStatusBadge(c)}
@@ -3499,7 +3577,10 @@
       const id = document.getElementById('trCaseId').value;
       const newCourt = document.getElementById('trNewCourt').value;
       const newType = (document.getElementById('trNewType') ? document.getElementById('trNewType').value.trim() : '');
-      const newNo = (document.getElementById('trNewCaseNo') ? document.getElementById('trNewCaseNo').value.trim() : '');
+      const _rawNewNo = (document.getElementById('trNewCaseNo') ? document.getElementById('trNewCaseNo').value.trim() : '');
+      const idxPre = cases.findIndex(x => x.id === id);
+      const _effType = newType || (idxPre >= 0 ? (cases[idxPre].caseType || '') : '');
+      const newNo = _rawNewNo ? formatFullCaseNo(enToBnDigits(_rawNewNo), _effType, '') : '';
       const note = document.getElementById('trNote').value.trim();
       const idx = cases.findIndex(x => x.id === id);
       if (idx < 0) return;
@@ -3517,10 +3598,13 @@
         c.history.push({ date: c.prevDate, stage: c.currentStage || '—', courtName: oldCourt, note: 'বদলির পূর্ববর্তী তারিখ' });
       }
       const noPart = newNo ? ` (পূর্বের নং: ${oldNo} → নতুন নং: ${newNo})` : '';
-      c.history.unshift({ date: todayIso, stage: 'আদালত বদলি', oldCourt, newCourt, note: `পূর্বের আদালত: ${oldCourt} → নতুন আদালত: ${newCourt}${noPart}${note ? ' [' + note + ']' : ''}` });
+      c.history.unshift({ date: todayIso, stage: 'আদালত বদলি', oldCourt, newCourt, oldNo: newNo ? oldNo : '', newNo: newNo || '', note: `পূর্বের আদালত: ${oldCourt} → নতুন আদালত: ${newCourt}${noPart}${note ? ' [' + note + ']' : ''}` });
       c.courtName = newCourt;
       if (newType) c.caseType = newType;
-      if (newNo) c.caseNo = newNo;
+      if (newNo && newNo !== oldNo) {
+        c.prevCaseNo = oldNo;
+        c.caseNo = newNo;
+      }
       cases[idx] = c;
       persistAll();
       if (document.getElementById('trNewType')) document.getElementById('trNewType').value = '';
@@ -4467,7 +4551,10 @@
           <div class="v19-home-mini" style="border:1px solid ${bd};border-radius:10px;padding:10px 12px;margin-bottom:8px;background:${bg};">
             <div class="v19-home-mini-flex">
               <div class="v19-home-mini-info">
-                <strong class="v19-home-mini-title">${c.caseNo || 'নম্বর নেই'}</strong>
+                <strong class="v19-home-mini-title">${getCaseNoOnDate(c, activeDay)}</strong>
+                ${(getCaseNoOnDate(c, activeDay) !== (c.caseNo || 'নম্বর নেই'))
+                  ? `<div style="margin-top:2px;"><span class="v19-newno-badge">→ নতুন নং: ${c.caseNo || ''}</span></div>`
+                  : (getPrevCaseNo(c) ? `<div style="margin-top:2px;"><span class="v19-oldno-badge">পূর্বের নং: ${getPrevCaseNo(c)}</span></div>` : '')}
                 ${getDateContextBadge(c, activeDay) || (c.putUpDate === activeDay ? `<span class="badge badge-putup" style="margin-left:4px;">📌 পুট-আপ</span>` : '')}
                 <div style="font-size:12.5px;color:#475569;margin-top:3px;">${getCourtOnDate(c, activeDay)} | স্টেজ: <strong>${c.nextStage || c.currentStage || '—'}</strong></div>
                 <div style="font-size:12.5px;color:#334155;margin-top:2px;">${c.plaintiff || '—'} <strong>বনাম</strong> ${c.defendant || '—'} ${c.mySide ? `<span class="badge badge-side">${c.mySide}</span>` : ''}</div>
