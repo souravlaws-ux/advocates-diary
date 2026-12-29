@@ -1130,6 +1130,26 @@
       color: #264b7c;
       cursor: pointer;
     }
+    .v19-linked-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      margin-top: 2px;
+      border-radius: 999px;
+      border: 1px solid #d5c38f;
+      background: #fcf7e8;
+      color: #6f520d;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 100%;
+      text-align: left;
+      word-break: break-word;
+    }
+    .v19-linked-badge:active {
+      background: #f3e4b9;
+    }
     .v19-qchip:active {
       background: #264b7c;
       color: #ffffff;
@@ -2873,7 +2893,7 @@
         if (fSearch) {
           const normDig = s => String(s || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).toLowerCase();
           const qNorm = normDig(fSearch);
-          const hay = normDig(`${c.caseNo} ${c.caseType || ''} ${c.caseSection || ''} ${c.policeStation || ''} ${c.plaintiff} ${c.defendant} ${c.clientName || ''} ${c.clientPhone || ''} ${c.courtName} ${c.oppLawyer || ''} ${c.prepTag || ''} ${c.caseRef || ''} ${c.putUpNote || ''}`);
+          const hay = normDig(`${c.caseNo} ${c.caseType || ''} ${c.caseSection || ''} ${c.policeStation || ''} ${c.plaintiff} ${c.defendant} ${c.clientName || ''} ${c.clientPhone || ''} ${c.courtName} ${c.oppLawyer || ''} ${c.prepTag || ''} ${c.caseRef || ''} ${c.linkedCases || ''} ${c.putUpNote || ''}`);
           if (!hay.includes(qNorm)) return false;
         }
         return true;
@@ -2959,6 +2979,7 @@
             ${c.caseType ? `<br><small style="color:#0f766e; font-weight:600;">${c.caseType}</small>` : ''}
             ${ageLbl ? ` <span class="badge badge-age">${ageLbl}</span>` : ''}
             ${c.caseSection ? `<br><span class="badge badge-sec">ধারা: ${c.caseSection}</span>` : ''}
+            ${c.linkedCases ? `<br><button type="button" class="v19-linked-badge" onclick="v19JumpToLinked('${String(c.linkedCases).replace(/'/g, "\\'")}')">🔗 ${c.linkedCases}</button>` : ''}
             ${c.policeStation ? `<br><small style="color:#334155;"><strong>থানা:</strong> ${c.policeStation}</small>` : ''}
             <br><small style="color:#475569;">${c.courtName || '—'}${c.courtRoom ? ` (${c.courtRoom})` : ''}</small>
             <br><span class="badge ${statusClass}">${status}</span>
@@ -3023,6 +3044,7 @@
           <div class="m-card-row"><strong>আদালত:</strong> ${c.courtName || '—'}${c.courtRoom ? ` (${c.courtRoom})` : ''}</div>
           <div class="m-card-row"><strong>পক্ষ:</strong> ${c.plaintiff || '—'} <strong>বনাম</strong> ${c.defendant || '—'}</div>
           ${c.mySide ? `<div class="m-card-row"><strong>আমার পক্ষ:</strong> <span class="badge badge-side">${c.mySide}</span>${c.caseRef ? ` &nbsp;<span class="badge badge-ref">রেফাঃ ${c.caseRef}</span>` : ''}</div>` : (c.caseRef ? `<div class="m-card-row"><span class="badge badge-ref">রেফাঃ ${c.caseRef}</span></div>` : '')}
+          ${c.linkedCases ? `<div class="m-card-row"><button type="button" class="v19-linked-badge" onclick="v19JumpToLinked('${String(c.linkedCases).replace(/'/g, "\\'")}')">🔗 সম্পর্কিত: ${c.linkedCases}</button></div>` : ''}
           ${c.putUpDate ? `<div class="m-card-row"><span class="badge badge-putup">📌 পুট-আপ: ${formatDateBN(c.putUpDate)}${c.putUpNote ? ' — ' + c.putUpNote : ''}</span></div>` : ''}
           <div class="m-card-row"><strong>পূর্ববর্তী:</strong> ${formatDateBN(getEffectivePrevDate(c))} &nbsp;|&nbsp; <strong>পরবর্তী:</strong> <strong style="color:${isOverdue ? '#b91c1c' : '#1e3a5f'};">${formatDateBN(c.nextDate)}</strong></div>
           <div class="m-card-row"><strong>স্টেজ:</strong> ${c.nextStage || c.currentStage || '—'}</div>
@@ -4449,6 +4471,7 @@
                 ${getDateContextBadge(c, activeDay) || (c.putUpDate === activeDay ? `<span class="badge badge-putup" style="margin-left:4px;">📌 পুট-আপ</span>` : '')}
                 <div style="font-size:12.5px;color:#475569;margin-top:3px;">${getCourtOnDate(c, activeDay)} | স্টেজ: <strong>${c.nextStage || c.currentStage || '—'}</strong></div>
                 <div style="font-size:12.5px;color:#334155;margin-top:2px;">${c.plaintiff || '—'} <strong>বনাম</strong> ${c.defendant || '—'} ${c.mySide ? `<span class="badge badge-side">${c.mySide}</span>` : ''}</div>
+                ${c.linkedCases ? `<div style="margin-top:4px;"><button type="button" class="v19-linked-badge" onclick="v19JumpToLinked('${String(c.linkedCases).replace(/'/g, "\\'")}')">🔗 সম্পর্কিত: ${c.linkedCases}</button></div>` : ''}
               </div>
               <div class="v19-home-mini-actions">
                 <button class="btn-teal btn-sm" onclick="openQuickUpdate('${c.id}')">তারিখ আপডেট</button>
@@ -4837,6 +4860,18 @@
     el.value = iso;
     el.dispatchEvent(new Event('input', { bubbles: true }));
     el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function v19JumpToLinked(rawText) {
+    const t = String(rawText || '').trim();
+    if (!t) return;
+    const m = bnToEnDigits(t).match(/\d+[\/\-\(\)]\d+(?:[\/\-\(\)]\d+)?/);
+    const query = m ? m[0] : t;
+    clearFilters();
+    const f = document.getElementById('filterSearch');
+    if (f) f.value = query;
+    switchTab('list', findTabBtn('list'));
+    renderCases();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   function v19HomeQuickSearch() {
     const inp = document.getElementById('homeQuickSearch');
