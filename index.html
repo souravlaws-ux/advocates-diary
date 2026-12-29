@@ -1110,6 +1110,86 @@
     }
   }
 </style>
+
+<style id="v19-10-mobile-ux">
+  @media screen {
+    .v19-qdate-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .v19-qchip {
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid #c9d7e8;
+      background: #f4f7fb;
+      color: #264b7c;
+      cursor: pointer;
+    }
+    .v19-qchip:active {
+      background: #264b7c;
+      color: #ffffff;
+    }
+    .v19-home-mini-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .v19-home-mini-info { min-width: 0; flex: 1; }
+    .v19-home-mini-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e3a5f;
+      letter-spacing: 0.015em;
+    }
+    .v19-home-mini-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    @media (max-width: 640px) {
+      .v19-home-mini-flex {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .v19-home-mini-title {
+        font-size: 15.5px;
+      }
+      .v19-home-mini-actions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1.35fr 0.85fr 0.9fr;
+        gap: 6px;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed #dce4ef;
+      }
+      .v19-home-mini-actions button {
+        width: 100%;
+        min-height: 38px;
+        justify-content: center;
+        font-size: 13px !important;
+      }
+      .m-card-actions button, .m-card-actions a.phone-link {
+        min-height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .v19-qchip {
+        min-height: 34px;
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+    }
+  }
+</style>
 </head>
 <body>
   <!-- Optional App Passcode Lock Screen -->
@@ -1180,9 +1260,16 @@
     <!-- Home Dashboard (Today's Cause List + To-Do + Weekly Strip + Overdue Quick Update) -->
     <div id="homeDashboardSection" class="no-print">
       <div class="card" style="padding:14px 16px; margin-bottom:12px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div style="display:flex; gap:6px; align-items:center; margin-bottom:10px;">
+          <input type="text" id="homeQuickSearch" placeholder="🔍 মামলা নং, নাম বা ফোন দিয়ে দ্রুত খুঁজুন..." style="flex:1; min-width:0; padding:10px 12px; font-size:15.5px; font-weight:600; border:1px solid #cfdbea; border-radius:10px; background:#f8fafd;" onkeydown="if(event.key==='Enter') v19HomeQuickSearch()" />
+          <button type="button" class="btn-primary btn-sm" style="min-height:42px; padding:0 14px; white-space:nowrap;" onclick="v19HomeQuickSearch()">খুঁজুন</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
           <h2 style="margin:0; font-size:15.5px;">সাপ্তাহিক ভিউ</h2>
-          <button class="btn-outline btn-sm" onclick="switchTab('list', findTabBtn('list'))">সব মামলা ও ফিল্টার →</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn-outline btn-sm" style="border-color:#e2c682 !important; color:#8a6510 !important; background:#fdf8ea !important;" onclick="switchTab('pending_dates', findTabBtn('pending_dates'))">⏳ তারিখ বাকি</button>
+            <button type="button" class="btn-outline btn-sm" onclick="switchTab('list', findTabBtn('list'))">সব মামলা →</button>
+          </div>
         </div>
         <div id="weeklyStrip" style="display:grid; grid-template-columns:repeat(7, minmax(84px, 1fr)); gap:6px; overflow-x:auto; padding-bottom:4px;"></div>
       </div>
@@ -1709,6 +1796,12 @@
         <div>
           <label>নতুন পরবর্তী তারিখ (Next Date)</label>
           <input type="date" id="updNextDate" onchange="checkHolidayAlert(this.value, 'updDateWarn')" /><div id="updDateWarn" style="font-size:11.5px;color:#b45309;font-weight:600;margin-top:2px;"></div>
+          <div class="v19-qdate-chips">
+            <button type="button" class="v19-qchip" onclick="v19QuickAddDate('updNextDate', 7, 0)">+৭ দিন</button>
+            <button type="button" class="v19-qchip" onclick="v19QuickAddDate('updNextDate', 15, 0)">+১৫ দিন</button>
+            <button type="button" class="v19-qchip" onclick="v19QuickAddDate('updNextDate', 0, 1)">+১ মাস</button>
+            <button type="button" class="v19-qchip" onclick="v19QuickAddDate('updNextDate', 0, 2)">+২ মাস</button>
+          </div>
         </div>
         <div>
           <label>নতুন পরবর্তী স্টেজ (Next Stage)</label>
@@ -1730,11 +1823,16 @@
         </div>
       </div>
       <div style="margin-top:10px;">
+        <label>আদালত পরিবর্তন / বদলি (ঐচ্ছিক — না বদলালে আগেরটাই থাকবে)</label>
+        <select id="updNewCourt"></select>
+      </div>
+      <div style="margin-top:10px;">
         <label>আজকের তারিখের কার্যক্রম / সংক্ষিপ্ত নোট (ঐচ্ছিক)</label>
         <input type="text" id="updNote" placeholder="যেমন: সময় আবেদন মঞ্জুর / জবাব দাখিল হয়েছে" />
       </div>
       <div class="btn-row">
         <button class="btn-primary" onclick="confirmQuickUpdate()">আপডেট ও হিস্ট্রিতে সেভ করুন</button>
+        <button type="button" class="btn-outline" onclick="const _id=document.getElementById('updCaseId').value; closeModal('updateDateModal'); openTransferModal(_id);">🔄 আদালত বদলি</button>
         <button class="btn-outline" onclick="closeModal('updateDateModal')">বাতিল</button>
       </div>
     </div>
@@ -2661,10 +2759,44 @@
     // 4-step Smart Sorting: Pinned -> Upcoming (soonest first) -> Overdue (oldest overdue first) -> Blank
 
     // Checks if a case belongs on a causelist date (current, prev, put-up, OR history log)
+    function isTransferLogEntry(h) {
+      return !!h && String(h.stage || '').includes('আদালত বদলি');
+    }
+
+    function getCourtOnDate(c, iso) {
+      if (!c) return '—';
+      if (!iso || c.nextDate === iso) return c.courtName || '—';
+      const hList = Array.isArray(c.history) ? c.history : [];
+      // 1. Direct snapshot on that date's hearing entry
+      const exactH = hList.find(h => h && h.date === iso && !isTransferLogEntry(h) && h.courtName);
+      if (exactH) return exactH.courtName;
+      // 2. Fallback: parse oldCourt from any 'আদালত বদলি' log on or after iso
+      const trLogs = hList
+        .filter(h => isTransferLogEntry(h) && h.date && h.date >= iso)
+        .sort((a, b) => a.date.localeCompare(b.date));
+      for (const tr of trLogs) {
+        if (tr.oldCourt) return tr.oldCourt;
+        const m = String(tr.note || '').match(/পূর্বের আদালত:\s*(.+?)\s*→/);
+        if (m && m[1] && m[1].trim() !== '—') return m[1].trim();
+      }
+      return c.courtName || '—';
+    }
+
+    function getEffectivePrevDate(c) {
+      if (!c) return '';
+      if (c.prevDate) return c.prevDate;
+      const hList = Array.isArray(c.history) ? c.history : [];
+      const candidates = hList
+        .filter(h => h && h.date && !isTransferLogEntry(h) && h.date !== c.nextDate)
+        .map(h => h.date)
+        .sort((a, b) => b.localeCompare(a));
+      return candidates[0] || '';
+    }
+
     function appearsOnDate(c, iso) {
       if (!iso) return true;
       if (c.nextDate === iso || c.prevDate === iso || c.putUpDate === iso) return true;
-      if (Array.isArray(c.history) && c.history.some(h => h && h.date === iso)) return true;
+      if (Array.isArray(c.history) && c.history.some(h => h && h.date === iso && !isTransferLogEntry(h))) return true;
       return false;
     }
 
@@ -2830,7 +2962,7 @@
             ${c.oppLawyer ? `<br><small style="color:#64748b;"><strong>প্রতিপক্ষ আইনজীবী:</strong> ${c.oppLawyer}</small>` : ''}
           </td>
           <td>
-            <small>পূর্ব: ${formatDateBN(c.prevDate)}</small><br>
+            <small>পূর্ব: ${formatDateBN(getEffectivePrevDate(c))}</small><br>
             <strong style="color:${isOverdue ? '#b91c1c' : '#0f172a'};">পরবর্তী: ${formatDateBN(c.nextDate)}</strong>${c.putUpDate ? `<br><span class="badge badge-putup">📌 পুট-আপ: ${formatDateBN(c.putUpDate)}${c.putUpNote ? ' — ' + c.putUpNote : ''}</span>` : ''}<br>
             ${getDateContextBadge(c, document.getElementById('filterDate').value) || getDateStatusBadge(c)}
           </td>
@@ -2883,7 +3015,7 @@
           <div class="m-card-row"><strong>পক্ষ:</strong> ${c.plaintiff || '—'} <strong>বনাম</strong> ${c.defendant || '—'}</div>
           ${c.mySide ? `<div class="m-card-row"><strong>আমার পক্ষ:</strong> <span class="badge badge-side">${c.mySide}</span>${c.caseRef ? ` &nbsp;<span class="badge badge-ref">রেফাঃ ${c.caseRef}</span>` : ''}</div>` : (c.caseRef ? `<div class="m-card-row"><span class="badge badge-ref">রেফাঃ ${c.caseRef}</span></div>` : '')}
           ${c.putUpDate ? `<div class="m-card-row"><span class="badge badge-putup">📌 পুট-আপ: ${formatDateBN(c.putUpDate)}${c.putUpNote ? ' — ' + c.putUpNote : ''}</span></div>` : ''}
-          <div class="m-card-row"><strong>পূর্ববর্তী:</strong> ${formatDateBN(c.prevDate)} &nbsp;|&nbsp; <strong>পরবর্তী:</strong> <strong style="color:${isOverdue ? '#b91c1c' : '#1e3a5f'};">${formatDateBN(c.nextDate)}</strong></div>
+          <div class="m-card-row"><strong>পূর্ববর্তী:</strong> ${formatDateBN(getEffectivePrevDate(c))} &nbsp;|&nbsp; <strong>পরবর্তী:</strong> <strong style="color:${isOverdue ? '#b91c1c' : '#1e3a5f'};">${formatDateBN(c.nextDate)}</strong></div>
           <div class="m-card-row"><strong>স্টেজ:</strong> ${c.nextStage || c.currentStage || '—'}</div>
           ${c.prepTag ? `<div class="m-card-row"><span class="badge badge-tag">${c.prepTag}</span></div>` : ''}
           <div class="m-card-actions">
@@ -3267,6 +3399,15 @@
       document.getElementById('updNextDate').value = '';
       document.getElementById('updNextStage').value = c.nextStage || '';
       document.getElementById('updNote').value = '';
+      const _uc = document.getElementById('updNewCourt');
+      if (_uc) {
+        _uc.innerHTML = '';
+        getAllCourts().forEach(ct => _uc.add(new Option(ct, ct)));
+        if (c.courtName && !Array.from(_uc.options).some(o => o.value === c.courtName)) {
+          _uc.add(new Option(c.courtName, c.courtName));
+        }
+        _uc.value = c.courtName || GAZIPUR_COURTS[0];
+      }
       document.getElementById('updateDateModal').classList.remove('hidden');
     }
 
@@ -3282,9 +3423,28 @@
       const history = Array.isArray(c.history) ? [...c.history] : [];
       if (c.nextDate) {
         c.prevDate = c.nextDate;
-        history.unshift({ date: c.nextDate, stage: c.nextStage || c.currentStage || '—', note: note || 'তারিখ আপডেট হয়েছে' });
+        history.unshift({ date: c.nextDate, stage: c.nextStage || c.currentStage || '—', courtName: c.courtName || '', note: note || 'তারিখ আপডেট হয়েছে' });
       }
       if (c.nextStage) c.currentStage = c.nextStage;
+      const _newCourtEl = document.getElementById('updNewCourt');
+      const _newCourt = _newCourtEl ? _newCourtEl.value : '';
+      const _oldCourt = c.courtName || '—';
+      if (_newCourt && _newCourt !== _oldCourt) {
+        const _todayIso = getTodayISO();
+        history.forEach(h => {
+          if (h && !isTransferLogEntry(h) && !h.courtName && h.date && h.date <= _todayIso) {
+            h.courtName = _oldCourt;
+          }
+        });
+        history.unshift({
+          date: _todayIso,
+          stage: 'আদালত বদলি',
+          oldCourt: _oldCourt,
+          newCourt: _newCourt,
+          note: `পূর্বের আদালত: ${_oldCourt} → নতুন আদালত: ${_newCourt}${note ? ' [' + note + ']' : ''}`
+        });
+        c.courtName = _newCourt;
+      }
       if (newDate) c.nextDate = newDate;
       if (newStage) c.nextStage = newStage;
       c.history = history;
@@ -3316,8 +3476,17 @@
       const oldCourt = c.courtName || '—';
       const oldNo = c.caseNo || '—';
       c.history = Array.isArray(c.history) ? c.history : [];
+      const todayIso = getTodayISO();
+      c.history.forEach(h => {
+        if (h && !isTransferLogEntry(h) && !h.courtName && h.date && h.date <= todayIso && h.date !== c.nextDate) {
+          h.courtName = oldCourt;
+        }
+      });
+      if (c.prevDate && !c.history.some(h => h && h.date === c.prevDate && !isTransferLogEntry(h))) {
+        c.history.push({ date: c.prevDate, stage: c.currentStage || '—', courtName: oldCourt, note: 'বদলির পূর্ববর্তী তারিখ' });
+      }
       const noPart = newNo ? ` (পূর্বের নং: ${oldNo} → নতুন নং: ${newNo})` : '';
-      c.history.unshift({ date: getTodayISO(), stage: 'আদালত বদলি', note: `পূর্বের আদালত: ${oldCourt} → নতুন আদালত: ${newCourt}${noPart}${note ? ' [' + note + ']' : ''}` });
+      c.history.unshift({ date: todayIso, stage: 'আদালত বদলি', oldCourt, newCourt, note: `পূর্বের আদালত: ${oldCourt} → নতুন আদালত: ${newCourt}${noPart}${note ? ' [' + note + ']' : ''}` });
       c.courtName = newCourt;
       if (newType) c.caseType = newType;
       if (newNo) c.caseNo = newNo;
@@ -4228,9 +4397,9 @@
         const bnDays = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
         const cells = [];
         for (let i = 0; i < 7; i++) {
-          const d = new Date(today + 'T00:00:00');
-          d.setDate(d.getDate() + i);
-          const iso = d.toISOString().slice(0, 10);
+          const [ty, tm, td] = today.split('-').map(Number);
+          const d = new Date(ty, tm - 1, td + i);
+          const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
           const dow = d.getDay();
           const cCount = cases.filter(c => !isClosedStatus(c.caseStatus) && appearsOnDate(c, iso)).length;
           const tCount = dailyTasks.filter(t => t.date === iso && !t.done).length;
@@ -4264,17 +4433,17 @@
         const todayTodo = dailyTasks.filter(t => t.date === activeDay);
 
         const renderCaseMini = (c, bg, bd) => `
-          <div style="border:1px solid ${bd};border-radius:8px;padding:9px 10px;margin-bottom:6px;background:${bg};">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
-              <div>
-                <strong style="font-size:13.5px;color:#0f172a;">${c.caseNo || 'নম্বর নেই'}</strong>
+          <div class="v19-home-mini" style="border:1px solid ${bd};border-radius:10px;padding:10px 12px;margin-bottom:8px;background:${bg};">
+            <div class="v19-home-mini-flex">
+              <div class="v19-home-mini-info">
+                <strong class="v19-home-mini-title">${c.caseNo || 'নম্বর নেই'}</strong>
                 ${getDateContextBadge(c, activeDay) || (c.putUpDate === activeDay ? `<span class="badge badge-putup" style="margin-left:4px;">📌 পুট-আপ</span>` : '')}
-                <div style="font-size:12px;color:#475569;margin-top:2px;">${c.courtName || '—'} | স্টেজ: <strong>${c.nextStage || c.currentStage || '—'}</strong></div>
-                <div style="font-size:12px;color:#334155;">${c.plaintiff || '—'} <strong>বনাম</strong> ${c.defendant || '—'} ${c.mySide ? `<span class="badge badge-side">${c.mySide}</span>` : ''}</div>
+                <div style="font-size:12.5px;color:#475569;margin-top:3px;">${getCourtOnDate(c, activeDay)} | স্টেজ: <strong>${c.nextStage || c.currentStage || '—'}</strong></div>
+                <div style="font-size:12.5px;color:#334155;margin-top:2px;">${c.plaintiff || '—'} <strong>বনাম</strong> ${c.defendant || '—'} ${c.mySide ? `<span class="badge badge-side">${c.mySide}</span>` : ''}</div>
               </div>
-              <div style="display:flex;gap:4px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;">
+              <div class="v19-home-mini-actions">
                 <button class="btn-teal btn-sm" onclick="openQuickUpdate('${c.id}')">তারিখ আপডেট</button>
-                <button class="btn-amber btn-sm" onclick="openHistory('${c.id}')">হিস্ট্রি</button>
+                <button class="btn-outline btn-sm" onclick="openHistory('${c.id}')">হিস্ট্রি</button>
                 <button class="btn-green btn-sm" onclick="openMsgModal('${c.id}')">মেসেজ</button>
               </div>
             </div>
@@ -4645,6 +4814,29 @@
   function v19LoadMoreCases() {
     window._v19ListLimit = (window._v19ListLimit || 45) + 45;
     if (typeof renderCases === 'function') renderCases();
+  }
+</script>
+
+<script>
+  function v19QuickAddDate(inputId, addDays, addMonths) {
+    const el = document.getElementById(inputId);
+    if (!el) return;
+    const baseStr = el.value && /^\d{4}-\d{2}-\d{2}$/.test(el.value) ? el.value : getTodayISO();
+    const [y, m, d] = baseStr.split('-').map(Number);
+    const dt = new Date(y, m - 1 + (addMonths || 0), d + (addDays || 0));
+    const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    el.value = iso;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function v19HomeQuickSearch() {
+    const inp = document.getElementById('homeQuickSearch');
+    const q = inp ? inp.value.trim() : '';
+    clearFilters();
+    const f = document.getElementById('filterSearch');
+    if (f) f.value = q;
+    switchTab('list', findTabBtn('list'));
+    renderCases();
   }
 </script>
 </body>
