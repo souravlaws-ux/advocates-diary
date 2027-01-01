@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style id="dynamicPageSize">@page { size: A4 portrait; margin: 10mm; }</style>
   <style>
     :root {
@@ -26,7 +26,7 @@
       --border: #cbd5e1;
       --danger: #b91c1c;
     }
-    * { box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; }
+    * { box-sizing: border-box; font-family: 'Noto Sans Bengali', sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); }
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
@@ -289,7 +289,7 @@
     body {
       background: var(--v18-cream) !important;
       color: var(--v18-text) !important;
-      font-family: 'Hind Siliguri', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-family: 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif !important;
     }
 
     /* Premium Judicial Navy Header with Gold Bottom Trim */
@@ -1069,7 +1069,7 @@
     }
     /* Crisp, bold, unified Bengali numerals in inputs & search */
     input, select, textarea {
-      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif !important;
+      font-family: 'Noto Sans Bengali', sans-serif !important;
       border-color: #cfdbea !important;
       color: #182a45 !important;
     }
@@ -1079,7 +1079,7 @@
       box-shadow: 0 0 0 3px rgba(198, 169, 98, 0.18) !important;
     }
     #caseNo, #filterSearch, #filterThana {
-      font-family: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif !important;
+      font-family: 'Noto Sans Bengali', sans-serif !important;
       font-size: 17px !important;
       font-weight: 600 !important;
       letter-spacing: 0.02em !important;
@@ -3280,7 +3280,7 @@
 
       const w = window.open('', '_blank');
       w.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>কোর্ট কার্যতালিকা</title>
-        <style>@page{size:${pageSize};margin:10mm;}body{font-family:'Hind Siliguri',sans-serif;color:#0f172a;margin:0;}
+        <style>@page{size:${pageSize};margin:10mm;}body{font-family:'Noto Sans Bengali',sans-serif;color:#0f172a;margin:0;}
         ${getPadPrintCSS()}
         table{width:100%;border-collapse:collapse;margin-bottom:8px;}th,td{border:1px solid #334155;padding:5px;font-size:11.5px;text-align:left;vertical-align:top;}th{background:#f8fafc;}</style></head><body>
         ${getLetterheadHTML('কোর্ট কার্যতালিকা ও তারিখ সংগ্রহ শিট' + (fDate ? ` — তারিখ: ${enToBnDigits(formatDateBN(fDate))} খ্রিঃ` : ''), false)}
@@ -3332,7 +3332,7 @@
       const histRows = (c.history || []).map((h, i) => `<tr><td>${i+1}</td><td>${formatDateBN(h.date)}</td><td>${h.stage || '—'}</td><td>${h.note || '—'}</td></tr>`).join('');
       const w = window.open('', '_blank');
       w.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>কেস সামারি</title>
-        <style>@page{size:${pageSize};margin:12mm;}body{font-family:'Hind Siliguri',sans-serif;color:#0f172a;margin:0;}
+        <style>@page{size:${pageSize};margin:12mm;}body{font-family:'Noto Sans Bengali',sans-serif;color:#0f172a;margin:0;}
         ${getPadPrintCSS()}
         .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin:10px 0;}
         table{width:100%;border-collapse:collapse;margin-top:8px;}th,td{border:1px solid #334155;padding:6px;text-align:left;font-size:12.5px;}th{background:#f1f5f9;}</style></head><body>
@@ -3363,7 +3363,7 @@
       if (!c) return;
       const w = window.open('', '_blank');
       w.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ফাইল কভার</title>
-        <style>@page{size:A4 portrait;margin:8mm;}body{font-family:'Hind Siliguri',sans-serif;color:#0f172a;margin:0;}
+        <style>@page{size:A4 portrait;margin:8mm;}body{font-family:'Noto Sans Bengali',sans-serif;color:#0f172a;margin:0;}
         ${getPadPrintCSS()}
         .cover-box{border:2.5px double #0f172a;padding:14px 16px;height:132mm;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;}
         .big-title{text-align:center;font-size:19px;font-weight:700;color:#172554;margin:10px 0 4px;border-bottom:1.5px solid #b89128;padding-bottom:4px;}
@@ -3505,7 +3505,7 @@
       const pageSize = document.getElementById('printPageSize').value;
       const w = window.open('', '_blank');
       w.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>প্রাপ্তি রশিদ</title>
-        <style>@page{size:${pageSize};margin:14mm;}body{font-family:'Hind Siliguri',sans-serif;color:#0f172a;margin:0;}
+        <style>@page{size:${pageSize};margin:14mm;}body{font-family:'Noto Sans Bengali',sans-serif;color:#0f172a;margin:0;}
         ${getPadPrintCSS()}
         table{width:100%;border-collapse:collapse;margin-top:14px;}th,td{border:1px solid #334155;padding:8px;text-align:left;font-size:13.5px;}th{background:#f1f5f9;}</style></head><body>
         ${getLetterheadHTML('আইনি ফি প্রাপ্তির রশিদ', true)}
@@ -3744,7 +3744,7 @@
       const pageSize = document.getElementById('printPageSize').value;
       const w = window.open('', '_blank');
       w.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ফি রশিদ</title>
-        <style>@page{size:${pageSize};margin:14mm;}body{font-family:'Hind Siliguri',sans-serif;color:#0f172a;margin:0;}
+        <style>@page{size:${pageSize};margin:14mm;}body{font-family:'Noto Sans Bengali',sans-serif;color:#0f172a;margin:0;}
         ${getPadPrintCSS()}
         table{width:100%;border-collapse:collapse;margin-top:14px;}th,td{border:1px solid #334155;padding:8px;text-align:left;font-size:13.5px;}th{background:#f1f5f9;}</style></head><body>
         ${getLetterheadHTML('আইনি ফি প্রাপ্তির রশিদ', true)}
@@ -3768,7 +3768,7 @@
       const pageSize = document.getElementById('printPageSize').value;
       const w = window.open('', '_blank');
       w.document.write(`<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>তারিখভিত্তিক ফি রশিদ</title>
-        <style>@page{size:${pageSize};margin:14mm;}body{font-family:'Hind Siliguri',sans-serif;color:#0f172a;margin:0;}
+        <style>@page{size:${pageSize};margin:14mm;}body{font-family:'Noto Sans Bengali',sans-serif;color:#0f172a;margin:0;}
         ${getPadPrintCSS()}
         table{width:100%;border-collapse:collapse;margin-top:14px;}th,td{border:1px solid #334155;padding:7px;text-align:left;font-size:13px;}th{background:#f1f5f9;}</style></head><body>
         ${getLetterheadHTML('আইনি ফি প্রাপ্তির তারিখভিত্তিক বিবরণী', true)}
@@ -4533,7 +4533,7 @@
       const caseRows = arr => arr.length ? arr.map((c, i) => `<tr><td>${i+1}</td><td><strong>${c.caseNo||''}</strong><br><small>${c.courtName||''}</small></td><td>${c.plaintiff||'—'} বনাম ${c.defendant||'—'}${c.mySide ? ' ('+c.mySide+')' : ''}</td><td>${c.nextStage||c.currentStage||'—'}${c.nextDate!==dt ? '<br><small>→ '+formatDateBN(c.nextDate)+'</small>' : ''}</td><td></td></tr>`).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;">নেই</td></tr>';
       const htmlDoc = `<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><title>ডায়েরি পাতা - ${formatDateBN(dt)}</title><style>
         @page{size:A4 portrait;margin:0.5in;}
-        body{font-family:'Hind Siliguri',Arial,sans-serif;font-size:12.5px;color:#0f172a;margin:0;}
+        body{font-family:'Noto Sans Bengali',Arial,sans-serif;font-size:12.5px;color:#0f172a;margin:0;}
         h2{margin:0 0 2px;font-size:16px;} .sub{font-size:11.5px;color:#475569;margin-bottom:10px;}
         h3{margin:12px 0 4px;font-size:13px;border-bottom:1.5px solid #1e293b;padding-bottom:2px;}
         table{width:100%;border-collapse:collapse;margin-bottom:6px;}
