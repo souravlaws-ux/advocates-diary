@@ -1322,6 +1322,7 @@
               <button class="btn-outline btn-sm" onclick="shiftHomeDate(-1)" title="আগের দিন">◀</button>
               <button class="btn-outline btn-sm" onclick="setHomeDate(getTodayISO())">আজ</button>
               <button class="btn-outline btn-sm" onclick="shiftHomeDate(1)" title="পরের দিন">▶</button>
+              <input type="date" id="homeDatePicker" title="তারিখ বাছাই করুন" style="width:auto;max-width:142px;padding:4px 8px;font-size:12.5px;" onchange="if(this.value) setHomeDate(this.value)" oninput="if(this.value) setHomeDate(this.value)" />
               <button class="btn-primary btn-sm" onclick="printFullDiaryPage()">🖨️ ডায়েরি পাতা</button>
             </div>
           </div>
@@ -1414,6 +1415,7 @@
           <label>মামলা নং (শুধু নম্বর লিখলেও অটো সাজাবে)</label>
           <input type="text" id="caseNo" placeholder="যেমন: ৬৮২/২০২৬ বা ৩৫(১১)২৬" oninput="updateCaseNoPreview()" />
           <div class="preview-tag" id="caseNoPreview"></div>
+          <div id="caseNoDupAlert" style="display:none;margin-top:6px;padding:7px 10px;border-radius:8px;background:#fffbeb;border:1px solid #f59e0b;color:#92400e;font-size:12.5px;font-weight:600;line-height:1.45;"></div>
         </div>
         <div>
           <label>মামলার ধারা (ঐচ্ছিক)</label>
@@ -1465,11 +1467,11 @@
       <div class="grid-3" style="margin-top:10px;">
         <div>
           <label>বাদী / ফরিয়াদীর নাম</label>
-          <input type="text" id="plaintiff" list="clientDirectoryList" placeholder="বাদীর নাম" />
+          <input type="text" id="plaintiff" list="partyDirectoryList" placeholder="বাদীর নাম" />
         </div>
         <div>
           <label>বিবাদী / আসামীর নাম</label>
-          <input type="text" id="defendant" list="clientDirectoryList" placeholder="বিবাদীর নাম" />
+          <input type="text" id="defendant" list="partyDirectoryList" placeholder="বিবাদীর নাম" />
         </div>
         <div>
           <label>আমি কোন পক্ষে?</label>
@@ -1496,6 +1498,7 @@
           <label>ক্লায়েন্টের নাম (টাইপ করলেই পুরোনো ক্লায়েন্ট আসবে)</label>
           <input type="text" id="clientName" list="clientDirectoryList" placeholder="ক্লায়েন্টের নাম" oninput="onClientNameInput()" />
           <datalist id="clientDirectoryList"></datalist>
+  <datalist id="partyDirectoryList"></datalist>
         </div>
         <div>
           <label>ক্লায়েন্টের ফোন নম্বর <a href="javascript:void(0)" onclick="pickFromContacts()" style="float:right; font-size:11.5px; color:#0f766e; text-decoration:underline;">📇 কন্টাক্ট থেকে নিন</a></label>
@@ -1553,6 +1556,10 @@
         <div>
           <label>রেফারেন্স / কার মাধ্যমে (ঐচ্ছিক)</label>
           <input type="text" id="caseRef" placeholder="পরিচিত ব্যক্তি / সিনিয়র / ক্লায়েন্ট" />
+        </div>
+        <div>
+          <label>রেফারেন্স ফোন নম্বর <a href="javascript:void(0)" onclick="pickRefFromContacts()" style="float:right; font-size:11.5px; color:#0f766e; text-decoration:underline;">📇 কন্টাক্ট থেকে নিন</a></label>
+          <input type="tel" id="caseRefPhone" placeholder="যেমন: 017XXXXXXXX" />
         </div>
         <div>
           <label>লিঙ্কড / সম্পর্কিত মামলা (ঐচ্ছিক)</label>
@@ -2354,6 +2361,17 @@
       const dl = document.getElementById('clientDirectoryList');
       if (!dl) return;
       dl.innerHTML = getClientDirectory().map(c => `<option value="${c.name}">${c.phone ? c.phone : ''}</option>`).join('');
+      const pdl = document.getElementById('partyDirectoryList');
+      if (pdl) {
+        const pSet = new Set();
+        cases.forEach(c => {
+          [c.plaintiff, c.defendant, c.clientName].forEach(nm => {
+            const t = String(nm || '').trim();
+            if (t && t !== '—') pSet.add(t);
+          });
+        });
+        pdl.innerHTML = Array.from(pSet).sort((a, b) => a.localeCompare(b, 'bn')).map(n => `<option value="${n.replace(/"/g, '&quot;')}"></option>`).join('');
+      }
     }
 
     function onClientNameInput() {
@@ -2376,6 +2394,26 @@
       } else if (dSides.includes(side) && !document.getElementById('defendant').value.trim()) {
         document.getElementById('defendant').value = name;
       }
+    }
+
+    async function pickRefFromContacts() {
+      if (!('contacts' in navigator && 'ContactsManager' in window)) {
+        alert('এই ব্রাউজারে সরাসরি কন্টাক্ট লিস্ট খোলা যায় না। Android ফোনের Chrome ব্রাউজারে এটি কাজ করবে।');
+        return;
+      }
+      try {
+        const res = await navigator.contacts.select(['name', 'tel'], { multiple: false });
+        if (res && res.length) {
+          if (res[0].name && res[0].name[0]) {
+            const rf = document.getElementById('caseRef');
+            if (rf && !rf.value.trim()) rf.value = res[0].name[0];
+          }
+          if (res[0].tel && res[0].tel[0]) {
+            const rp = document.getElementById('caseRefPhone');
+            if (rp) rp.value = res[0].tel[0];
+          }
+        }
+      } catch (e) {}
     }
 
     async function pickFromContacts() {
@@ -2501,6 +2539,26 @@
       const thana = document.getElementById('policeStation').value.trim();
       const previewEl = document.getElementById('caseNoPreview');
       previewEl.innerText = raw.trim() ? 'সেভ হবে: ' + formatFullCaseNo(raw, type, thana) : '';
+      const _dupBox = document.getElementById('caseNoDupAlert');
+      if (_dupBox) {
+        const _curEditId = document.getElementById('editId') ? document.getElementById('editId').value : '';
+        const _core = typeof v19CoreNo === 'function' ? v19CoreNo(raw) : '';
+        if (!_core) {
+          _dupBox.style.display = 'none';
+          _dupBox.innerHTML = '';
+        } else {
+          const _matches = cases.filter(x => x && x.id !== _curEditId && v19CoreNo(x.caseNo) === _core);
+          if (!_matches.length) {
+            _dupBox.style.display = 'none';
+            _dupBox.innerHTML = '';
+          } else {
+            const _lines = _matches.slice(0, 3).map(m => `• <strong>${m.caseNo}</strong> — ${m.courtName || '—'} (${m.caseStatus || 'চলমান'})`).join('<br>');
+            const _extra = _matches.length > 3 ? `<br>…আরও ${enToBnDigits(_matches.length - 3)}টি ম্যাচ` : '';
+            _dupBox.innerHTML = `⚠️ একই নম্বর আগে থেকেই আছে (${enToBnDigits(_matches.length)}টি):<br>${_lines}${_extra}`;
+            _dupBox.style.display = 'block';
+          }
+        }
+      }
     }
 
     function getCaseAgeLabel(caseNo) {
@@ -2630,6 +2688,7 @@
         clientPhone: document.getElementById('clientPhone').value.trim(),
         oppLawyer: document.getElementById('oppLawyer').value.trim(),
         caseRef: (document.getElementById('caseRef') ? document.getElementById('caseRef').value.trim() : ''),
+        caseRefPhone: (document.getElementById('caseRefPhone') ? document.getElementById('caseRefPhone').value.trim() : ''),
         linkedCases: (document.getElementById('linkedCases') ? document.getElementById('linkedCases').value.trim() : ''),
         prepTag: document.getElementById('prepTag').value.trim(),
         prevDate: document.getElementById('prevDate').value,
@@ -2701,10 +2760,11 @@
     function resetForm() {
       document.getElementById('editId').value = '';
       document.getElementById('formTitle').innerText = 'নতুন মামলা এন্ট্রি করুন';
-      ['caseNo','caseSection','policeStation','courtRoom','plaintiff','defendant','clientName','clientPhone','oppLawyer','prepTag','prevDate','nextDate','currentStage','nextStage','copyAppDate','copySlipNo','copyDueDate','notes'].forEach(id => {
+      ['caseNo','caseSection','policeStation','courtRoom','plaintiff','defendant','clientName','clientPhone','oppLawyer','caseRef','caseRefPhone','linkedCases','prepTag','prevDate','nextDate','currentStage','nextStage','copyAppDate','copySlipNo','copyDueDate','notes'].forEach(id => {
         document.getElementById(id).value = '';
       });
       document.getElementById('caseNoPreview').innerText = '';
+      const _da = document.getElementById('caseNoDupAlert'); if (_da) { _da.style.display = 'none'; _da.innerHTML = ''; }
       document.getElementById('caseStatus').value = 'চলমান';
       document.getElementById('isPinned').checked = false;
       document.querySelectorAll('.doc-chk').forEach(el => el.checked = false);
@@ -2739,6 +2799,7 @@
       document.getElementById('clientPhone').value = c.clientPhone || '';
       document.getElementById('oppLawyer').value = c.oppLawyer || '';
       if (document.getElementById('caseRef')) document.getElementById('caseRef').value = c.caseRef || '';
+      if (document.getElementById('caseRefPhone')) document.getElementById('caseRefPhone').value = c.caseRefPhone || '';
       if (document.getElementById('linkedCases')) document.getElementById('linkedCases').value = c.linkedCases || '';
       document.getElementById('prepTag').value = c.prepTag || '';
       document.getElementById('prevDate').value = c.prevDate || '';
@@ -2970,7 +3031,7 @@
         if (fSearch) {
           const normDig = s => String(s || '').replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d)).toLowerCase();
           const qNorm = normDig(fSearch);
-          const hay = normDig(`${c.caseNo} ${c.caseType || ''} ${c.caseSection || ''} ${c.policeStation || ''} ${c.plaintiff} ${c.defendant} ${c.clientName || ''} ${c.clientPhone || ''} ${c.courtName} ${c.oppLawyer || ''} ${c.prepTag || ''} ${c.caseRef || ''} ${c.linkedCases || ''} ${getPrevCaseNo(c)} ${c.putUpNote || ''}`);
+          const hay = normDig(`${c.caseNo} ${c.caseType || ''} ${c.caseSection || ''} ${c.policeStation || ''} ${c.plaintiff} ${c.defendant} ${c.clientName || ''} ${c.clientPhone || ''} ${c.courtName} ${c.oppLawyer || ''} ${c.prepTag || ''} ${c.caseRef || ''} ${c.caseRefPhone || ''} ${c.linkedCases || ''} ${getPrevCaseNo(c)} ${c.putUpNote || ''}`);
           if (!hay.includes(qNorm)) return false;
         }
         return true;
@@ -3121,7 +3182,7 @@
           </div>
           <div class="m-card-row"><strong>আদালত:</strong> ${c.courtName || '—'}${c.courtRoom ? ` (${c.courtRoom})` : ''}</div>
           <div class="m-card-row"><strong>পক্ষ:</strong> ${c.plaintiff || '—'} <strong>বনাম</strong> ${c.defendant || '—'}</div>
-          ${c.mySide ? `<div class="m-card-row"><strong>আমার পক্ষ:</strong> <span class="badge badge-side">${c.mySide}</span>${c.caseRef ? ` &nbsp;<span class="badge badge-ref">রেফাঃ ${c.caseRef}</span>` : ''}</div>` : (c.caseRef ? `<div class="m-card-row"><span class="badge badge-ref">রেফাঃ ${c.caseRef}</span></div>` : '')}
+          ${c.mySide ? `<div class="m-card-row"><strong>আমার পক্ষ:</strong> <span class="badge badge-side">${c.mySide}</span>${c.caseRef ? ` &nbsp;<span class="badge badge-ref">রেফাঃ ${c.caseRef}${c.caseRefPhone ? ` · <a href="tel:${c.caseRefPhone}" style="color:#1e40af;text-decoration:none;font-weight:700;">📞 ${c.caseRefPhone}</a>` : ''}</span>` : (c.caseRefPhone ? ` &nbsp;<span class="badge badge-ref"><a href="tel:${c.caseRefPhone}" style="color:#1e40af;text-decoration:none;font-weight:700;">📞 রেফাঃ ${c.caseRefPhone}</a></span>` : '')}</div>` : (c.caseRef ? `<div class="m-card-row"><span class="badge badge-ref">রেফাঃ ${c.caseRef}</span></div>` : '')}
           ${c.linkedCases ? `<div class="m-card-row"><button type="button" class="v19-linked-badge" onclick="v19JumpToLinked('${String(c.linkedCases).replace(/'/g, "\\'")}')">🔗 সম্পর্কিত: ${c.linkedCases}</button></div>` : ''}
           ${c.putUpDate ? `<div class="m-card-row"><span class="badge badge-putup">📌 পুট-আপ: ${formatDateBN(c.putUpDate)}${c.putUpNote ? ' — ' + c.putUpNote : ''}</span></div>` : ''}
           <div class="m-card-row"><strong>পূর্ববর্তী:</strong> ${formatDateBN(getEffectivePrevDate(c))} &nbsp;|&nbsp; <strong>পরবর্তী:</strong> <strong style="color:${isOverdue ? '#b91c1c' : '#1e3a5f'};">${formatDateBN(c.nextDate)}</strong></div>
@@ -4503,6 +4564,11 @@
       const activeDay = getHomeDate();
       const lbl = document.getElementById('homeTodayDateLabel');
       if (lbl) lbl.textContent = formatDateBN(activeDay);
+      const _hdp = document.getElementById('homeDatePicker');
+      if (_hdp && _hdp.value !== activeDay) {
+        _hdp.value = activeDay;
+        if (typeof v19SyncDateDisplay === 'function') v19SyncDateDisplay(_hdp);
+      }
       const pfx = document.getElementById('homeDayTitlePrefix');
       if (pfx) pfx.textContent = activeDay === today ? 'আজকের' : formatDateBN(activeDay) + ' তারিখের';
 
